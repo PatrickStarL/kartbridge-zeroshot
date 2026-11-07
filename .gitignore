@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+cache/
+runs/
+data/
+assets/
+*.iso
+*.npy
+*.npz
+*.pt
+*.model
+*.egg-info/
+!baseline_rgb/ckpt/policy.pt
