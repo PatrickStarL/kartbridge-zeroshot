@@ -1,0 +1,2858 @@
+{
+"gfx_advertisingScreenArena_a": {
+"lo": [
+-152.02,
+3.58,
+-155.7
+],
+"hi": [
+152.02,
+80.54,
+155.7
+],
+"collide": false,
+"anim": true
+},
+"gfx_fireflies_a": {
+"lo": [
+-2.37,
+-2.52,
+-2.2
+],
+"hi": [
+2.4,
+2.79,
+2.2
+],
+"collide": false,
+"anim": false
+},
+"gfx_fireworkExplosion_a": {
+"lo": [
+-0.05,
+-10.95,
+-0.07
+],
+"hi": [
+0.06,
+-0.24,
+0.05
+],
+"collide": false,
+"anim": false
+},
+"gfx_fireworkTubeBlueSparks_a": {
+"lo": [
+-0.18,
+0.0,
+-0.19
+],
+"hi": [
+0.18,
+2.0,
+0.19
+],
+"collide": true,
+"anim": false
+},
+"gfx_fireworkTube_a": {
+"lo": [
+-0.17,
+0.0,
+-0.18
+],
+"hi": [
+0.17,
+2.0,
+0.18
+],
+"collide": true,
+"anim": false
+},
+"gfx_lightFlash_a": {
+"lo": [
+-2.77,
+-0.48,
+-0.48
+],
+"hi": [
+2.77,
+0.48,
+0.48
+],
+"collide": false,
+"anim": false
+},
+"gfx_lightning_a": {
+"lo": [
+-8.08,
+-6.86,
+-12.37
+],
+"hi": [
+83.68,
+40.68,
+50.02
+],
+"collide": false,
+"anim": false
+},
+"gfx_meteorit_a": {
+"lo": [
+-60.43,
+-1.03,
+-1.03
+],
+"hi": [
+0.82,
+190.92,
+1.03
+],
+"collide": false,
+"anim": false
+},
+"gfx_rocketBlast_sa": {
+"lo": [
+-1.23,
+-5.33,
+-1.23
+],
+"hi": [
+1.23,
+1.23,
+1.23
+],
+"collide": false,
+"anim": false
+},
+"gfx_volumetricNebula_a": {
+"lo": [
+-37.95,
+-31.72,
+1.47
+],
+"hi": [
+19.32,
+77.16,
+19.22
+],
+"collide": false,
+"anim": false
+},
+"hd_chineseRedLantern_a": {
+"lo": [
+-1.0,
+-7.12,
+-1.0
+],
+"hi": [
+1.0,
+0.11,
+1.0
+],
+"collide": false,
+"anim": true
+},
+"hd_metalWoodOldChestTop_a": {
+"lo": [
+-0.96,
+-0.36,
+-1.3
+],
+"hi": [
+0.94,
+0.56,
+0.03
+],
+"collide": true,
+"anim": false
+},
+"hd_metalWoodOldChest_a": {
+"lo": [
+-0.87,
+-0.12,
+-0.71
+],
+"hi": [
+0.85,
+0.81,
+0.57
+],
+"collide": true,
+"anim": false
+},
+"hd_modernStreetLamp_a": {
+"lo": [
+-1.28,
+-3.08,
+-0.36
+],
+"hi": [
+1.28,
+3.08,
+0.52
+],
+"collide": false,
+"anim": true
+},
+"hd_palmTree_a": {
+"lo": [
+-2.49,
+-0.3,
+-3.5
+],
+"hi": [
+3.48,
+9.79,
+2.39
+],
+"collide": true,
+"anim": false
+},
+"stk_combineHarvester_a": {
+"lo": [
+-11.48,
+-0.44,
+-9.78
+],
+"hi": [
+6.71,
+8.63,
+8.89
+],
+"collide": false,
+"anim": false
+},
+"stklib_ReedBoat_a": {
+"lo": [
+-6.16,
+-1.26,
+-0.94
+],
+"hi": [
+5.21,
+3.18,
+0.94
+],
+"collide": false,
+"anim": false
+},
+"stklib_accacia_a": {
+"lo": [
+-1.81,
+-0.35,
+-2.4
+],
+"hi": [
+1.84,
+4.8,
+2.4
+],
+"collide": false,
+"anim": false
+},
+"stklib_agave_a": {
+"lo": [
+-1.63,
+-0.04,
+-1.54
+],
+"hi": [
+1.64,
+1.53,
+1.62
+],
+"collide": false,
+"anim": false
+},
+"stklib_airConditioner_a": {
+"lo": [
+-0.71,
+-0.88,
+-1.5
+],
+"hi": [
+0.71,
+1.5,
+1.4
+],
+"collide": true,
+"anim": false
+},
+"stklib_animGrass_a": {
+"lo": [
+-1.07,
+-0.0,
+-2.51
+],
+"hi": [
+1.07,
+1.51,
+2.47
+],
+"collide": false,
+"anim": false
+},
+"stklib_animalPig_a": {
+"lo": [
+-0.86,
+-0.04,
+-1.18
+],
+"hi": [
+1.56,
+2.69,
+1.18
+],
+"collide": false,
+"anim": false
+},
+"stklib_armchair_a": {
+"lo": [
+-0.67,
+-0.63,
+-0.55
+],
+"hi": [
+0.27,
+0.65,
+0.55
+],
+"collide": true,
+"anim": false
+},
+"stklib_asianLantern_a": {
+"lo": [
+-0.59,
+-1.39,
+-0.55
+],
+"hi": [
+0.51,
+0.15,
+0.57
+],
+"collide": false,
+"anim": false
+},
+"stklib_asianWoodPost_a": {
+"lo": [
+-0.32,
+-0.05,
+-0.68
+],
+"hi": [
+0.99,
+2.92,
+0.68
+],
+"collide": true,
+"anim": false
+},
+"stklib_autumnBirch_a": {
+"lo": [
+-3.88,
+-1.73,
+-4.18
+],
+"hi": [
+3.88,
+13.79,
+3.58
+],
+"collide": true,
+"anim": false
+},
+"stklib_autumnSmallBush_a": {
+"lo": [
+-1.88,
+-0.54,
+-1.81
+],
+"hi": [
+2.0,
+3.87,
+2.04
+],
+"collide": false,
+"anim": false
+},
+"stklib_autumnTree_a": {
+"lo": [
+-7.2,
+-0.85,
+-10.87
+],
+"hi": [
+8.52,
+18.29,
+10.02
+],
+"collide": false,
+"anim": false
+},
+"stklib_autumnTree_b": {
+"lo": [
+-6.97,
+-1.86,
+-6.97
+],
+"hi": [
+6.97,
+12.82,
+6.97
+],
+"collide": true,
+"anim": false
+},
+"stklib_autumnTree_c": {
+"lo": [
+-6.67,
+-1.85,
+-6.65
+],
+"hi": [
+8.08,
+14.62,
+8.1
+],
+"collide": true,
+"anim": false
+},
+"stklib_autumnTree_d": {
+"lo": [
+-6.97,
+-1.11,
+-6.67
+],
+"hi": [
+6.74,
+12.63,
+7.3
+],
+"collide": true,
+"anim": false
+},
+"stklib_autumnTree_e": {
+"lo": [
+-15.51,
+-1.41,
+-9.07
+],
+"hi": [
+10.27,
+13.92,
+2.83
+],
+"collide": true,
+"anim": false
+},
+"stklib_autumnTree_f": {
+"lo": [
+-10.3,
+-2.32,
+-11.37
+],
+"hi": [
+11.68,
+14.41,
+10.5
+],
+"collide": true,
+"anim": false
+},
+"stklib_autumnTree_g": {
+"lo": [
+-11.34,
+-1.31,
+-10.07
+],
+"hi": [
+9.48,
+14.73,
+11.19
+],
+"collide": true,
+"anim": false
+},
+"stklib_autumnWillow_a": {
+"lo": [
+-4.63,
+-1.68,
+-4.75
+],
+"hi": [
+4.86,
+17.31,
+4.75
+],
+"collide": true,
+"anim": false
+},
+"stklib_aztecFountain_a": {
+"lo": [
+-0.8,
+-2.65,
+-2.65
+],
+"hi": [
+4.92,
+2.65,
+2.65
+],
+"collide": true,
+"anim": false
+},
+"stklib_aztecHouse_a": {
+"lo": [
+-5.63,
+-0.32,
+-4.13
+],
+"hi": [
+5.89,
+4.7,
+4.21
+],
+"collide": false,
+"anim": false
+},
+"stklib_aztecHouse_b": {
+"lo": [
+-2.71,
+-0.38,
+-3.11
+],
+"hi": [
+3.33,
+5.61,
+3.28
+],
+"collide": false,
+"anim": false
+},
+"stklib_aztecHut_a": {
+"lo": [
+-4.17,
+-1.3,
+-3.3
+],
+"hi": [
+4.17,
+4.43,
+3.3
+],
+"collide": false,
+"anim": false
+},
+"stklib_aztekGirlCheering_a": {
+"lo": [
+-0.23,
+-0.0,
+-0.22
+],
+"hi": [
+0.28,
+1.99,
+0.38
+],
+"collide": true,
+"anim": true
+},
+"stklib_aztekTorch_a": {
+"lo": [
+-1.17,
+-1.43,
+-1.13
+],
+"hi": [
+1.12,
+2.44,
+1.13
+],
+"collide": false,
+"anim": false
+},
+"stklib_aztekVase_a": {
+"lo": [
+-0.9,
+-0.0,
+-0.9
+],
+"hi": [
+0.9,
+2.01,
+0.9
+],
+"collide": true,
+"anim": false
+},
+"stklib_balcony_a": {
+"lo": [
+-2.93,
+-2.09,
+-9.2
+],
+"hi": [
+2.31,
+1.89,
+9.2
+],
+"collide": true,
+"anim": false
+},
+"stklib_bambooTorch_a": {
+"lo": [
+-0.38,
+-0.91,
+-0.39
+],
+"hi": [
+0.39,
+6.87,
+0.39
+],
+"collide": false,
+"anim": false
+},
+"stklib_beachBarMenu_a": {
+"lo": [
+-0.33,
+0.02,
+-0.7
+],
+"hi": [
+0.33,
+2.34,
+0.7
+],
+"collide": false,
+"anim": false
+},
+"stklib_beachGuy_a": {
+"lo": [
+-0.4,
+0.0,
+-0.64
+],
+"hi": [
+0.34,
+1.84,
+0.52
+],
+"collide": true,
+"anim": true
+},
+"stklib_beachWomen_a": {
+"lo": [
+-0.3,
+-0.11,
+-0.21
+],
+"hi": [
+0.25,
+1.67,
+0.59
+],
+"collide": true,
+"anim": true
+},
+"stklib_bench_a": {
+"lo": [
+-2.72,
+-0.05,
+-0.68
+],
+"hi": [
+2.74,
+1.76,
+0.68
+],
+"collide": false,
+"anim": false
+},
+"stklib_bigAirBlower_a": {
+"lo": [
+-4.22,
+-0.48,
+-1.62
+],
+"hi": [
+0.22,
+3.62,
+1.62
+],
+"collide": true,
+"anim": false
+},
+"stklib_bigBlueFutureLight_a": {
+"lo": [
+-3.44,
+-2.35,
+-3.44
+],
+"hi": [
+3.44,
+0.39,
+3.44
+],
+"collide": false,
+"anim": false
+},
+"stklib_bird_a": {
+"lo": [
+-1.91,
+-1.36,
+-1.73
+],
+"hi": [
+1.63,
+0.38,
+1.76
+],
+"collide": false,
+"anim": true
+},
+"stklib_blimp_a": {
+"lo": [
+-18.15,
+-16.87,
+-52.96
+],
+"hi": [
+18.15,
+23.88,
+62.14
+],
+"collide": false,
+"anim": false
+},
+"stklib_blueNeonArrow_a": {
+"lo": [
+-1.05,
+-0.78,
+-0.58
+],
+"hi": [
+1.98,
+1.11,
+-0.05
+],
+"collide": false,
+"anim": false
+},
+"stklib_blueRadioTower_a": {
+"lo": [
+-1.96,
+-2.12,
+-2.55
+],
+"hi": [
+1.96,
+58.23,
+9.2
+],
+"collide": true,
+"anim": false
+},
+"stklib_boxGrid_a": {
+"lo": [
+-1.0,
+0.0,
+-1.0
+],
+"hi": [
+1.0,
+2.0,
+1.0
+],
+"collide": false,
+"anim": false
+},
+"stklib_bugLamp_a": {
+"lo": [
+-5.06,
+-3.53,
+-4.77
+],
+"hi": [
+5.06,
+6.28,
+4.77
+],
+"collide": false,
+"anim": false
+},
+"stklib_butterfly_a": {
+"lo": [
+-0.47,
+-0.01,
+-1.0
+],
+"hi": [
+0.48,
+0.84,
+1.0
+],
+"collide": false,
+"anim": true
+},
+"stklib_cabbage_a": {
+"lo": [
+-1.03,
+-0.24,
+-1.17
+],
+"hi": [
+0.97,
+1.94,
+1.01
+],
+"collide": false,
+"anim": false
+},
+"stklib_candle_a": {
+"lo": [
+-0.47,
+-0.07,
+-0.26
+],
+"hi": [
+0.58,
+0.79,
+0.76
+],
+"collide": true,
+"anim": false
+},
+"stklib_carousel_a": {
+"lo": [
+-23.72,
+-1.22,
+-23.95
+],
+"hi": [
+23.67,
+23.49,
+23.46
+],
+"collide": true,
+"anim": false
+},
+"stklib_carrot_a": {
+"lo": [
+-3.7,
+-1.56,
+-0.66
+],
+"hi": [
+3.71,
+1.24,
+1.21
+],
+"collide": false,
+"anim": false
+},
+"stklib_cartraffic_a": {
+"lo": [
+-2.1,
+0.0,
+-8.14
+],
+"hi": [
+2.1,
+4.2,
+14.6
+],
+"collide": false,
+"anim": false
+},
+"stklib_cattail_a": {
+"lo": [
+-3.11,
+-0.7,
+-2.56
+],
+"hi": [
+2.15,
+6.64,
+1.98
+],
+"collide": false,
+"anim": false
+},
+"stklib_chimney_a": {
+"lo": [
+-1.18,
+-1.0,
+-0.58
+],
+"hi": [
+1.18,
+2.12,
+0.58
+],
+"collide": true,
+"anim": false
+},
+"stklib_chimney_b": {
+"lo": [
+-1.23,
+-1.0,
+-0.47
+],
+"hi": [
+0.57,
+3.0,
+0.47
+],
+"collide": true,
+"anim": false
+},
+"stklib_classchair_a": {
+"lo": [
+-4.43,
+-0.48,
+-7.08
+],
+"hi": [
+4.56,
+10.6,
+5.81
+],
+"collide": true,
+"anim": false
+},
+"stklib_cliffGrassEarth_a": {
+"lo": [
+-3.55,
+-0.62,
+-2.46
+],
+"hi": [
+3.55,
+0.82,
+2.46
+],
+"collide": true,
+"anim": false
+},
+"stklib_cocoaTree_a": {
+"lo": [
+-13.69,
+-0.68,
+-11.91
+],
+"hi": [
+11.61,
+19.52,
+13.14
+],
+"collide": false,
+"anim": false
+},
+"stklib_computerScreenMail_a": {
+"lo": [
+-1.59,
+-0.28,
+-2.32
+],
+"hi": [
+1.59,
+3.0,
+0.6
+],
+"collide": true,
+"anim": false
+},
+"stklib_computer_a": {
+"lo": [
+-1.08,
+0.0,
+-0.48
+],
+"hi": [
+1.01,
+2.34,
+0.48
+],
+"collide": true,
+"anim": false
+},
+"stklib_cornPlant_a": {
+"lo": [
+-1.89,
+-0.38,
+-1.01
+],
+"hi": [
+1.85,
+6.76,
+0.99
+],
+"collide": false,
+"anim": false
+},
+"stklib_cypress_a": {
+"lo": [
+-2.29,
+-1.15,
+-1.87
+],
+"hi": [
+1.99,
+11.29,
+2.27
+],
+"collide": false,
+"anim": false
+},
+"stklib_deadBranch_a": {
+"lo": [
+-1.14,
+-9.2,
+-12.19
+],
+"hi": [
+31.11,
+11.97,
+13.0
+],
+"collide": true,
+"anim": false
+},
+"stklib_deadTree_a": {
+"lo": [
+-37.45,
+-0.52,
+-25.32
+],
+"hi": [
+19.47,
+47.54,
+25.13
+],
+"collide": false,
+"anim": false
+},
+"stklib_easel_a": {
+"lo": [
+-0.86,
+0.0,
+-0.73
+],
+"hi": [
+0.85,
+3.07,
+0.73
+],
+"collide": true,
+"anim": false
+},
+"stklib_electricalBox_a": {
+"lo": [
+-0.31,
+-0.2,
+-0.31
+],
+"hi": [
+0.31,
+2.61,
+0.59
+],
+"collide": false,
+"anim": false
+},
+"stklib_electricalFenceGate_a": {
+"lo": [
+-0.14,
+-0.37,
+-17.02
+],
+"hi": [
+1.14,
+6.42,
+17.02
+],
+"collide": false,
+"anim": false
+},
+"stklib_electricalFencePost_a": {
+"lo": [
+-0.69,
+-2.49,
+-0.62
+],
+"hi": [
+0.62,
+3.82,
+0.62
+],
+"collide": false,
+"anim": false
+},
+"stklib_electricalFence_a": {
+"lo": [
+-0.69,
+-0.49,
+-0.79
+],
+"hi": [
+1.01,
+4.83,
+0.79
+],
+"collide": false,
+"anim": false
+},
+"stklib_entranceGuardianMale_a": {
+"lo": [
+-17.21,
+-0.46,
+-1.83
+],
+"hi": [
+18.19,
+17.65,
+4.7
+],
+"collide": false,
+"anim": false
+},
+"stklib_fern_a": {
+"lo": [
+-2.33,
+-0.31,
+-2.15
+],
+"hi": [
+2.46,
+1.9,
+2.02
+],
+"collide": false,
+"anim": false
+},
+"stklib_ferryWheels_a": {
+"lo": [
+-77.25,
+-2.86,
+-94.94
+],
+"hi": [
+32.84,
+212.37,
+111.8
+],
+"collide": false,
+"anim": false
+},
+"stklib_fishSkeleton_a": {
+"lo": [
+-7.3,
+-6.96,
+-10.87
+],
+"hi": [
+26.26,
+2.87,
+10.87
+],
+"collide": false,
+"anim": false
+},
+"stklib_fitchBarrel_a": {
+"lo": [
+-0.76,
+-0.01,
+-0.71
+],
+"hi": [
+0.71,
+2.34,
+0.74
+],
+"collide": true,
+"anim": true
+},
+"stklib_giantPlasticBag_a": {
+"lo": [
+-1.09,
+-0.14,
+-1.09
+],
+"hi": [
+1.07,
+1.85,
+0.99
+],
+"collide": true,
+"anim": false
+},
+"stklib_gnuMeditation_a": {
+"lo": [
+-0.95,
+-0.08,
+-0.38
+],
+"hi": [
+1.25,
+1.34,
+0.45
+],
+"collide": true,
+"anim": true
+},
+"stklib_gramophone_a": {
+"lo": [
+-2.32,
+0.0,
+-1.38
+],
+"hi": [
+4.02,
+7.09,
+3.28
+],
+"collide": false,
+"anim": false
+},
+"stklib_greenRadioTower_a": {
+"lo": [
+-1.96,
+-2.12,
+-2.55
+],
+"hi": [
+1.96,
+58.23,
+4.2
+],
+"collide": true,
+"anim": false
+},
+"stklib_hayBall_a": {
+"lo": [
+-2.65,
+-2.65,
+-1.72
+],
+"hi": [
+2.65,
+2.65,
+1.65
+],
+"collide": true,
+"anim": false
+},
+"stklib_hexajet_a": {
+"lo": [
+-32.72,
+-6.3,
+-35.0
+],
+"hi": [
+32.72,
+11.14,
+35.91
+],
+"collide": false,
+"anim": false
+},
+"stklib_igloo_a": {
+"lo": [
+-5.33,
+-0.07,
+-7.67
+],
+"hi": [
+5.36,
+5.23,
+5.36
+],
+"collide": false,
+"anim": false
+},
+"stklib_industrialLamp_a": {
+"lo": [
+-1.0,
+-0.11,
+-2.0
+],
+"hi": [
+1.0,
+0.75,
+2.0
+],
+"collide": false,
+"anim": false
+},
+"stklib_inflatableFence_a": {
+"lo": [
+-10.61,
+-0.39,
+-13.41
+],
+"hi": [
+10.61,
+13.69,
+10.66
+],
+"collide": true,
+"anim": false
+},
+"stklib_inflatableFence_b": {
+"lo": [
+-10.61,
+-0.39,
+-13.41
+],
+"hi": [
+10.61,
+13.69,
+10.66
+],
+"collide": true,
+"anim": false
+},
+"stklib_inflatableFence_c": {
+"lo": [
+-10.61,
+-0.39,
+-13.41
+],
+"hi": [
+10.61,
+13.69,
+10.66
+],
+"collide": true,
+"anim": false
+},
+"stklib_jackOLantern_a": {
+"lo": [
+-1.04,
+-0.66,
+-1.13
+],
+"hi": [
+1.08,
+1.39,
+1.15
+],
+"collide": true,
+"anim": false
+},
+"stklib_jetBlast_a": {
+"lo": [
+-2.51,
+-0.31,
+-0.24
+],
+"hi": [
+2.51,
+5.29,
+0.03
+],
+"collide": false,
+"anim": false
+},
+"stklib_jungleTree_a": {
+"lo": [
+-17.62,
+-0.0,
+-17.49
+],
+"hi": [
+23.7,
+37.03,
+15.85
+],
+"collide": false,
+"anim": false
+},
+"stklib_jungleTree_b": {
+"lo": [
+-2.35,
+-0.0,
+-3.3
+],
+"hi": [
+2.54,
+7.15,
+2.62
+],
+"collide": true,
+"anim": false
+},
+"stklib_kiki_a": {
+"lo": [
+-2.41,
+-0.22,
+-3.84
+],
+"hi": [
+2.19,
+8.0,
+2.37
+],
+"collide": true,
+"anim": true
+},
+"stklib_konqi_a": {
+"lo": [
+-1.97,
+0.18,
+-1.88
+],
+"hi": [
+1.69,
+5.6,
+1.32
+],
+"collide": false,
+"anim": true
+},
+"stklib_lamponeFlag_a": {
+"lo": [
+-1.0,
+-9.49,
+-0.1
+],
+"hi": [
+1.0,
+0.5,
+0.0
+],
+"collide": false,
+"anim": false
+},
+"stklib_liana_a": {
+"lo": [
+-0.76,
+-2.16,
+-11.92
+],
+"hi": [
+0.81,
+2.47,
+12.96
+],
+"collide": false,
+"anim": false
+},
+"stklib_logBarrierEndPost_a": {
+"lo": [
+-0.31,
+0.0,
+-0.38
+],
+"hi": [
+0.32,
+4.13,
+0.36
+],
+"collide": true,
+"anim": false
+},
+"stklib_logBarrier_a": {
+"lo": [
+-1.14,
+-0.41,
+-0.34
+],
+"hi": [
+17.17,
+3.77,
+0.42
+],
+"collide": true,
+"anim": false
+},
+"stklib_loudspeaker_a": {
+"lo": [
+-0.66,
+-0.49,
+-2.13
+],
+"hi": [
+1.94,
+8.23,
+2.13
+],
+"collide": false,
+"anim": false
+},
+"stklib_loveAlcove_a": {
+"lo": [
+-6.94,
+-0.87,
+-19.66
+],
+"hi": [
+2.37,
+27.62,
+19.66
+],
+"collide": true,
+"anim": false
+},
+"stklib_loveGate_a": {
+"lo": [
+-0.86,
+-0.31,
+-24.5
+],
+"hi": [
+2.37,
+37.21,
+24.5
+],
+"collide": false,
+"anim": false
+},
+"stklib_loveLantern_a": {
+"lo": [
+-1.01,
+-0.36,
+-1.23
+],
+"hi": [
+1.01,
+2.75,
+1.61
+],
+"collide": true,
+"anim": false
+},
+"stklib_lowAnimGrass_a": {
+"lo": [
+-3.0,
+0.0,
+-0.0
+],
+"hi": [
+3.0,
+1.5,
+0.0
+],
+"collide": false,
+"anim": false
+},
+"stklib_lowPalmTree_a": {
+"lo": [
+-5.34,
+-1.16,
+-5.43
+],
+"hi": [
+6.94,
+25.84,
+5.21
+],
+"collide": false,
+"anim": false
+},
+"stklib_lowPineTree_a": {
+"lo": [
+-4.21,
+-1.0,
+-4.0
+],
+"hi": [
+4.18,
+10.0,
+4.0
+],
+"collide": false,
+"anim": false
+},
+"stklib_lowRockBarrier_a": {
+"lo": [
+-112.57,
+-15.48,
+-31.84
+],
+"hi": [
+72.79,
+41.51,
+43.44
+],
+"collide": false,
+"anim": false
+},
+"stklib_luggage_a": {
+"lo": [
+-0.23,
+-0.02,
+-0.69
+],
+"hi": [
+0.23,
+1.05,
+0.69
+],
+"collide": false,
+"anim": false
+},
+"stklib_mailbox_a": {
+"lo": [
+-0.22,
+-0.11,
+-0.59
+],
+"hi": [
+0.22,
+1.99,
+0.22
+],
+"collide": true,
+"anim": false
+},
+"stklib_mermaid_a": {
+"lo": [
+-2.34,
+-2.19,
+-8.35
+],
+"hi": [
+2.34,
+14.63,
+2.11
+],
+"collide": false,
+"anim": false
+},
+"stklib_metalPostLamp_a": {
+"lo": [
+-0.74,
+-0.46,
+-0.42
+],
+"hi": [
+0.74,
+4.83,
+0.42
+],
+"collide": false,
+"anim": false
+},
+"stklib_metalSupportBeam_a": {
+"lo": [
+-1.1,
+-1.11,
+-5.03
+],
+"hi": [
+1.1,
+1.11,
+5.03
+],
+"collide": true,
+"anim": false
+},
+"stklib_mineLantern_a": {
+"lo": [
+-0.59,
+-0.24,
+-0.62
+],
+"hi": [
+0.59,
+1.87,
+0.62
+],
+"collide": false,
+"anim": false
+},
+"stklib_modernHousing_a": {
+"lo": [
+-44.88,
+-1.34,
+-44.88
+],
+"hi": [
+44.88,
+322.9,
+44.88
+],
+"collide": false,
+"anim": false
+},
+"stklib_modernHousing_b": {
+"lo": [
+-44.88,
+-3.61,
+-44.88
+],
+"hi": [
+44.88,
+387.15,
+119.88
+],
+"collide": false,
+"anim": false
+},
+"stklib_monkeyCheering_a": {
+"lo": [
+-0.37,
+-0.2,
+-0.25
+],
+"hi": [
+0.43,
+0.71,
+0.13
+],
+"collide": true,
+"anim": true
+},
+"stklib_movingMapPlane_a": {
+"lo": [
+-1.6,
+-1.1,
+-0.1
+],
+"hi": [
+1.6,
+1.1,
+0.1
+],
+"collide": false,
+"anim": false
+},
+"stklib_mudpot_a": {
+"lo": [
+-3.47,
+-0.36,
+-4.75
+],
+"hi": [
+7.03,
+0.2,
+2.96
+],
+"collide": false,
+"anim": true
+},
+"stklib_mushroom_a": {
+"lo": [
+-1.7,
+-0.24,
+-1.12
+],
+"hi": [
+1.64,
+0.41,
+0.93
+],
+"collide": false,
+"anim": false
+},
+"stklib_mushroom_b": {
+"lo": [
+-0.8,
+-0.07,
+-0.91
+],
+"hi": [
+0.88,
+2.75,
+0.59
+],
+"collide": false,
+"anim": false
+},
+"stklib_nolokFlags_a": {
+"lo": [
+-1.0,
+-9.49,
+-0.1
+],
+"hi": [
+1.0,
+0.5,
+0.0
+],
+"collide": false,
+"anim": false
+},
+"stklib_oldCar_a": {
+"lo": [
+-2.76,
+-0.03,
+-2.26
+],
+"hi": [
+2.76,
+4.0,
+11.84
+],
+"collide": false,
+"anim": false
+},
+"stklib_oldLantern_a": {
+"lo": [
+-0.36,
+-1.03,
+-0.36
+],
+"hi": [
+0.36,
+0.02,
+0.36
+],
+"collide": false,
+"anim": false
+},
+"stklib_oldLibraryLamp_a": {
+"lo": [
+-0.7,
+-0.06,
+-0.74
+],
+"hi": [
+0.7,
+2.21,
+0.74
+],
+"collide": false,
+"anim": false
+},
+"stklib_oldLightBulbGroup": {
+"lo": [
+-1.29,
+-2.55,
+-0.43
+],
+"hi": [
+1.43,
+9.19,
+0.43
+],
+"collide": false,
+"anim": false
+},
+"stklib_old_house_a": {
+"lo": [
+-3.28,
+-0.26,
+-4.79
+],
+"hi": [
+3.28,
+6.76,
+5.93
+],
+"collide": true,
+"anim": false
+},
+"stklib_oldschoolLampVerticalSupport_a": {
+"lo": [
+-0.73,
+-0.23,
+-0.73
+],
+"hi": [
+0.73,
+5.2,
+0.73
+],
+"collide": false,
+"anim": false
+},
+"stklib_oldschoolLamp_a": {
+"lo": [
+-0.73,
+-0.23,
+-0.73
+],
+"hi": [
+1.39,
+1.1,
+0.73
+],
+"collide": false,
+"anim": false
+},
+"stklib_orangeCocktail_a": {
+"lo": [
+-0.14,
+-0.01,
+-0.23
+],
+"hi": [
+0.14,
+0.42,
+0.23
+],
+"collide": false,
+"anim": false
+},
+"stklib_pallet_a": {
+"lo": [
+-1.29,
+-0.32,
+-1.52
+],
+"hi": [
+1.29,
+0.04,
+1.52
+],
+"collide": true,
+"anim": false
+},
+"stklib_palmTree_a": {
+"lo": [
+-8.95,
+-2.1,
+-9.11
+],
+"hi": [
+11.99,
+34.92,
+9.09
+],
+"collide": true,
+"anim": false
+},
+"stklib_papiAirport_a": {
+"lo": [
+-1.23,
+-0.31,
+-0.75
+],
+"hi": [
+1.04,
+0.44,
+0.7
+],
+"collide": true,
+"anim": false
+},
+"stklib_partyFlags_a": {
+"lo": [
+-7.8,
+-0.8,
+-0.01
+],
+"hi": [
+7.8,
+1.31,
+0.01
+],
+"collide": false,
+"anim": false
+},
+"stklib_pencilPaint_a": {
+"lo": [
+-10.37,
+-0.79,
+-0.87
+],
+"hi": [
+10.35,
+0.79,
+0.86
+],
+"collide": true,
+"anim": false
+},
+"stklib_pinetree_a": {
+"lo": [
+-7.64,
+-1.5,
+-7.22
+],
+"hi": [
+7.59,
+15.19,
+7.27
+],
+"collide": true,
+"anim": false
+},
+"stklib_pinetree_b": {
+"lo": [
+-3.02,
+-0.68,
+-3.02
+],
+"hi": [
+3.02,
+11.41,
+3.02
+],
+"collide": true,
+"anim": false
+},
+"stklib_pinetree_c": {
+"lo": [
+-4.73,
+-0.29,
+-4.73
+],
+"hi": [
+4.73,
+9.17,
+4.73
+],
+"collide": true,
+"anim": false
+},
+"stklib_pinkRibbon_a": {
+"lo": [
+-7.6,
+-0.83,
+-2.51
+],
+"hi": [
+7.59,
+0.12,
+2.51
+],
+"collide": true,
+"anim": false
+},
+"stklib_piranha_a": {
+"lo": [
+-1.12,
+-1.64,
+-2.81
+],
+"hi": [
+1.12,
+2.4,
+3.95
+],
+"collide": false,
+"anim": false
+},
+"stklib_pirateVertical_a": {
+"lo": [
+-1.0,
+-9.49,
+-0.1
+],
+"hi": [
+1.0,
+0.5,
+0.0
+],
+"collide": false,
+"anim": false
+},
+"stklib_poseidon_a": {
+"lo": [
+-1.07,
+0.01,
+-1.8
+],
+"hi": [
+1.36,
+3.48,
+0.5
+],
+"collide": false,
+"anim": false
+},
+"stklib_prayerFlags_a": {
+"lo": [
+-7.8,
+-0.91,
+-1.13
+],
+"hi": [
+7.81,
+1.32,
+0.07
+],
+"collide": false,
+"anim": true
+},
+"stklib_princessSaraDepartureAirport_a": {
+"lo": [
+0.06,
+-0.87,
+-7.5
+],
+"hi": [
+1.54,
+6.66,
+7.5
+],
+"collide": false,
+"anim": false
+},
+"stklib_pumpkin_a": {
+"lo": [
+-1.04,
+-0.67,
+-1.13
+],
+"hi": [
+1.08,
+1.01,
+1.15
+],
+"collide": true,
+"anim": false
+},
+"stklib_ranchPortal_a": {
+"lo": [
+-13.75,
+-1.13,
+-3.41
+],
+"hi": [
+14.01,
+18.85,
+2.58
+],
+"collide": false,
+"anim": false
+},
+"stklib_redCrab_a": {
+"lo": [
+-2.99,
+-1.26,
+-2.06
+],
+"hi": [
+2.3,
+1.67,
+2.21
+],
+"collide": false,
+"anim": true
+},
+"stklib_redFlowerBush_a": {
+"lo": [
+-1.07,
+-0.54,
+-1.67
+],
+"hi": [
+1.29,
+3.67,
+1.96
+],
+"collide": false,
+"anim": false
+},
+"stklib_redNeonArrow_a": {
+"lo": [
+-1.05,
+-0.78,
+-0.58
+],
+"hi": [
+1.98,
+1.11,
+-0.05
+],
+"collide": false,
+"anim": false
+},
+"stklib_redParrot_a": {
+"lo": [
+-0.09,
+-0.21,
+-0.2
+],
+"hi": [
+0.09,
+0.27,
+0.1
+],
+"collide": false,
+"anim": true
+},
+"stklib_redSeaweed_a": {
+"lo": [
+-9.17,
+-1.76,
+-2.86
+],
+"hi": [
+6.37,
+9.02,
+2.69
+],
+"collide": false,
+"anim": false
+},
+"stklib_redShell_a": {
+"lo": [
+-4.89,
+-0.76,
+-5.02
+],
+"hi": [
+4.85,
+0.66,
+3.94
+],
+"collide": false,
+"anim": false
+},
+"stklib_redToriiPortal_a": {
+"lo": [
+-14.32,
+-3.07,
+-1.49
+],
+"hi": [
+14.32,
+16.42,
+1.49
+],
+"collide": true,
+"anim": false
+},
+"stklib_redXmasLight_a": {
+"lo": [
+-7.8,
+-0.18,
+-0.05
+],
+"hi": [
+7.8,
+1.31,
+0.03
+],
+"collide": false,
+"anim": false
+},
+"stklib_reef_a": {
+"lo": [
+-5.69,
+-6.47,
+-4.65
+],
+"hi": [
+3.95,
+3.02,
+4.5
+],
+"collide": false,
+"anim": false
+},
+"stklib_rocketBooster_a": {
+"lo": [
+-3.9,
+-55.52,
+-4.1
+],
+"hi": [
+3.9,
+60.68,
+4.1
+],
+"collide": false,
+"anim": false
+},
+"stklib_roots_a": {
+"lo": [
+-1.07,
+-2.09,
+-2.47
+],
+"hi": [
+1.07,
+0.0,
+2.51
+],
+"collide": false,
+"anim": false
+},
+"stklib_runwayBeacon_a": {
+"lo": [
+-0.81,
+-0.46,
+-0.81
+],
+"hi": [
+1.4,
+1.61,
+0.81
+],
+"collide": false,
+"anim": false
+},
+"stklib_sagebrush_a": {
+"lo": [
+-1.07,
+-0.54,
+-1.67
+],
+"hi": [
+1.29,
+3.67,
+1.96
+],
+"collide": false,
+"anim": false
+},
+"stklib_sandCastle_a": {
+"lo": [
+-2.52,
+-0.58,
+-3.01
+],
+"hi": [
+2.17,
+1.88,
+2.51
+],
+"collide": false,
+"anim": false
+},
+"stklib_saraVertical_a": {
+"lo": [
+-0.0,
+-9.49,
+-1.0
+],
+"hi": [
+0.01,
+0.5,
+1.0
+],
+"collide": false,
+"anim": false
+},
+"stklib_seaLantern_a": {
+"lo": [
+-0.2,
+-1.0,
+-2.01
+],
+"hi": [
+0.23,
+3.07,
+2.01
+],
+"collide": false,
+"anim": false
+},
+"stklib_seaweed_a": {
+"lo": [
+-4.0,
+-0.01,
+-3.47
+],
+"hi": [
+4.01,
+32.01,
+3.47
+],
+"collide": false,
+"anim": false
+},
+"stklib_showProjector_a": {
+"lo": [
+-0.31,
+-0.78,
+-0.49
+],
+"hi": [
+1.12,
+0.65,
+0.48
+],
+"collide": false,
+"anim": false
+},
+"stklib_silvianClock_a": {
+"lo": [
+-6.36,
+-1.46,
+-6.36
+],
+"hi": [
+6.36,
+63.52,
+6.36
+],
+"collide": true,
+"anim": false
+},
+"stklib_silvianFence_a": {
+"lo": [
+-1.95,
+0.0,
+-0.22
+],
+"hi": [
+1.96,
+2.18,
+0.22
+],
+"collide": false,
+"anim": false
+},
+"stklib_silvianGirl_a": {
+"lo": [
+-0.23,
+-0.05,
+-0.2
+],
+"hi": [
+0.28,
+1.78,
+0.38
+],
+"collide": true,
+"anim": true
+},
+"stklib_silvianHouse_a": {
+"lo": [
+-23.88,
+-0.86,
+-11.52
+],
+"hi": [
+23.88,
+25.09,
+11.11
+],
+"collide": false,
+"anim": false
+},
+"stklib_silvianHouse_b": {
+"lo": [
+-13.59,
+-0.87,
+-11.64
+],
+"hi": [
+13.12,
+32.33,
+11.22
+],
+"collide": false,
+"anim": false
+},
+"stklib_silvianHouse_c": {
+"lo": [
+-13.59,
+-0.87,
+-11.64
+],
+"hi": [
+26.56,
+36.79,
+11.22
+],
+"collide": false,
+"anim": false
+},
+"stklib_silvianKiosk_a": {
+"lo": [
+-1.87,
+-0.36,
+-1.87
+],
+"hi": [
+1.87,
+9.42,
+1.87
+],
+"collide": false,
+"anim": false
+},
+"stklib_silvianTower_a": {
+"lo": [
+-188.28,
+-65.39,
+-14.77
+],
+"hi": [
+-3.0,
+268.41,
+14.77
+],
+"collide": false,
+"anim": false
+},
+"stklib_skyBeam_a": {
+"lo": [
+-1.46,
+-1.22,
+-0.89
+],
+"hi": [
+1.47,
+134.85,
+63.85
+],
+"collide": false,
+"anim": false
+},
+"stklib_slivianFountain_a": {
+"lo": [
+-3.96,
+-0.29,
+-4.17
+],
+"hi": [
+3.96,
+5.35,
+4.17
+],
+"collide": false,
+"anim": false
+},
+"stklib_smartphone_a": {
+"lo": [
+-1.8,
+-0.1,
+-3.8
+],
+"hi": [
+1.8,
+0.11,
+3.8
+],
+"collide": true,
+"anim": false
+},
+"stklib_snowRocks_a": {
+"lo": [
+-3.79,
+-0.79,
+-4.97
+],
+"hi": [
+3.63,
+2.96,
+3.99
+],
+"collide": false,
+"anim": false
+},
+"stklib_snowSmallBush_a": {
+"lo": [
+-1.88,
+-0.54,
+-1.81
+],
+"hi": [
+2.0,
+3.87,
+2.04
+],
+"collide": false,
+"anim": false
+},
+"stklib_speedTrap_a": {
+"lo": [
+-0.28,
+-196.38,
+-18.69
+],
+"hi": [
+1.23,
+4.87,
+0.59
+],
+"collide": false,
+"anim": false
+},
+"stklib_spiralBlueShell_a": {
+"lo": [
+-1.51,
+-0.89,
+-4.99
+],
+"hi": [
+1.27,
+1.89,
+3.36
+],
+"collide": false,
+"anim": false
+},
+"stklib_steamLocomotive_a": {
+"lo": [
+-3.92,
+-0.15,
+-1.11
+],
+"hi": [
+1.79,
+3.39,
+1.11
+],
+"collide": false,
+"anim": true
+},
+"stklib_stkVertical_a": {
+"lo": [
+-1.0,
+-9.49,
+-0.1
+],
+"hi": [
+1.0,
+0.5,
+0.0
+],
+"collide": false,
+"anim": false
+},
+"stklib_stormLantern_a": {
+"lo": [
+-0.96,
+-0.11,
+-0.96
+],
+"hi": [
+0.96,
+3.14,
+0.96
+],
+"collide": false,
+"anim": false
+},
+"stklib_tetrapodUnderwater_a": {
+"lo": [
+-12.09,
+-7.45,
+-12.95
+],
+"hi": [
+11.97,
+12.76,
+8.48
+],
+"collide": false,
+"anim": false
+},
+"stklib_tiresBarrier_a": {
+"lo": [
+-2.04,
+-0.0,
+-0.51
+],
+"hi": [
+2.06,
+0.69,
+0.51
+],
+"collide": true,
+"anim": false
+},
+"stklib_trainSemaphore_a": {
+"lo": [
+-0.79,
+-0.33,
+-0.48
+],
+"hi": [
+0.79,
+7.09,
+0.36
+],
+"collide": false,
+"anim": false
+},
+"stklib_treeStump_a": {
+"lo": [
+-1.26,
+-0.29,
+-0.88
+],
+"hi": [
+1.17,
+0.64,
+1.13
+],
+"collide": true,
+"anim": false
+},
+"stklib_trijet_a": {
+"lo": [
+-25.26,
+-5.12,
+-34.99
+],
+"hi": [
+25.26,
+10.26,
+25.85
+],
+"collide": false,
+"anim": false
+},
+"stklib_tropicalPlant_a": {
+"lo": [
+-3.42,
+-0.56,
+-2.85
+],
+"hi": [
+2.67,
+3.85,
+2.33
+],
+"collide": true,
+"anim": false
+},
+"stklib_tvVan_a": {
+"lo": [
+-2.93,
+-0.0,
+-1.02
+],
+"hi": [
+3.64,
+4.31,
+1.02
+],
+"collide": false,
+"anim": false
+},
+"stklib_umbrellaBeach_a": {
+"lo": [
+-2.64,
+-0.1,
+-2.64
+],
+"hi": [
+2.64,
+4.6,
+2.64
+],
+"collide": false,
+"anim": false
+},
+"stklib_waterLily_a": {
+"lo": [
+-4.64,
+-16.43,
+-5.28
+],
+"hi": [
+5.26,
+0.75,
+3.73
+],
+"collide": false,
+"anim": false
+},
+"stklib_watertower_a": {
+"lo": [
+-3.0,
+-1.54,
+-3.0
+],
+"hi": [
+3.0,
+21.63,
+3.0
+],
+"collide": false,
+"anim": false
+},
+"stklib_weatherCock_a": {
+"lo": [
+-1.15,
+-0.27,
+-1.62
+],
+"hi": [
+1.15,
+2.73,
+1.65
+],
+"collide": false,
+"anim": false
+},
+"stklib_welcomeAboard_a": {
+"lo": [
+-1.6,
+-1.1,
+-0.1
+],
+"hi": [
+1.6,
+1.1,
+0.1
+],
+"collide": false,
+"anim": false
+},
+"stklib_wilbertSecurity_a": {
+"lo": [
+-0.72,
+-0.04,
+-0.49
+],
+"hi": [
+0.72,
+2.01,
+0.64
+],
+"collide": true,
+"anim": true
+},
+"stklib_windpump_a": {
+"lo": [
+-3.0,
+-1.54,
+-3.63
+],
+"hi": [
+3.0,
+22.83,
+3.0
+],
+"collide": false,
+"anim": false
+},
+"stklib_woodLittleBridge_a": {
+"lo": [
+-7.61,
+-0.23,
+-4.27
+],
+"hi": [
+7.71,
+0.16,
+4.32
+],
+"collide": false,
+"anim": false
+},
+"stklib_woodLodge_a": {
+"lo": [
+-4.69,
+-0.49,
+-5.98
+],
+"hi": [
+5.0,
+8.47,
+5.95
+],
+"collide": true,
+"anim": false
+},
+"stklib_woodPostLamp_a": {
+"lo": [
+-1.26,
+-0.22,
+-0.31
+],
+"hi": [
+0.38,
+3.66,
+0.32
+],
+"collide": true,
+"anim": false
+}
+}
