@@ -171,7 +171,12 @@ class ImpalaCNNLargeIQN(nn.Module):
     def encode(self, observation):
         if self.vector_input:
             return self.conv(observation.float())
-        return self.conv(observation.float() / 255).flatten(1)
+        # A fixed mask on the frames (stk_algo/rl/input_mask.py) and a fixed linear eraser on the features
+        # (stk_algo/rl/track_eraser.py), when the config asks for them (stk_algo/rl/learner.py, make_network).
+        input_mask, eraser = getattr(self, 'input_mask', None), getattr(self, 'eraser', None)
+        frames = observation.float() if input_mask is None else input_mask(observation.float())
+        features = self.conv(frames / 255).flatten(1)
+        return features if eraser is None else eraser(features)
 
     def quantiles(self, features):
         batch_size = features.shape[0]

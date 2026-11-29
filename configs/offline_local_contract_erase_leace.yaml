@@ -1,0 +1,82 @@
+# The offline testbed of offline_local_contract.yaml with one arm of the track-erasure study (exploration branch
+# qingyang/grl-offline, 2026-11-22) on the contract's logs: the same frozen encoder with LEACE on its features
+# (stk_algo/rl/track_eraser.py, fitted by stk_algo.eval.track_identity fit on the training split's rule frames).
+
+seed: 831
+source:
+  asset_root: assets/stk-1.5
+  track: lighthouse
+  kart: tux
+  difficulty: 0
+  render_width: 320
+  render_height: 180
+  width: 140
+  height: 75
+  history: 4
+  step_size: 0.1
+  horizon: 3000
+  stall_seconds: 5.0
+  stall_progress_m: 0.5
+  steering:
+  - -1.0
+  - -0.4
+  - 0.0
+  - 0.4
+  - 1.0
+  reward:
+    progress_scale: 100.0
+    time: -0.01
+    success: 10.0
+    failure: -10.0
+    on_road_only: true
+    offroad: -0.2
+  offroad_seconds: 2.0
+  # false: every training episode starts at the grid. true: at a random lap fraction, scored on one lap from there.
+  random_starts: true
+  # The tracks whose logs the learner trains on are the offline section's split; it never drives.
+  train_split: train
+network:
+  device: auto
+  model_size: 1
+  linear_size: 256
+  batch_size: 32
+  learning_rate: 0.0001
+  feature_eraser:
+    encoder: runs/offline/contract_track_detach_seed{seed}/policy.pt
+    eraser: runs/offline/contract_track_detach_seed{seed}/eraser_leace.pt
+training:
+  replay_capacity: 16384
+  learning_starts: 4096
+  update_every: 8
+  n_step: 3
+  gamma: 0.97
+  per_alpha: 0.2
+  per_beta: 0.45
+  schedule_steps: 2000000
+  target_every: 500
+  epsilon_final: 0.01
+  epsilon_steps: 32768
+  munchausen_alpha: 0.9
+  entropy_temperature: 0.03
+  grad_clip: 10.0
+  checkpoint_every: 10000
+  budget: 1100000
+  # The contract's augmentations, one transform per transition; the mirror flips the steering too.
+  augment: [mirror, shift_zoom, color_mix, vehicle, console_hud]
+  # An auxiliary head on the encoder regresses the road ahead from simulator labels; its loss is added with
+  # this weight. The value loss is of order 1 and the road loss of order 0.1.
+  road_head:
+    weight: 10.0
+offline:
+  # The contract's logs the learner trains on: one kind of frames on one split.
+  kind: rule
+  split: train
+  # 253 x 800 frames are about 6 GB; they stay in the logs on disk and are read when a batch needs them.
+  frames_on_disk: true
+  updates: 60000
+  # Also keep the policy after every this many updates, as policy_<updates>.pt.
+  checkpoint_every: 20000
+  # Progress is paid per metre, so that the same stretch of road is worth the same on every track.
+  progress_per_metre: 0.1
+  # false: the value does not end at a completed lap, and the success reward is never seen.
+  completion_is_terminal: false

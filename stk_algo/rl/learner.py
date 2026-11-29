@@ -4,11 +4,15 @@ import torch
 from torch.nn import functional as F
 from torchvision.transforms import ColorJitter
 
+from ..contract import tracks
 from ..data.augment import Augmentations
 from ..env.geometry import GEOMETRY_SIZE, LOOKAHEADS, POINT_SCALE
 from ..env.source import controls
 from ..models.network import FactorizedNoisyLinear, ImpalaCNNLargeIQN
 from ..models.road_model import road_head
+from .input_mask import InputMask
+from .track_adversary import TrackAdversary
+from .track_eraser import LinearEraser, freeze_encoder
 
 
 def make_network(config, cls=ImpalaCNNLargeIQN, num_tau=8):
@@ -16,9 +20,16 @@ def make_network(config, cls=ImpalaCNNLargeIQN, num_tau=8):
     state vector, not frames."""
     vector_input = config['source'].get('observation') == 'geometry'
     in_depth = GEOMETRY_SIZE if vector_input else 3 * config['source']['history']
-    return cls(in_depth=in_depth, actions=len(controls(config['source'])),
-               model_size=config['network']['model_size'], linear_size=config['network']['linear_size'],
-               device=config['network']['device'], num_tau=num_tau, vector_input=vector_input)
+    network = cls(in_depth=in_depth, actions=len(controls(config['source'])),
+                  model_size=config['network']['model_size'], linear_size=config['network']['linear_size'],
+                  device=config['network']['device'], num_tau=num_tau, vector_input=vector_input)
+    # The track-erasure study's two fixed changes, kept in the network's buffers so that a saved policy carries them.
+    if config['network'].get('feature_eraser'):
+        network.eraser = LinearEraser(network.conv_out_size).to(network.device)
+    if config['network'].get('input_mask'):
+        source = config['source']
+        network.input_mask = InputMask(in_depth, source['height'], source['width']).to(network.device)
+    return network
 
 
 def noise(network, enabled):
@@ -82,18 +93,35 @@ class Learner:
         self.augmentations = Augmentations(self.cfg.get('augment', []), np.random.default_rng(config['seed']),
                                            source['height'], source['width'], config['network']['device'])
         self.online = make_network(config)
+        # A frozen encoder from a trained policy, with a fixed eraser on its features (stk_algo/rl/track_eraser.py):
+        # only the Q head learns.
+        if config['network'].get('feature_eraser'):
+            freeze_encoder(self.online, config['network']['feature_eraser'], config['seed'])
+        if config['network'].get('input_mask'):
+            mask = torch.load(config['network']['input_mask'], map_location='cpu', weights_only=True)
+            self.online.input_mask.keep.copy_(mask['keep'])
+            self.online.input_mask.fill.copy_(mask['fill'])
         self.target = make_network(config)
         self.target.requires_grad_(False)
         self.target.eval()
         # An auxiliary head on the encoder that regresses the road ahead from simulator labels, as the road
         # models do. The labels are used in this loss only; the policy still acts on frames alone.
         self.road_head = None
-        self.parameters = list(self.online.parameters())
+        self.parameters = [parameter for parameter in self.online.parameters() if parameter.requires_grad]
         if self.cfg.get('road_head'):
             self.road_head = road_head(config['network']).to(self.online.device)
             self.parameters += list(self.road_head.parameters())
         self.optimizer = torch.optim.Adam(self.parameters, lr=config['network']['learning_rate'],
                                           eps=.005 / config['network']['batch_size'])
+        # A head that names the training track from the encoder's features, with a signed gradient into the
+        # encoder (stk_algo/rl/track_adversary.py). Its own optimizer; the TD update is left as it was. Its classes
+        # are the tracks of the split the learner trains on.
+        self.track_adversary = None
+        if self.cfg.get('track_adversary'):
+            split = config['offline']['split'] if 'offline' in config else config['source']['train_split']
+            self.track_adversary = TrackAdversary(
+                self.cfg['track_adversary'], self.online.conv_out_size, len(tracks(split)),
+                config['network']['learning_rate'], self.cfg['grad_clip'], self.online.device)
         self.grad_steps = 0
         self.target_syncs = 0
         self.sync_target()
@@ -184,10 +212,15 @@ class Learner:
             loss = loss + self.cfg['road_head']['weight'] * road_loss
             metrics['road_loss'] = float(road_loss.detach())
         self.optimizer.zero_grad(set_to_none=True)
-        loss.backward()
+        loss.backward(retain_graph=self.track_adversary is not None)
         grad_norm = torch.nn.utils.clip_grad_norm_(self.parameters, self.cfg['grad_clip'], error_if_nonfinite=True)
         metrics.update(td_error=float(absolute.detach().mean()), mean_q=float(quantiles.detach().mean()),
                        grad_norm=float(grad_norm), beta=beta)
+        if self.track_adversary is not None:
+            if 'track' not in batch:
+                raise ValueError('track_adversary needs the track of each transition; only stk_algo.rl.offline gives it')
+            metrics.update(self.track_adversary.update(features, batch['track'], list(self.online.conv.parameters()),
+                                                       self.grad_steps))
         if not all(np.isfinite(value) for value in metrics.values()):
             raise FloatingPointError(f'Nonfinite learner metrics: {metrics}')
         self.optimizer.step()

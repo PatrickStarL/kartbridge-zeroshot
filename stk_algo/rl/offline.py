@@ -69,8 +69,8 @@ class Logged:
         names = only or tracks(offline['split'])
         paths = {track: log_path(offline['kind'], track, offline.get('root')) for track in names}
         self.frames, points, _, rows = load_logs(paths, source['history'], offline.get('frames_on_disk', False))
-        returns, discounts, bootstrap_rows, usable, actions = [], [], [], [], []
-        for track, path in paths.items():
+        returns, discounts, bootstrap_rows, usable, actions, track_index = [], [], [], [], [], []
+        for index, (track, path) in enumerate(paths.items()):
             data = np.load(path)
             start = rows[track].start
             reward = rewards(data['reward_parts'], float(data['track_length']), source['reward'],
@@ -82,9 +82,12 @@ class Logged:
             bootstrap_rows.append(track_rows[2] + start)
             usable.append(np.flatnonzero(track_rows[3]) + start)
             actions.append(data['action'])
+            track_index.append(np.full(len(data['action']), index, dtype=np.int64))
         self.returns, self.discounts = np.concatenate(returns), np.concatenate(discounts)
         self.bootstrap_rows, self.usable = np.concatenate(bootstrap_rows), np.concatenate(usable)
         self.actions = np.concatenate(actions)
+        # The track of each row, as its index among the tracks trained on: the label of a track adversary.
+        self.tracks = np.concatenate(track_index)
         # The road ahead at each row, the label of the learner's road head when it has one.
         self.points = points.numpy().astype(np.float32) if cfg.get('road_head') else None
 
@@ -95,6 +98,7 @@ class Logged:
                  'weight': np.ones(batch_size, dtype=np.float32)}
         if self.points is not None:
             batch['points'] = self.points[rows]
+        batch['track'] = self.tracks[rows]
         return rows, batch
 
     def update_priorities(self, rows, errors):
@@ -116,6 +120,10 @@ def main():
         config['seed'] = args.seed
     if args.updates is not None:
         config['offline']['updates'] = args.updates
+    adversary = config['training'].get('track_adversary')
+    if adversary:
+        # The adversary's weight ramps up over the whole run unless the config says otherwise.
+        adversary.setdefault('ramp_updates', config['offline']['updates'])
     output = args.output or Path(f'runs/offline/{args.config.stem}_seed{config["seed"]}')
     output.mkdir(parents=True, exist_ok=False)
     torch.manual_seed(config['seed'])
