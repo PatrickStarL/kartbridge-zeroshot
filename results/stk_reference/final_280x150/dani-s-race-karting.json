@@ -1,0 +1,177 @@
+{
+ "copied_from": "qilin/algo-generalization machines: runs/teacher/geometry_seed831/eval_on_final_hires_max_mirror_odometry_speed_unseen30/dani-s-race-karting.json",
+ "track": "dani-s-race-karting",
+ "panel": "validation",
+ "offroad_seconds": null,
+ "teacher": "policy_600k.pt",
+ "road_model": [
+  "seed831.pt",
+  "seed832.pt",
+  "seed833.pt",
+  "seed834.pt"
+ ],
+ "speed": "odometry odometry_pose253_seed831.pt",
+ "mirror": true,
+ "episodes": [
+  {
+   "control": "policy",
+   "condition_id": "start00",
+   "completed": false,
+   "highest_progress": 0.9859056722850573,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start01",
+   "completed": false,
+   "highest_progress": 0.9815387291553614,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start02",
+   "completed": false,
+   "highest_progress": 0.9809533381511577,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start03",
+   "completed": false,
+   "highest_progress": 0.9825598365795262,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start04",
+   "completed": false,
+   "highest_progress": 0.9799532829327429,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start05",
+   "completed": false,
+   "highest_progress": 0.9883279119765431,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start06",
+   "completed": false,
+   "highest_progress": 0.989153347233156,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start07",
+   "completed": false,
+   "highest_progress": 0.9837789063865029,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start08",
+   "completed": false,
+   "highest_progress": 0.9829759880207402,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start09",
+   "completed": false,
+   "highest_progress": 0.9877116587739293,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start10",
+   "completed": false,
+   "highest_progress": 0.9876317245017132,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start11",
+   "completed": false,
+   "highest_progress": 0.9874453768667616,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start12",
+   "completed": false,
+   "highest_progress": 0.9885135969439536,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start13",
+   "completed": false,
+   "highest_progress": 0.9878834277229612,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start14",
+   "completed": false,
+   "highest_progress": 0.9842550468207755,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start15",
+   "completed": false,
+   "highest_progress": 0.9880285795257382,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start16",
+   "completed": false,
+   "highest_progress": 0.9819107223363367,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start17",
+   "completed": false,
+   "highest_progress": 0.989000657587093,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start18",
+   "completed": false,
+   "highest_progress": 0.9890193227228498,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start19",
+   "completed": false,
+   "highest_progress": 0.9887509975907632,
+   "end_reason": "time_limit",
+   "steps": 3000
+  }
+ ]
+}

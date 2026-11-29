@@ -1,0 +1,177 @@
+{
+ "copied_from": "qilin/algo-generalization machines: runs/teacher/geometry_seed831/eval_on_final_hires_max_mirror_odometry_speed_unseen30/scotland.json",
+ "track": "scotland",
+ "panel": "validation",
+ "offroad_seconds": null,
+ "teacher": "policy_600k.pt",
+ "road_model": [
+  "seed831.pt",
+  "seed832.pt",
+  "seed833.pt",
+  "seed834.pt"
+ ],
+ "speed": "odometry odometry_pose253_seed831.pt",
+ "mirror": true,
+ "episodes": [
+  {
+   "control": "policy",
+   "condition_id": "start00",
+   "completed": true,
+   "highest_progress": 1.0005228591527768,
+   "end_reason": "completed",
+   "steps": 817
+  },
+  {
+   "control": "policy",
+   "condition_id": "start01",
+   "completed": true,
+   "highest_progress": 1.000427346783439,
+   "end_reason": "completed",
+   "steps": 816
+  },
+  {
+   "control": "policy",
+   "condition_id": "start02",
+   "completed": true,
+   "highest_progress": 1.000886185910479,
+   "end_reason": "completed",
+   "steps": 816
+  },
+  {
+   "control": "policy",
+   "condition_id": "start03",
+   "completed": true,
+   "highest_progress": 1.0003905031944111,
+   "end_reason": "completed",
+   "steps": 816
+  },
+  {
+   "control": "policy",
+   "condition_id": "start04",
+   "completed": true,
+   "highest_progress": 1.0009150103025282,
+   "end_reason": "completed",
+   "steps": 816
+  },
+  {
+   "control": "policy",
+   "condition_id": "start05",
+   "completed": true,
+   "highest_progress": 1.001019486230021,
+   "end_reason": "completed",
+   "steps": 812
+  },
+  {
+   "control": "policy",
+   "condition_id": "start06",
+   "completed": true,
+   "highest_progress": 1.0000838355503883,
+   "end_reason": "completed",
+   "steps": 811
+  },
+  {
+   "control": "policy",
+   "condition_id": "start07",
+   "completed": true,
+   "highest_progress": 1.0001754345024325,
+   "end_reason": "completed",
+   "steps": 811
+  },
+  {
+   "control": "policy",
+   "condition_id": "start08",
+   "completed": true,
+   "highest_progress": 1.0010590612035364,
+   "end_reason": "completed",
+   "steps": 810
+  },
+  {
+   "control": "policy",
+   "condition_id": "start09",
+   "completed": true,
+   "highest_progress": 1.0010326702316463,
+   "end_reason": "completed",
+   "steps": 812
+  },
+  {
+   "control": "policy",
+   "condition_id": "start10",
+   "completed": true,
+   "highest_progress": 1.0005733432900865,
+   "end_reason": "completed",
+   "steps": 809
+  },
+  {
+   "control": "policy",
+   "condition_id": "start11",
+   "completed": true,
+   "highest_progress": 1.000809047514223,
+   "end_reason": "completed",
+   "steps": 812
+  },
+  {
+   "control": "policy",
+   "condition_id": "start12",
+   "completed": true,
+   "highest_progress": 1.0007097310978157,
+   "end_reason": "completed",
+   "steps": 825
+  },
+  {
+   "control": "policy",
+   "condition_id": "start13",
+   "completed": true,
+   "highest_progress": 1.0012337377407154,
+   "end_reason": "completed",
+   "steps": 813
+  },
+  {
+   "control": "policy",
+   "condition_id": "start14",
+   "completed": true,
+   "highest_progress": 1.0002538035155613,
+   "end_reason": "completed",
+   "steps": 809
+  },
+  {
+   "control": "policy",
+   "condition_id": "start15",
+   "completed": true,
+   "highest_progress": 1.0001540277262764,
+   "end_reason": "completed",
+   "steps": 809
+  },
+  {
+   "control": "policy",
+   "condition_id": "start16",
+   "completed": true,
+   "highest_progress": 1.0010061644165356,
+   "end_reason": "completed",
+   "steps": 813
+  },
+  {
+   "control": "policy",
+   "condition_id": "start17",
+   "completed": true,
+   "highest_progress": 1.0007842413787649,
+   "end_reason": "completed",
+   "steps": 810
+  },
+  {
+   "control": "policy",
+   "condition_id": "start18",
+   "completed": true,
+   "highest_progress": 1.0004152730824762,
+   "end_reason": "completed",
+   "steps": 811
+  },
+  {
+   "control": "policy",
+   "condition_id": "start19",
+   "completed": true,
+   "highest_progress": 1.0010865546703342,
+   "end_reason": "completed",
+   "steps": 811
+  }
+ ]
+}

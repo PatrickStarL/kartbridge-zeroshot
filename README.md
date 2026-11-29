@@ -1,5 +1,27 @@
 # KartBridge
 
+## The shared framework: `stk_algo`
+
+`stk_algo` is the team's framework for learning to drive SuperTuxKart tracks never seen in training, and then Mario Kart Wii, from frames only. One contract fixes for every method the training tracks and the unseen ones, the kinds of labelled frames and how they are collected, the augmentations, and the evaluation with its measures. Results of different methods and teammates can therefore be set side by side, and an ablation changes one thing.
+
+| Start here | |
+|---|---|
+| [docs/README.md](docs/README.md) | The documents and the terms; [docs/README_zh.md](docs/README_zh.md) is a short guide in Chinese |
+| [docs/CONTRACT.md](docs/CONTRACT.md) | The rules, and the three files that hold them in `configs/contract/` |
+| [docs/USAGE.md](docs/USAGE.md) | Setup, a quick check on two tracks, the dataset, training, scoring |
+| [docs/METHODS.md](docs/METHODS.md) | The methods kept: the pipeline of road models and a teacher, pixel BTR, the student, the offline testbed |
+| [docs/RESULTS.md](docs/RESULTS.md) | What has been measured, with intervals, in the contract or as a reference |
+| [docs/MARIO_KART.md](docs/MARIO_KART.md) | Zero-shot scoring in Mario Kart Wii |
+| [CLAUDE.md](CLAUDE.md) | Instructions for coding agents working in this repository |
+
+```bash
+uv sync --locked && uv run python tools/setup/fetch_assets.py && uv run pytest
+```
+
+The framework lives in `stk_algo/`, `configs/`, `tools/`, `tests/`, `checkpoints/`, `results/stk_reference/`, `results/mkw_reference/` and the documents above. It does not use the folders below (`kartbridge/`, `baseline_rgb/`, `scripts/`, `third_party/`), which hold the team's earlier experiments as `main` had them. The exploration behind the framework is on the branch `qilin/algo-generalization`.
+
+## The project before the framework
+
 CMU 16-831 课程项目。只在开源的 SuperTuxKart (STK) 中训练赛车策略，用冻结的基础模型把 STK 与马里奥赛车 Wii 的画面都转成深度（及道路/墙面分割），再将 STK 策略零样本测试于马里奥赛车。
 
 ## 目录

@@ -1,0 +1,50 @@
+{
+ "about": "The labelled frames every method trains on, and the augmentations it may use (docs/CONTRACT.md section 3). stk_algo.data.collect writes kind K of track T to <root>/K/T.npz with exactly these settings; a method uses a declared subset of the kinds and augmentations and nothing else.",
+ "root": "runs/data/contract",
+ "asset_root": "runs/data/physics/stk-1.5",
+ "environment_config": "configs/btr_rgb.yaml",
+ "seed": 831,
+ "frame": {"width": 140, "height": 75, "history": 4, "render_width": 320, "render_height": 180},
+ "validation_share": 0.15,
+ "karts": {
+  "training": ["adiumy", "amanda", "beastie", "emule", "gavroche", "gnu", "hexley", "nolok", "puffy", "sara_the_racer", "sara_the_wizard", "suzanne", "tux", "wilber", "beastie_v00", "puffy_v01", "suzanne_v02", "wilber_v03", "nolok_v04", "adiumy_v05", "emule_v06", "gnu_v07", "emule_v08", "emule_v09", "amanda_v10", "sara_the_racer_v11", "sara_the_racer_v12", "sara_the_racer_v13", "wilber_v14", "gnu_v15", "beastie_v16", "emule_v17", "adiumy_v18", "wilber_v19", "gavroche_v20", "amanda_v21", "emule_v22", "sara_the_racer_v23", "gnu_v24", "wilber_v25", "nolok_v26", "nolok_v27", "gavroche_v28", "adiumy_v29", "hexley_v30", "gavroche_v31", "wilber_v32", "tux_v33", "nolok_v34", "sara_the_wizard_v35"]
+ },
+ "collectors": {
+  "rule_only_four": {
+   "about": "The four road models trained on the rule's frames only (record 4.21), with the teacher at a constant 14 m/s: the pipeline whose own frames are the kind own.",
+   "road_models": ["checkpoints/road_rgb253_seed831.pt", "checkpoints/road_rgb253_seed832.pt", "checkpoints/road_rgb253_seed833.pt", "checkpoints/road_rgb253_seed834.pt"],
+   "mirror": true,
+   "teacher": "checkpoints/btr_geometry_teacher_seed831_600k.pt",
+   "speed": 14.0
+  },
+  "dinov2_three_kinds_four": {
+   "about": "The four frozen-DINOv2 road models trained on the kinds rule, own and scatter (record 4.21), with the teacher and the speed the odometry reads: the pipeline whose own frames are the kind own_traffic.",
+   "road_models": ["checkpoints/road_rgb253_combined_dinov2_seed831.pt", "checkpoints/road_rgb253_combined_dinov2_seed832.pt", "checkpoints/road_rgb253_combined_dinov2_seed833.pt", "checkpoints/road_rgb253_combined_dinov2_seed834.pt"],
+   "mirror": true,
+   "teacher": "checkpoints/btr_geometry_teacher_seed831_600k.pt",
+   "odometry": "checkpoints/odometry_pose253_seed831.pt"
+  }
+ },
+ "kinds": {
+  "rule": {"about": "Pure pursuit on the true road with random steering bursts, starts spread over the lap.", "splits": ["train", "unseen"], "frames": 800, "driver": "rule", "karts": null, "action_delays": [0], "opponents": 0},
+  "own": {"about": "The pipeline rule_only_four drives, with the same bursts: the states a pipeline reaches (the road model's DAgger data).", "splits": ["train", "unseen"], "frames": 400, "driver": "rule_only_four", "karts": null, "action_delays": [0], "opponents": 0},
+  "scatter": {"about": "The kart put down again and again off the line, turned and moving, then 10 decisions of pure pursuit.", "splits": ["train"], "frames": 200, "driver": "scatter", "karts": null, "action_delays": [0], "opponents": 0},
+  "karts": {"about": "As rule, with one of the training karts and an action delay of 0 to 2 decisions per episode; the odometry's labels.", "splits": ["train"], "frames": 400, "driver": "rule", "karts": "training", "action_delays": [0, 1, 2], "opponents": 0},
+  "traffic": {"about": "As karts, with 4 AI opponents kept on the road ahead.", "splits": ["train"], "frames": 400, "driver": "rule", "karts": "training", "action_delays": [0, 1, 2], "opponents": 4},
+  "own_traffic": {"about": "As traffic, driven by the pipeline dinov2_three_kinds_four.", "splits": ["train"], "frames": 400, "driver": "dinov2_three_kinds_four", "karts": "training", "action_delays": [0, 1, 2], "opponents": 4},
+  "traffic_extra": {"about": "Not in the contract: traffic on the 113 reference-only tracks, to reproduce records 4.29 and 4.34.", "reference_only": true, "splits": ["extra_reference_only"], "frames": 400, "driver": "rule", "karts": "training", "action_delays": [0, 1, 2], "opponents": 4},
+  "scatter_extra": {"about": "Not in the contract: scatter with the training karts and delays on the 113 reference-only tracks, to reproduce records 4.29 and 4.34.", "reference_only": true, "splits": ["extra_reference_only"], "frames": 200, "driver": "scatter", "karts": "training", "action_delays": [0, 1, 2], "opponents": 0}
+ },
+ "online_conditions": {
+  "about": "What an online method (pixel BTR, the student) drives in each episode, drawn by weight: the frames each condition has among the training kinds, so that it sees karts, delays and traffic in the shares the road models train on.",
+  "conditions": [
+   {"weight": 1400, "kinds": ["rule", "own", "scatter"], "karts": null, "action_delay": [0], "opponents": 0},
+   {"weight": 400, "kinds": ["karts"], "karts": "training", "action_delay": [0, 1, 2], "opponents": 0},
+   {"weight": 800, "kinds": ["traffic", "own_traffic"], "karts": "training", "action_delay": [0, 1, 2], "opponents": 4}
+  ]
+ },
+ "augment": {
+  "about": "The augmentations a method may use, applied at training time in this order. A method lists the ones it uses; the parameters are fixed in stk_algo/data/augment.py and stated in docs/CONTRACT.md section 3.3.",
+  "order": ["mirror", "shift_zoom", "color_mix", "vehicle", "console_hud"]
+ }
+}

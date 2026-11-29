@@ -1,0 +1,177 @@
+{
+ "copied_from": "qilin/algo-generalization machines: runs/teacher/geometry_seed831/eval_on_final_hires_max_mirror_odometry_speed_unseen30/snowtuxpeak.json",
+ "track": "snowtuxpeak",
+ "panel": "validation",
+ "offroad_seconds": null,
+ "teacher": "policy_600k.pt",
+ "road_model": [
+  "seed831.pt",
+  "seed832.pt",
+  "seed833.pt",
+  "seed834.pt"
+ ],
+ "speed": "odometry odometry_pose253_seed831.pt",
+ "mirror": true,
+ "episodes": [
+  {
+   "control": "policy",
+   "condition_id": "start00",
+   "completed": false,
+   "highest_progress": 0.6187727521643269,
+   "end_reason": "stalled",
+   "steps": 498
+  },
+  {
+   "control": "policy",
+   "condition_id": "start01",
+   "completed": false,
+   "highest_progress": 0.6162342845875272,
+   "end_reason": "stalled",
+   "steps": 464
+  },
+  {
+   "control": "policy",
+   "condition_id": "start02",
+   "completed": false,
+   "highest_progress": 0.61154630742393,
+   "end_reason": "teleport",
+   "steps": 439
+  },
+  {
+   "control": "policy",
+   "condition_id": "start03",
+   "completed": false,
+   "highest_progress": 0.6163382681793441,
+   "end_reason": "teleport",
+   "steps": 452
+  },
+  {
+   "control": "policy",
+   "condition_id": "start04",
+   "completed": false,
+   "highest_progress": 0.6203995511899864,
+   "end_reason": "stalled",
+   "steps": 494
+  },
+  {
+   "control": "policy",
+   "condition_id": "start05",
+   "completed": false,
+   "highest_progress": 0.4154751257127307,
+   "end_reason": "teleport",
+   "steps": 314
+  },
+  {
+   "control": "policy",
+   "condition_id": "start06",
+   "completed": false,
+   "highest_progress": 0.4103972845127757,
+   "end_reason": "teleport",
+   "steps": 308
+  },
+  {
+   "control": "policy",
+   "condition_id": "start07",
+   "completed": false,
+   "highest_progress": 0.4111849049410374,
+   "end_reason": "teleport",
+   "steps": 300
+  },
+  {
+   "control": "policy",
+   "condition_id": "start08",
+   "completed": false,
+   "highest_progress": 0.4132701605402687,
+   "end_reason": "teleport",
+   "steps": 290
+  },
+  {
+   "control": "policy",
+   "condition_id": "start09",
+   "completed": false,
+   "highest_progress": 0.41001355898851793,
+   "end_reason": "stalled",
+   "steps": 328
+  },
+  {
+   "control": "policy",
+   "condition_id": "start10",
+   "completed": false,
+   "highest_progress": 0.21103037551634082,
+   "end_reason": "teleport",
+   "steps": 174
+  },
+  {
+   "control": "policy",
+   "condition_id": "start11",
+   "completed": false,
+   "highest_progress": 0.22129911866574634,
+   "end_reason": "stalled",
+   "steps": 264
+  },
+  {
+   "control": "policy",
+   "condition_id": "start12",
+   "completed": false,
+   "highest_progress": 0.1995453895595789,
+   "end_reason": "stalled",
+   "steps": 182
+  },
+  {
+   "control": "policy",
+   "condition_id": "start13",
+   "completed": false,
+   "highest_progress": 0.2069129011777258,
+   "end_reason": "stalled",
+   "steps": 196
+  },
+  {
+   "control": "policy",
+   "condition_id": "start14",
+   "completed": false,
+   "highest_progress": 0.21307470818197335,
+   "end_reason": "teleport",
+   "steps": 173
+  },
+  {
+   "control": "policy",
+   "condition_id": "start15",
+   "completed": false,
+   "highest_progress": 0.00308222558036929,
+   "end_reason": "stalled",
+   "steps": 52
+  },
+  {
+   "control": "policy",
+   "condition_id": "start16",
+   "completed": false,
+   "highest_progress": 0.005608624869521638,
+   "end_reason": "stalled",
+   "steps": 56
+  },
+  {
+   "control": "policy",
+   "condition_id": "start17",
+   "completed": false,
+   "highest_progress": 0.006558491969911959,
+   "end_reason": "stalled",
+   "steps": 55
+  },
+  {
+   "control": "policy",
+   "condition_id": "start18",
+   "completed": false,
+   "highest_progress": 0.00794384549517211,
+   "end_reason": "stalled",
+   "steps": 57
+  },
+  {
+   "control": "policy",
+   "condition_id": "start19",
+   "completed": false,
+   "highest_progress": 0.008371952878671651,
+   "end_reason": "stalled",
+   "steps": 56
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+# Not in the contract: record 4.29's road models (checkpoints/road_varied253_dinov2_seed83*.pt), the contract's
+# recipe plus two kinds of frames on the 113 reference-only tracks. Kept to reproduce that record.
+road_model:
+  reference_only: true
+  data:
+    - {kind: rule, split: train}
+    - {kind: own, split: train}
+    - {kind: scatter, split: train}
+    - {kind: karts, split: train}
+    - {kind: traffic, split: train}
+    - {kind: own_traffic, split: train}
+    - {kind: traffic_extra, split: extra_reference_only}
+    - {kind: scatter_extra, split: extra_reference_only}
+  heldout: unseen_builtin
+  augment: [mirror, shift_zoom, color_mix, vehicle, console_hud]
+  encoder: dinov2_vits14
+  input_scale: 2.0
+  epochs: 8
+  frames_on_disk: true

@@ -1,0 +1,177 @@
+{
+ "copied_from": "qilin/algo-generalization machines: runs/teacher/geometry_seed831/eval_on_clean253_varied_dinov2_four_seeds_mirror_odometry_speed_unseen30/what-a-mesh.json",
+ "track": "what-a-mesh",
+ "panel": "validation",
+ "offroad_seconds": null,
+ "teacher": "policy_600k.pt",
+ "road_model": [
+  "seed831.pt",
+  "seed832.pt",
+  "seed833.pt",
+  "seed834.pt"
+ ],
+ "speed": "odometry odometry_pose253_seed831.pt",
+ "mirror": true,
+ "episodes": [
+  {
+   "control": "policy",
+   "condition_id": "start00",
+   "completed": true,
+   "highest_progress": 1.0045988126427183,
+   "end_reason": "completed",
+   "steps": 268
+  },
+  {
+   "control": "policy",
+   "condition_id": "start01",
+   "completed": true,
+   "highest_progress": 1.0045363075979807,
+   "end_reason": "completed",
+   "steps": 268
+  },
+  {
+   "control": "policy",
+   "condition_id": "start02",
+   "completed": true,
+   "highest_progress": 1.0057359177608145,
+   "end_reason": "completed",
+   "steps": 264
+  },
+  {
+   "control": "policy",
+   "condition_id": "start03",
+   "completed": true,
+   "highest_progress": 1.0018606781638308,
+   "end_reason": "completed",
+   "steps": 265
+  },
+  {
+   "control": "policy",
+   "condition_id": "start04",
+   "completed": true,
+   "highest_progress": 1.0026280747054566,
+   "end_reason": "completed",
+   "steps": 270
+  },
+  {
+   "control": "policy",
+   "condition_id": "start05",
+   "completed": true,
+   "highest_progress": 1.002060022337999,
+   "end_reason": "completed",
+   "steps": 257
+  },
+  {
+   "control": "policy",
+   "condition_id": "start06",
+   "completed": true,
+   "highest_progress": 1.0006822870961671,
+   "end_reason": "completed",
+   "steps": 259
+  },
+  {
+   "control": "policy",
+   "condition_id": "start07",
+   "completed": true,
+   "highest_progress": 1.0012156674540764,
+   "end_reason": "completed",
+   "steps": 260
+  },
+  {
+   "control": "policy",
+   "condition_id": "start08",
+   "completed": true,
+   "highest_progress": 1.0006212929876255,
+   "end_reason": "completed",
+   "steps": 258
+  },
+  {
+   "control": "policy",
+   "condition_id": "start09",
+   "completed": true,
+   "highest_progress": 1.0028282339899413,
+   "end_reason": "completed",
+   "steps": 258
+  },
+  {
+   "control": "policy",
+   "condition_id": "start10",
+   "completed": true,
+   "highest_progress": 1.0029063255343842,
+   "end_reason": "completed",
+   "steps": 260
+  },
+  {
+   "control": "policy",
+   "condition_id": "start11",
+   "completed": true,
+   "highest_progress": 1.0005146725821144,
+   "end_reason": "completed",
+   "steps": 258
+  },
+  {
+   "control": "policy",
+   "condition_id": "start12",
+   "completed": true,
+   "highest_progress": 1.0029701824694026,
+   "end_reason": "completed",
+   "steps": 260
+  },
+  {
+   "control": "policy",
+   "condition_id": "start13",
+   "completed": true,
+   "highest_progress": 1.0000131610494962,
+   "end_reason": "completed",
+   "steps": 258
+  },
+  {
+   "control": "policy",
+   "condition_id": "start14",
+   "completed": true,
+   "highest_progress": 1.002084654574141,
+   "end_reason": "completed",
+   "steps": 259
+  },
+  {
+   "control": "policy",
+   "condition_id": "start15",
+   "completed": true,
+   "highest_progress": 1.0010873174003785,
+   "end_reason": "completed",
+   "steps": 261
+  },
+  {
+   "control": "policy",
+   "condition_id": "start16",
+   "completed": true,
+   "highest_progress": 1.0028775779851824,
+   "end_reason": "completed",
+   "steps": 259
+  },
+  {
+   "control": "policy",
+   "condition_id": "start17",
+   "completed": true,
+   "highest_progress": 1.00271678256475,
+   "end_reason": "completed",
+   "steps": 265
+  },
+  {
+   "control": "policy",
+   "condition_id": "start18",
+   "completed": true,
+   "highest_progress": 1.0028633831372369,
+   "end_reason": "completed",
+   "steps": 260
+  },
+  {
+   "control": "policy",
+   "condition_id": "start19",
+   "completed": true,
+   "highest_progress": 1.0009388480383867,
+   "end_reason": "completed",
+   "steps": 260
+  }
+ ]
+}

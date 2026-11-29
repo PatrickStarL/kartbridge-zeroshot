@@ -1,0 +1,77 @@
+# The student: the teacher distilled into a network that reads frames, on its own states (record 4.19), under the
+# contract's augmentations and conditions. The tracked results of the first student predate the contract.
+seed: 831
+source:
+  # Built-in and add-on tracks with the kart variants, made by tools/setup/physics_variants.py.
+  asset_root: runs/data/physics/stk-1.5
+  track: lighthouse
+  kart: tux
+  # One condition per episode, drawn by the shares of the contract's dataset (online_conditions).
+  conditions: contract
+  difficulty: 0
+  render_width: 320
+  render_height: 180
+  width: 140
+  height: 75
+  history: 4
+  step_size: 0.1
+  horizon: 3000
+  stall_seconds: 5.0
+  stall_progress_m: 0.5
+  steering:
+  - -1.0
+  - -0.4
+  - 0.0
+  - 0.4
+  - 1.0
+  reward:
+    progress_scale: 100.0
+    time: -0.01
+    # Never paid: a completed lap does not end the value (training.completion_is_terminal).
+    success: 0.0
+    # Progress is paid per metre, so that the same stretch of road is worth the same on every track.
+    progress_per_metre: 0.1
+    # Progress pays the same anywhere on the road. This is taken off per decision in proportion to the distance
+    # from the centerline: nothing in the middle, this much at the edge of the road and beyond.
+    center: 0.1
+    failure: -10.0
+    on_road_only: true
+    offroad: -0.2
+  # Training only: 5 s off the road before an episode ends, so that coming back can be learned.
+  # The evaluation sets its own limit (stk_algo.eval.evaluate and the contract set it).
+  offroad_seconds: 5.0
+  # false: every training episode starts at the grid. true: at a random lap fraction, scored on one lap from there.
+  random_starts: true
+  # The contract's 253 training tracks (configs/contract/splits.json).
+  train_split: train
+network:
+  device: auto
+  model_size: 1
+  linear_size: 256
+  # With one update every 8 decisions, 128 means that a transition is sampled 16 times on average, not 4.
+  batch_size: 128
+  learning_rate: 0.0001
+# The student of stk_algo.rl.distill: frames as input, the teacher's labels on the states it drives itself.
+distill:
+  # The contract's augmentations, per sample.
+  augment: [mirror, shift_zoom, color_mix, vehicle, console_hud]
+  # Decisions of the whole run.
+  budget: 1500000
+  # Frames kept, about 4 GB, as the pixel run's replay.
+  capacity: 131072
+  batch_size: 128
+  learning_rate: 0.0003
+  # The teacher's policy is softmax(Q / temperature); this is the entropy temperature it was trained with.
+  temperature: 0.03
+  # The teacher drives the first decisions, then hands over linearly until the student drives alone.
+  handover_steps: 50000
+  # Chance per decision of a random steering burst of 2 to 5 decisions, to label states off the usual line.
+  burst_chance: 0.02
+  learning_starts: 5000
+  # One update every this many decisions: each frame is sampled about 128 / 4 = 32 times on average.
+  update_every: 4
+  # The copy of the student that drives is refreshed this often.
+  sync_every: 1000
+  checkpoint_every: 10000
+  # The road loss is of order 0.1, the action loss of order 1.
+  road_weight: 5.0

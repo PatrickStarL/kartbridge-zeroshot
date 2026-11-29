@@ -1,0 +1,3290 @@
+{
+ "about": "The tracks of the contract (docs/CONTRACT.md section 2). Every method trains on a split named here and is scored on the unseen and test splits; no other track list exists in the repository.",
+ "splits": {
+  "train": [
+   "a-e-a-arena",
+   "a-race-in-the-sky",
+   "a-tunnel_1",
+   "abandoned-city",
+   "alpine-2_1",
+   "altura-geohatia",
+   "ampfing",
+   "aquadromo",
+   "ardennen-spa",
+   "around-the-box_2",
+   "around-the-forest-lake",
+   "art-museum",
+   "at-the-top-of-the-volcano_1",
+   "autodromo-lombaro",
+   "autumn-road",
+   "autumn-road-2",
+   "bbr-01",
+   "bbr-04",
+   "bbr-04-rock-stadium",
+   "beam-runner_1",
+   "bebelious-circuit-2",
+   "blackhill-mansion",
+   "bouncy-plungers",
+   "bridge-on-the-sea",
+   "brondehach",
+   "calm-luminous-lagoon",
+   "calm-village",
+   "candela_city",
+   "canyon-42",
+   "car-park",
+   "casino-city",
+   "centre-vandoeuvre",
+   "chemisay",
+   "china",
+   "christoph---s-living-room",
+   "circuit-board",
+   "clash-o-8",
+   "classic-race_1",
+   "classic-tollway_1",
+   "classic-volcano",
+   "color-dream",
+   "corkscrew",
+   "coyote-canyon_1",
+   "crickets-were-here",
+   "cross-race",
+   "cyberpark-x",
+   "cyberpark-x-2",
+   "cz45-dustyrally",
+   "cz45-hillside",
+   "cz45-skhaiway",
+   "dale-tunnel",
+   "dirt-1",
+   "dirt-6",
+   "dirt-mixed-2",
+   "dirty-stunts",
+   "double-8-track",
+   "down-by-the-river",
+   "druid-star",
+   "dry-sand",
+   "emule-track",
+   "ernu--circuit",
+   "espie",
+   "evergreen-forest",
+   "extreme-dimension",
+   "final-gloom",
+   "flat-track",
+   "foggy-mound",
+   "forest-road",
+   "fort-magma-old-stk-0-8-1",
+   "forza",
+   "forza-moderna",
+   "four-paths",
+   "frozen-drive",
+   "frozen-valley",
+   "garguree",
+   "gown-s-bow",
+   "gown-s-bow--classic-remix-",
+   "green-valley",
+   "grubby-tricks",
+   "happy-birthday",
+   "hardcore-fort-magma",
+   "high-mountain-race-track",
+   "hill-valley",
+   "hillside",
+   "holiday4way1",
+   "icy-racing-maze",
+   "imminent-cold-effects",
+   "in-a-cave",
+   "in-a-pit-ii_1",
+   "industry",
+   "jungle-trance",
+   "kart-track",
+   "karwada",
+   "knock-knock-phantom",
+   "kota-lava",
+   "kristi-s-park",
+   "lake-ikeal",
+   "le-mans--lm-track-edit-",
+   "le-tour-de-l-antarctique",
+   "leaf-clouds",
+   "ledneon-town",
+   "ljubljana",
+   "llsp01_1",
+   "llsp02",
+   "llsp03",
+   "llsp04",
+   "llsp05",
+   "llsp06",
+   "lost-chasm",
+   "macabre-dunes",
+   "magic-cross",
+   "maple-overpass",
+   "maple-overpass---short",
+   "marine-remains",
+   "mars-park",
+   "mesa-canyon",
+   "messy-pond",
+   "metal-island",
+   "migrants",
+   "minigolf",
+   "mod-circuit",
+   "months",
+   "moria-s-race-city",
+   "moria-s-race-home",
+   "mount-lago",
+   "mystery-island_1",
+   "narrow-woods",
+   "nasty-void",
+   "nature-rock_2",
+   "night-megapolis",
+   "nitro-island-",
+   "northern-village",
+   "old-crescent-crossing",
+   "old-england3",
+   "old-fort-magma_1",
+   "old-green-hill",
+   "old-math-class",
+   "old-mine--edit-",
+   "old-minigolf-mischief",
+   "old-rome",
+   "old-star-track",
+   "old-traditional-shifting-sands",
+   "old-xr591",
+   "oliver-up-class",
+   "olivermath",
+   "on-an-iceberg",
+   "on-the-beach-x",
+   "on-the-beach_2",
+   "on-the-beach_3",
+   "origami-animosity",
+   "original-shifting-sands",
+   "palm-coast",
+   "palm-mountain",
+   "palm-valley",
+   "paper-arena",
+   "parking-drift",
+   "party-in-forest",
+   "party-in-the-lake_1",
+   "party-night-forest",
+   "phantom-forest-1",
+   "pinabashi-park",
+   "pipe-track",
+   "pipe-track-space-race",
+   "prenzlau-road",
+   "pyramid-clock",
+   "quattreo",
+   "race-the-halls",
+   "racer_1",
+   "racetrack",
+   "racetrack-remake",
+   "rainy-swamp",
+   "rally-fantasy",
+   "red-bovine-ring",
+   "rhomboor",
+   "ribble-raceway",
+   "roadraces",
+   "roadraces-starry-night",
+   "rock-stadium-moon",
+   "rocky-polygon",
+   "rt1",
+   "rt1-ernu-circuit",
+   "rt3-pit-time",
+   "rt5-lime-windland",
+   "rt7-new-racetrack_1",
+   "rt7-retro",
+   "rt8-waterfall-gardens",
+   "rt9-country-city",
+   "rv-cardboard-castle",
+   "rv-crystal-caves",
+   "rv-game-room-1",
+   "rv-home-2",
+   "rv-office-1",
+   "rv-school-s-out-2",
+   "rv-splat-",
+   "sand-playground",
+   "sand-road-way",
+   "sandstorm-swirl",
+   "sao-paulo",
+   "scary-swamp",
+   "scary-trees",
+   "scrupt",
+   "sea-race",
+   "sector-5---mini",
+   "sewer",
+   "shifting-sands--timewarp-",
+   "shipayi-park",
+   "shrooms-mine",
+   "sky-city",
+   "skyline",
+   "sooth-cavern",
+   "space-race",
+   "standoor-elevin",
+   "stk-hungaroring_1",
+   "stk-imola",
+   "strandvoort",
+   "sunshine-raceway",
+   "swamp-danger",
+   "sweet-cake",
+   "sweet-mountain",
+   "syncopia---race-track",
+   "tall-8",
+   "termashein-dragester",
+   "thanato-1-aware-",
+   "the-dark-chaos",
+   "the-farm",
+   "the-island",
+   "the-old-mine",
+   "the-parking",
+   "the-ring-of-sand",
+   "the-rock",
+   "the-savanna-of-africa",
+   "tux-island",
+   "tux-racer",
+   "tux-s-christmas",
+   "tux-stadium",
+   "tux-tollway",
+   "tuxis-wooden-road",
+   "twisted-library-3",
+   "usc19",
+   "usc31",
+   "usc74",
+   "valles-marineris",
+   "velstoo",
+   "villimounrock",
+   "volcan-island",
+   "volcano-remake",
+   "wet-pipes",
+   "what-a-great-game",
+   "whip-cliff",
+   "wide-view-mugello",
+   "xr591",
+   "yes-i-m-serious",
+   "zenith-race_1"
+  ],
+  "unseen_builtin": [
+   "scotland",
+   "snowtuxpeak",
+   "lighthouse",
+   "hacienda",
+   "zengarden",
+   "abyss"
+  ],
+  "unseen_addon": [
+   "around-the-abandoned-house_1",
+   "baseball-field",
+   "battery-jumpscare",
+   "bebelious-circuit-1",
+   "charmey",
+   "cyberpark-x-3",
+   "dangerous-mini-plateau",
+   "dani-s-race-karting",
+   "grand-coastia--not-complete--",
+   "inuksuk--alpine-",
+   "jungle-cave",
+   "jungle_1",
+   "lacer-trac",
+   "metal-island-2",
+   "monandgo",
+   "motorsport-land",
+   "night-by-the-sea",
+   "roving-city",
+   "rt2-sunset-speedway",
+   "salzfelden",
+   "stadium-v",
+   "supertux-raceway",
+   "usc70",
+   "what-a-mesh"
+  ],
+  "test": [
+   "cornfield_crossing",
+   "snowmountain"
+  ],
+  "btr_original": [
+   "lighthouse",
+   "hacienda",
+   "zengarden"
+  ],
+  "protected_versions": [
+   "ahhcienda",
+   "hacienda--edit-_1",
+   "old-hacienda",
+   "old-lighthouse",
+   "old-around-the-lighthouse",
+   "beyond-the-lighthouse",
+   "old-scotland",
+   "old-snow-peak",
+   "snow-peak-rework",
+   "old-zen-garden_1",
+   "secret-garden_1",
+   "classic-subsea",
+   "old-snowmountain",
+   "old-farm_1",
+   "bovine-barnyard_1"
+  ],
+  "extra_reference_only": [
+   "along-a-rainbow",
+   "amazonian-journey",
+   "ancient-summits",
+   "bayhem",
+   "beehive--beta-",
+   "black-forest",
+   "black_forest",
+   "blooming-start",
+   "boomyeet-circuit",
+   "bowling",
+   "carnaval-del-cacao",
+   "carousel",
+   "centup-meshurion",
+   "cinema",
+   "city-lights",
+   "city-lights_1",
+   "cocoa-temple--light-",
+   "cocoa_temple",
+   "color-road",
+   "coloured-space",
+   "cube_1",
+   "demon-ravine",
+   "doing-the-dishes",
+   "e-zone---circuit",
+   "eight-j",
+   "experimental-plane_1",
+   "extreme-run",
+   "fast-valley",
+   "flower-tower-valley",
+   "fortmagma",
+   "gears-lane",
+   "golem-bight",
+   "gravity-boost",
+   "green-canyon",
+   "green-hill_1",
+   "happiz-sadoor",
+   "hello",
+   "high-in-the-sky",
+   "icy-downhill",
+   "in-the-lair-of-the-volcano",
+   "interplanetary",
+   "israel-ramat-gan",
+   "japanese-garden",
+   "jumptrack",
+   "kapman-island-resort",
+   "lava-fields",
+   "litspore-moor",
+   "lost-speedway",
+   "lunar-astrocharge",
+   "mesa-party",
+   "mobius-strip",
+   "moebius-track-2",
+   "moria-s-race-racetrack",
+   "mountain-village",
+   "mystic-island",
+   "nolok-s-factory",
+   "old-shifting-sands",
+   "overworld",
+   "peaceful-park",
+   "powder-rush",
+   "rainbow-in-a-prison",
+   "rainbow-star",
+   "random-roads",
+   "ravenbridge_mansion",
+   "red-bovine-ring---south-track",
+   "resort-going-south",
+   "revublik-track",
+   "rocky-splash-effect",
+   "rt6-finny-splashdown",
+   "rv-airport-1",
+   "rv-into-the-cargo-plane",
+   "sandtrack",
+   "scary-swamp-x",
+   "sea-boardwalk",
+   "shifting-sands-rework",
+   "shimotsuma-sweeper",
+   "shipyard-tower",
+   "smash-dark",
+   "space-cake",
+   "stardust-terrains",
+   "stk-algarve",
+   "stk_enterprise",
+   "stormy-pier",
+   "subsea",
+   "subway",
+   "tactical-powertank",
+   "teknofest-parkur",
+   "terabite",
+   "terabite-space-race",
+   "the-chill-house",
+   "the-lair-of-the-volcano",
+   "the-old--old-mine",
+   "the-old-island",
+   "the-old-west_4",
+   "the-valley-of-ice_1",
+   "the-valley-of-liquorice",
+   "toy-block-raceway",
+   "trackeditortrack",
+   "twisted-library",
+   "twisted-library-2",
+   "twisted-library-4",
+   "two-way-road",
+   "valley",
+   "valley-house",
+   "volcan-island--2020-upgrade-",
+   "volcano_island",
+   "voxel-village",
+   "waphin",
+   "warehouse_1",
+   "wreckboor",
+   "x-kart-1",
+   "xuniav",
+   "yenbas"
+  ]
+ },
+ "groups": {
+  "unseen": [
+   "unseen_builtin",
+   "unseen_addon"
+  ]
+ },
+ "version_rule": "protected_versions lists the add-on tracks judged to be older or edited versions of an unseen or test track, by name and lap length (record 4.15). No other split holds an unseen or test track or such a version (tests/test_contract.py). Lap length alone is not a test of a version: 19 training tracks lie within 0.5% of an unseen or test track's lap length by chance.",
+ "same_series": {
+  "about": "Unseen add-on tracks with a numbered track of the same name in the training split: other tracks, probably by the same author and with the same look. A known limitation, kept as it was trained (docs/CONTRACT.md section 2).",
+  "pairs": {
+   "bebelious-circuit-1": [
+    "bebelious-circuit-2"
+   ],
+   "cyberpark-x-3": [
+    "cyberpark-x",
+    "cyberpark-x-2"
+   ],
+   "metal-island-2": [
+    "metal-island"
+   ]
+  }
+ },
+ "tracks": {
+  "a-e-a-arena": {
+   "source": "addon",
+   "lap_length_m": 1005.6,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/104854918862c1e7df8cdaa.zip",
+   "sha256": "d8b196f27e6f266bd6464a5ec7cfdd8d0b48f6ce3a6438276d1d95f56b73144d"
+  },
+  "a-race-in-the-sky": {
+   "source": "addon",
+   "lap_length_m": 3148.3,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/90582201469ccd7fd5c6b7.zip",
+   "sha256": "3a827714cd9be0d51ab6ac84a640c658b78d1f0e860be1876710719e36cfd9e7"
+  },
+  "a-tunnel_1": {
+   "source": "addon",
+   "lap_length_m": 792.9,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/128594426761e1f8ca36b16.zip",
+   "sha256": "558ea739109f20ff5791d7099931a4ca5635502dd657328cf3690ab7b2ed2168"
+  },
+  "abandoned-city": {
+   "source": "addon",
+   "lap_length_m": 621.9,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/5587489356340bea317e1b.zip",
+   "sha256": "29428be465d6afa8185394aeb0f3cb2884d0e863ebf52f75dc9f52e19d0d8172"
+  },
+  "abyss": {
+   "source": "builtin",
+   "lap_length_m": 1262.0
+  },
+  "ahhcienda": {
+   "source": "addon",
+   "lap_length_m": 1134.3,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/132820315067e7155d4d9c9.zip",
+   "sha256": "77035080f7ce01fa413cf7c7abd1101e4049a13bf4be325e02dbad58c170820a"
+  },
+  "along-a-rainbow": {
+   "source": "addon",
+   "lap_length_m": 718.1,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/50762871268ffbb864df07.zip",
+   "sha256": "dbda672bb9f64eb4b3c147fba0ec78bd9f841752a03158d5b826e358a1fab4e4"
+  },
+  "alpine-2_1": {
+   "source": "addon",
+   "lap_length_m": 3786.9,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/7131371857f1883e6c9be.zip",
+   "sha256": "050488de83f7ecdb2297d796b6ad7c9846f59665e397bb54b66213c046aa2ccc"
+  },
+  "altura-geohatia": {
+   "source": "addon",
+   "lap_length_m": 2205.9,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1650448596619965a32bfa8.zip",
+   "sha256": "991d9e37238d7f44aa1839cbeb4f12be407520c312ade4b631a54348fb48a219"
+  },
+  "amazonian-journey": {
+   "source": "addon",
+   "lap_length_m": 1318.2,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1486612266552dac0faadef.zip",
+   "sha256": "6883a77ab75dda8ed034d42c96914d4ad0955f438e952ebe0c53ec86a93569fc"
+  },
+  "ampfing": {
+   "source": "addon",
+   "lap_length_m": 944.8,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/11375848006387f78fcfb9f.zip",
+   "sha256": "116b0d3722e9f27156a80534ae29e99505a3e40c8529769b45eb8f8faf4a51a1"
+  },
+  "ancient-summits": {
+   "source": "addon",
+   "lap_length_m": 1439.0,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/133522274266d9fdd151ac1.zip",
+   "sha256": "827f7c411024ad111d948fd3d6b9b3af86e5f486dfed4dce07cdc3309de88b02"
+  },
+  "aquadromo": {
+   "source": "addon",
+   "lap_length_m": 1107.2,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/20127369345edcd7c9cebba.zip",
+   "sha256": "6e2c321e4a912380e4e34892b6731167c111b062fcfc27fc9ba92db04b1f6de2"
+  },
+  "ardennen-spa": {
+   "source": "addon",
+   "lap_length_m": 4907.7,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/151949371464ca8ed0808ea.zip",
+   "sha256": "944ecccf77e11d7e7a775aafced36c75b2d5803763081afebb529231163bc806"
+  },
+  "around-the-abandoned-house_1": {
+   "source": "addon",
+   "lap_length_m": 466.3,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/11225833176a2db7ed3dc3c.zip",
+   "sha256": "ec2d7abada9f32d6e8574398bebac4210897df1c09eb3f7d281f85ed663d62d4"
+  },
+  "around-the-box_2": {
+   "source": "addon",
+   "lap_length_m": 153.2,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/5365821115d85b59207513.zip",
+   "sha256": "296d386dc5e1f6fedf2f786be953964a32c3edb69e59a25b7009252108b45b5f"
+  },
+  "around-the-forest-lake": {
+   "source": "addon",
+   "lap_length_m": 676.6,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/368291338623d0ce0e83a1.zip",
+   "sha256": "f63d2ba64d6607344b4ecbdddab21707092449b23aca6777d130aa321aa74352"
+  },
+  "art-museum": {
+   "source": "addon",
+   "lap_length_m": 901.1,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/904058541688dfdf5742db.zip",
+   "sha256": "c99e2c384d7a5f4e4409b8d0bb7267d90fa97408404a286bc93cb7a1b36e7f3c"
+  },
+  "at-the-top-of-the-volcano_1": {
+   "source": "addon",
+   "lap_length_m": 516.8,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/17791854955e9ecaf1777b1.zip",
+   "sha256": "cbaab5a4f58d8fa15a38239bc10fbc7b19cee4410c543f65125fd66c3979720f"
+  },
+  "autodromo-lombaro": {
+   "source": "addon",
+   "lap_length_m": 2272.0,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/8071450246277031863534.zip",
+   "sha256": "ba1911826da497bea23a3271a91a0b8eb2d5d0d5be94cc2dbff6c3694868fba1"
+  },
+  "autumn-road": {
+   "source": "addon",
+   "lap_length_m": 1181.4,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/13926575469383c139267a.zip",
+   "sha256": "ad48cd71645f0553f13b0be27e1906c140d31577db8a3792ed7eac76f1232e5f"
+  },
+  "autumn-road-2": {
+   "source": "addon",
+   "lap_length_m": 1027.6,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/12677065196a7c59a05b587.zip",
+   "sha256": "9f200d4f5e59a42a36857b4a79c5c86ddbcf79871e6fbae7f2812289d060f099"
+  },
+  "baseball-field": {
+   "source": "addon",
+   "lap_length_m": 291.9,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/751837867621312b378175.zip",
+   "sha256": "a652b087821759ca793c5a00971a272178639acf425546e8c0922dd621e90625"
+  },
+  "battery-jumpscare": {
+   "source": "addon",
+   "lap_length_m": 1602.5,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1716977055681008d83fd48.zip",
+   "sha256": "9bbe100d69d3feac348f33d6389cf3c9c2b53d2f18d8961de64419c26ae5ffaa"
+  },
+  "bayhem": {
+   "source": "addon",
+   "lap_length_m": 3121.3,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/3310979796909f99126d60.zip",
+   "sha256": "f3a68773b3cb8b0ba2262e5c6d6a8cca08768af26e4d4ccd96e197484f2795ed"
+  },
+  "bbr-01": {
+   "source": "addon",
+   "lap_length_m": 1653.0,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/75122010160b577741346f.zip",
+   "sha256": "ea92b2387af5534b27aa2668ee42273cf731f7f393e7a63735c3c5e5896b7aa4"
+  },
+  "bbr-04": {
+   "source": "addon",
+   "lap_length_m": 1086.4,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/2065042286621d339f5922e.zip",
+   "sha256": "0f6d22c772b022616c28552b0b868312e01952d973490cf558090908d2e74cf5"
+  },
+  "bbr-04-rock-stadium": {
+   "source": "addon",
+   "lap_length_m": 1086.4,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/790065483659b2bb74b667.zip",
+   "sha256": "3882e58b4a66bb893a41f176745be6f8bd6aacb2ac8e6fcbb92ef39b2b46a776"
+  },
+  "beam-runner_1": {
+   "source": "addon",
+   "lap_length_m": 1127.0,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/1439551452632d105c01c58.zip",
+   "sha256": "5626e0b98e0efbed8af79e8b789fe999f769b910f6f31ec9ab6279d834649f43"
+  },
+  "bebelious-circuit-1": {
+   "source": "addon",
+   "lap_length_m": 442.2,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/47964560161c8a901ec6db.zip",
+   "sha256": "308340359cf3c724a0bf431d2c44a9510d205efd8259087d0aa5ec5ae0652904"
+  },
+  "bebelious-circuit-2": {
+   "source": "addon",
+   "lap_length_m": 596.5,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/184646707661c8a6583dc26.zip",
+   "sha256": "3cb27d1dc9a45e5e6ebe2af7ba37ac9a88e8d5546937cc3cf26fc18114a881e8"
+  },
+  "beehive--beta-": {
+   "source": "addon",
+   "lap_length_m": 1378.7,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/19412950405d9193346f2be.zip",
+   "sha256": "7a2ca399945cb183e382d4daf3915f4b20f3d62bd3a859e627ac05d94680e8fb"
+  },
+  "beyond-the-lighthouse": {
+   "source": "addon",
+   "lap_length_m": 1080.7,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/192733670769a03f7d9da64.zip",
+   "sha256": "fb0ba4d8485543ecc530196b01837f04396338d11dcc1a7e4562b402b251b379"
+  },
+  "black-forest": {
+   "source": "addon",
+   "lap_length_m": 2613.4,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/14300093475b8568a49c638.zip",
+   "sha256": "04c483dc41d9795b98aa0b99414de438de1d3b3edbae1ae7b6edbd950034cced"
+  },
+  "black_forest": {
+   "source": "builtin",
+   "lap_length_m": 2613.4
+  },
+  "blackhill-mansion": {
+   "source": "addon",
+   "lap_length_m": 728.9,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/16742180135d9a46a1869c1.zip",
+   "sha256": "1174426a5887758c1b628c4ca5137b591f5ff3896b4197311799cf712771a907"
+  },
+  "blooming-start": {
+   "source": "addon",
+   "lap_length_m": 1182.8,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/14428743296395e5776851c.zip",
+   "sha256": "90b939eff00ed27b46ac53af8528f4c55692de4163bac67681516d514562cb0a"
+  },
+  "boomyeet-circuit": {
+   "source": "addon",
+   "lap_length_m": 1106.7,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/187361157264249abb7bb61.zip",
+   "sha256": "46758bb8c756c93d2ce5166a9f1c855d4dd02970f18d5f5b5294104a08a2f55b"
+  },
+  "bouncy-plungers": {
+   "source": "addon",
+   "lap_length_m": 964.9,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/6951158485ff629faf2cdc.zip",
+   "sha256": "60096a4cccfdbfddc6d14bc5b400c455060301fe610d2b4064dce28db641acee"
+  },
+  "bovine-barnyard_1": {
+   "source": "addon",
+   "lap_length_m": 796.0,
+   "revision": 5,
+   "file": "https://online.supertuxkart.net/dl/10325585195d9be6ce5a2fe.zip",
+   "sha256": "ac4d4dfe0594262da2cc12f1b89869905ec5f56fcdfaaaf6aa519fd635495710"
+  },
+  "bowling": {
+   "source": "addon",
+   "lap_length_m": 746.0,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/8753641415da47d584a329.zip",
+   "sha256": "3ca7a333f86bf7e4b7d357d97d4a235bbf5951c500dd40cd6a23703c9e4eca72"
+  },
+  "bridge-on-the-sea": {
+   "source": "addon",
+   "lap_length_m": 1188.7,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/21168600906a4cec3565db6.zip",
+   "sha256": "9cf3e56185ea83c8f8bf71df533141e9f15f7482b7aee6e4ed645c7fdaf5034b"
+  },
+  "brondehach": {
+   "source": "addon",
+   "lap_length_m": 2861.4,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/9793220336255ee2abc1d9.zip",
+   "sha256": "5023ea604ca2e12477e804b211b0f1d486026475189df805293a3222b1f1a0c3"
+  },
+  "calm-luminous-lagoon": {
+   "source": "addon",
+   "lap_length_m": 1416.8,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/111072680568bdb10f19ab9.zip",
+   "sha256": "d9316fcd5a34be9ac1b877be4094f3050d89220400563898d0c502a2d015cecb"
+  },
+  "calm-village": {
+   "source": "addon",
+   "lap_length_m": 2225.3,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/14002584285d07ce15562a5.zip",
+   "sha256": "0a1dbb63b5e5bd7e137cf4e903dd0391627317830763b176e2411f0d97fc60ca"
+  },
+  "candela_city": {
+   "source": "builtin",
+   "lap_length_m": 1087.7
+  },
+  "canyon-42": {
+   "source": "addon",
+   "lap_length_m": 1267.1,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/456041203688e098c7e6fe.zip",
+   "sha256": "728004dcd91b845f3e2a90139f59a21d31937428d0aedb6caec6ff2e95626eca"
+  },
+  "car-park": {
+   "source": "addon",
+   "lap_length_m": 645.9,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/20636541576536c2dea2261.zip",
+   "sha256": "e945910e8d6582221169dceef35bdd563158e9bb004b80a41ebd1c1e3360f9e9"
+  },
+  "carnaval-del-cacao": {
+   "source": "addon",
+   "lap_length_m": 1386.3,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/73017542562188f16708b.zip",
+   "sha256": "d91f92205a247f2ec7eb8eaaafc4f3b7b9f133b38033a3de17e46044f6bdc79d"
+  },
+  "carousel": {
+   "source": "addon",
+   "lap_length_m": 1833.9,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/9137735605fbfadf6c62f5.zip",
+   "sha256": "aae0d6fdac905e5122be6dd15798e24d7d1d93059cf9505824b9f32a428c79dd"
+  },
+  "casino-city": {
+   "source": "addon",
+   "lap_length_m": 1172.4,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/177922767168c860102ee3c.zip",
+   "sha256": "6e26a8c25b03b5ff69d78df0633bb5f1299327011e8dcb829d6b855217ac4f43"
+  },
+  "centre-vandoeuvre": {
+   "source": "addon",
+   "lap_length_m": 919.2,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/183450090466a10db67fbb6.zip",
+   "sha256": "20d6c367b32f2de53736c63e7cb64028e49882b6a1e900716327e1cd7944578f"
+  },
+  "centup-meshurion": {
+   "source": "addon",
+   "lap_length_m": 3941.0,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/5877279862def403b00b3.zip",
+   "sha256": "d0b3804c69fc29262e6f3d4c04ab31164ea542b56b76782733782bf0a7ced914"
+  },
+  "charmey": {
+   "source": "addon",
+   "lap_length_m": 2488.3,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1730220278627704e5469ac.zip",
+   "sha256": "cd30f59d8348e2de47fd153f9fb45953f7277119d17b8a8e573ab4dad6a236e9"
+  },
+  "chemisay": {
+   "source": "addon",
+   "lap_length_m": 2230.6,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/9133333706258499843478.zip",
+   "sha256": "714c11419fba704c43404ce3f1788188245a8b267ffdc7d6fb664a921b3542db"
+  },
+  "china": {
+   "source": "addon",
+   "lap_length_m": 928.3,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/11083758895d8881b9db7c9.zip",
+   "sha256": "0d0394091b1423f8eb51a0cf0eaa12686087a20707581bcba2b317966d659004"
+  },
+  "christoph---s-living-room": {
+   "source": "addon",
+   "lap_length_m": 1392.8,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/13694571606a91abc4c0f5b.zip",
+   "sha256": "27eb82f7970bc3bb2d0560a5757fddbb0cbdeea9a5dab03473fbe8237dc73d3b"
+  },
+  "cinema": {
+   "source": "addon",
+   "lap_length_m": 2830.6,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/99212593764f494d397036.zip",
+   "sha256": "04345eea6d5157465e0c0412985afc20d2ee6fd325540d0787d5ef8efac0826c"
+  },
+  "circuit-board": {
+   "source": "addon",
+   "lap_length_m": 596.1,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/187138739655f3e218f31f.zip",
+   "sha256": "1b9038906970bf7a1310791957c838be2d8e994cfc6b52300c71fff4678c9ba5"
+  },
+  "city-lights": {
+   "source": "addon",
+   "lap_length_m": 1773.2,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1155144595579ab558bce99.zip",
+   "sha256": "1cb7c2e6d3d3854d4609aba72c20a44db4b0631218e64c68c0d2e3bb3b9fd83e"
+  },
+  "city-lights_1": {
+   "source": "addon",
+   "lap_length_m": 1773.2,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1976605370608779a479889.zip",
+   "sha256": "f35be72fece44074aad0ac7dd896d9a94ae770c3ac52c0a549868fa0819d05c3"
+  },
+  "clash-o-8": {
+   "source": "addon",
+   "lap_length_m": 520.1,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/12179255856740fa5be2c7d.zip",
+   "sha256": "f5996b9d8f462e2c3f0d9f34323ceef2f40f536aa56d694ae648d9f2171872bc"
+  },
+  "classic-race_1": {
+   "source": "addon",
+   "lap_length_m": 1093.3,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/160134502962597eb978fe5.zip",
+   "sha256": "6fc179892ffcaf0b8c67e0955eedeb7b9fa5cf892337c1189907dbe7ce2d2f26"
+  },
+  "classic-subsea": {
+   "source": "addon",
+   "lap_length_m": 629.6,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/173678856158054d4e2d0be.zip",
+   "sha256": "88b3138e9c33226359081fbbe4a122d1c74e3b4e8aec53c658de9a5613a373a6"
+  },
+  "classic-tollway_1": {
+   "source": "addon",
+   "lap_length_m": 991.1,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/20876666235838706e12b44.zip",
+   "sha256": "05c21ca527ed90bd61f72b5a7c5991cbfcaa79915c6105ee4c299712182ffbdc"
+  },
+  "classic-volcano": {
+   "source": "addon",
+   "lap_length_m": 881.1,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/87669261057ddc9500406a.zip",
+   "sha256": "41b8790e75d77bd8c1855cd6d0ac3965bb7a29459660414c62f9efc24724d648"
+  },
+  "cocoa-temple--light-": {
+   "source": "addon",
+   "lap_length_m": 1386.3,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/30526129357d05834072af.zip",
+   "sha256": "ec31d93417cb0602fdd65a7cc222e9c10240cdc8812a46fef32339e12604c749"
+  },
+  "cocoa_temple": {
+   "source": "builtin",
+   "lap_length_m": 1448.1
+  },
+  "color-dream": {
+   "source": "addon",
+   "lap_length_m": 1288.9,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/1230654521610ff2612735f.zip",
+   "sha256": "4d7869ae94613801e2357ac52e10277fa3e56116e59ab950035303deb6b979ce"
+  },
+  "color-road": {
+   "source": "addon",
+   "lap_length_m": 1297.9,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/30944824168c0777a44262.zip",
+   "sha256": "0e1f3cee029963e5cf646999c011f82ffc493b7be861aac5dc985d2e2315d0af"
+  },
+  "coloured-space": {
+   "source": "addon",
+   "lap_length_m": 1468.3,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/11980451905fcfc04b6e7f6.zip",
+   "sha256": "fc2657e19f852ebc7dd8e4e792bb38e274923f258f54617d692751003b21be5d"
+  },
+  "corkscrew": {
+   "source": "addon",
+   "lap_length_m": 2528.0,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/1607073936ad24d37afe5b.zip",
+   "sha256": "d87e81a0cc7fa544344683d3d17e7e4cf007180613ee3b31dec2fed268099df0"
+  },
+  "cornfield_crossing": {
+   "source": "builtin",
+   "lap_length_m": 1263.8
+  },
+  "coyote-canyon_1": {
+   "source": "addon",
+   "lap_length_m": 2055.0,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/10556127065795663251757.zip",
+   "sha256": "42d9f094148a487098536548f93263357199acaf0f640502a5844e3524d10255"
+  },
+  "crickets-were-here": {
+   "source": "addon",
+   "lap_length_m": 1109.7,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/85700448362c30b1838782.zip",
+   "sha256": "dd9ebf8ad7cb1ec2cc8b55b7c7f26828fc799d1b6ff96fd6b902692550729b17"
+  },
+  "cross-race": {
+   "source": "addon",
+   "lap_length_m": 1411.6,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/172900704557e9a6a38955c.zip",
+   "sha256": "eb34e2c17ea43ba5b8aaa82b65958d9b8e41aed5ab0aae21ad4cf2b6cbb143cb"
+  },
+  "cube_1": {
+   "source": "addon",
+   "lap_length_m": 2105.8,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1099389409625c7f15f0207.zip",
+   "sha256": "e34f846c5c5476c29f8d3e6a48f670f0dc4ea089aecc0217cd0ca186fd6894d2"
+  },
+  "cyberpark-x": {
+   "source": "addon",
+   "lap_length_m": 175.1,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/354979524649b464d5cf8f.zip",
+   "sha256": "6cbb23a9aad4e7a75bb7d0609c6814ea0fed2366a6d037a1ce9aa0483fecf369"
+  },
+  "cyberpark-x-2": {
+   "source": "addon",
+   "lap_length_m": 1146.1,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/498550429649f116a26d54.zip",
+   "sha256": "16f5a4bbc071cb3a4775c4d17b14b7d93b47798f25acdca58ab1fc0e0d536370"
+  },
+  "cyberpark-x-3": {
+   "source": "addon",
+   "lap_length_m": 428.0,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/805381382649f5603127da.zip",
+   "sha256": "86a24a1e5c84ffef7a0774f68c737ae461e094a406a5e02799e1c2b7f90ad59f"
+  },
+  "cz45-dustyrally": {
+   "source": "addon",
+   "lap_length_m": 1187.6,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/136313007962cf83cc963da.zip",
+   "sha256": "bc7985fc1608b7ca8afc67ecebc951a68d934ceda1306aaed0a2ba05102f1e69"
+  },
+  "cz45-hillside": {
+   "source": "addon",
+   "lap_length_m": 2214.5,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/123440967262efe533249a2.zip",
+   "sha256": "29c6cf240b38d654536d63b6c8210f85d57f7342459521a6587cee3e1a72ed88"
+  },
+  "cz45-skhaiway": {
+   "source": "addon",
+   "lap_length_m": 1585.1,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/73943670462cf89903dfa9.zip",
+   "sha256": "a5a4cb1350efa8cbb629441b081d5821a554b49628f67cf9e875715033377380"
+  },
+  "dale-tunnel": {
+   "source": "addon",
+   "lap_length_m": 808.6,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/105779883368628c1368823.zip",
+   "sha256": "272117818453a19417af95bcc0c1fd1cbc5dea07ca9d3ccf94824f589747da7c"
+  },
+  "dangerous-mini-plateau": {
+   "source": "addon",
+   "lap_length_m": 282.7,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1859570465f17c195b7832.zip",
+   "sha256": "0618c13270a0d703a2c70e681e0791ae1b6a152ac4e9ed6d039595e569cad66c"
+  },
+  "dani-s-race-karting": {
+   "source": "addon",
+   "lap_length_m": 4421.1,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/53587563867dc28bcd5f49.zip",
+   "sha256": "8046184cb09fe6596ce839be1dda64411c394ea4e35e447798f1fa5d8eacbc7b"
+  },
+  "demon-ravine": {
+   "source": "addon",
+   "lap_length_m": 1175.2,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/6485143706a9f03c108738.zip",
+   "sha256": "5356bf132c3a307d44e9e8fcc89b4fd3031b070d94d56bd6d850e256944eda5f"
+  },
+  "dirt-1": {
+   "source": "addon",
+   "lap_length_m": 1500.7,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/173565759362ffd5f012120.zip",
+   "sha256": "ce120a9d2134ae44af595e3f258bc3c3543cf475f9fd0aa750f5e6d1acc327ee"
+  },
+  "dirt-6": {
+   "source": "addon",
+   "lap_length_m": 2202.9,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/110097850262fff3587ee0c.zip",
+   "sha256": "7cce71cb4df4df997a494028b7739c349a9dfa371d09b772f2ae017fa61cfe0b"
+  },
+  "dirt-mixed-2": {
+   "source": "addon",
+   "lap_length_m": 1411.0,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/20324975206300eff7d6e30.zip",
+   "sha256": "d28838679ccbb53641355f3d2b167c6d08a7cb87bf9f44141eb2b9fc3164ed9f"
+  },
+  "dirty-stunts": {
+   "source": "addon",
+   "lap_length_m": 1554.5,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/17657460375f4a7537ab8d1.zip",
+   "sha256": "f111dfc7cbb5621924349580436aad3aa6fa932eda0ba4ed225c0f444e98e57e"
+  },
+  "doing-the-dishes": {
+   "source": "addon",
+   "lap_length_m": 362.5,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/7778040395790717862fad.zip",
+   "sha256": "c5dd097ccef96254037ba743c7b9dc84ab23363c32be3b76dd854dfe625d6939"
+  },
+  "double-8-track": {
+   "source": "addon",
+   "lap_length_m": 1136.5,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/1421213539699aff2a96065.zip",
+   "sha256": "6200c05836397437553a0f6a080a563bd65724c67c61bbcde413300cc673a401"
+  },
+  "down-by-the-river": {
+   "source": "addon",
+   "lap_length_m": 737.8,
+   "revision": 5,
+   "file": "https://online.supertuxkart.net/dl/7053389755cfd983d231d9.zip",
+   "sha256": "aadf688cbb609952c45f49e8b4c8b83f63fd030fcae7edc2a89713878eec91a3"
+  },
+  "druid-star": {
+   "source": "addon",
+   "lap_length_m": 1027.3,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1764019503616fad3d10127.zip",
+   "sha256": "82188ea38267107c0e1c2331d610ca4f27dfa19bbe7d3bfddc31afaa4a28ee7f"
+  },
+  "dry-sand": {
+   "source": "addon",
+   "lap_length_m": 1804.7,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/14192216245f147f74138e6.zip",
+   "sha256": "328d38d6ecc26a05fbefd96997751d33dcdf80e069081c2003abe344fc56e115"
+  },
+  "e-zone---circuit": {
+   "source": "addon",
+   "lap_length_m": 1773.4,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/1851495970610ab43654c4c.zip",
+   "sha256": "e8fdf643ad4912e7debffeeedc891a3481ebfafe72ed8ef03487215b2014db3a"
+  },
+  "eight-j": {
+   "source": "addon",
+   "lap_length_m": 536.4,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/137274830864407f3828438.zip",
+   "sha256": "7a5f390f858547a72bf1a62a2a43429190b321baadd3682f66839a1799f3c63f"
+  },
+  "emule-track": {
+   "source": "addon",
+   "lap_length_m": 1064.1,
+   "revision": 8,
+   "file": "https://online.supertuxkart.net/dl/81134076167005ec51db62.zip",
+   "sha256": "4514d1825b1801d2472c134405b6dbef65430e4ae7ac885f0b97853e682500cb"
+  },
+  "ernu--circuit": {
+   "source": "addon",
+   "lap_length_m": 330.4,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/96219503862fc2ba634cdd.zip",
+   "sha256": "33c5a3382a4048e652c50c9df778babba4871a86c7f2e2d8d7ecc87cfb3a6fa0"
+  },
+  "espie": {
+   "source": "addon",
+   "lap_length_m": 4445.5,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/121746216361cbb477c1041.zip",
+   "sha256": "b2cc9551a778fad6def261724bed994ec0dbe054732f3998bc0039f9eef97ff6"
+  },
+  "evergreen-forest": {
+   "source": "addon",
+   "lap_length_m": 1093.0,
+   "revision": 7,
+   "file": "https://online.supertuxkart.net/dl/194253731560ed8d598b735.zip",
+   "sha256": "6cb144f528043415592f879d1fe77b9e3bd00dc289a5ea719756bd5fcdf7aa4e"
+  },
+  "experimental-plane_1": {
+   "source": "addon",
+   "lap_length_m": 2912.4,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/1033267585620bd713098b6.zip",
+   "sha256": "e5a596d2bd39612649dd1a88c4bfdd9f76f4d4edf7309da71c2caf3e44361cc4"
+  },
+  "extreme-dimension": {
+   "source": "addon",
+   "lap_length_m": 2615.8,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/20320655475d9197bbedf4f.zip",
+   "sha256": "90a2b379887e27273973c72454cf236f9498fb5f5ac8d188215b669132734286"
+  },
+  "extreme-run": {
+   "source": "addon",
+   "lap_length_m": 489.1,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/4004026875f00d1a058b4e.zip",
+   "sha256": "c868e271930b2471bedbd9349f8d431b158133e66398cfdc67fe20640ea1cddc"
+  },
+  "fast-valley": {
+   "source": "addon",
+   "lap_length_m": 1295.8,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/145964944859f60deeafb1e.zip",
+   "sha256": "23dfec1e674b21913ef09f59438ada6166498fd8b01bc47059bd7220efee38f7"
+  },
+  "final-gloom": {
+   "source": "addon",
+   "lap_length_m": 1513.6,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/9918037069ee3f718a0e8.zip",
+   "sha256": "59e2972e3504d38158135f7419c47f8f23acc9fff08652a0f697cb350617497d"
+  },
+  "flat-track": {
+   "source": "addon",
+   "lap_length_m": 390.2,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/16406202245ce56e7bdd7b6.zip",
+   "sha256": "bc6ed690b46693efbab4afb93753f8740eae41b1cb53bedffbbfea2db890c3d7"
+  },
+  "flower-tower-valley": {
+   "source": "addon",
+   "lap_length_m": 1313.8,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/156726840469ca979a2dc36.zip",
+   "sha256": "29e4bc38aa81073c84c91923ecc2ca35539750a443fb2c34e57d22238dca6178"
+  },
+  "foggy-mound": {
+   "source": "addon",
+   "lap_length_m": 1327.8,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/3474824225fd654b170605.zip",
+   "sha256": "6178d9b375e30f96fd606936ad1c2d0e4bf61a965afaff7ded3709f3db2d84b8"
+  },
+  "forest-road": {
+   "source": "addon",
+   "lap_length_m": 761.5,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/108543467260ba55b1dac5e.zip",
+   "sha256": "e9e421c85391e1ff81ada7d1e9023e7e28140e4ec8dc1eef0ca73a49084642ea"
+  },
+  "fort-magma-old-stk-0-8-1": {
+   "source": "addon",
+   "lap_length_m": 1086.1,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/17268725465f294f35341a5.zip",
+   "sha256": "74a9c95e1982945bee8b73ebb199bca6254be7d86a420ee84020f1b282b352d3"
+  },
+  "fortmagma": {
+   "source": "builtin",
+   "lap_length_m": 1086.1
+  },
+  "forza": {
+   "source": "addon",
+   "lap_length_m": 4049.8,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/645831684625c42c1946a6.zip",
+   "sha256": "907f81197ef2d97be8d802c013f671a95068c74f42e731ab497cb56a8db4e76e"
+  },
+  "forza-moderna": {
+   "source": "addon",
+   "lap_length_m": 4091.2,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/8655733186aabe678cabf6.zip",
+   "sha256": "7c344952a6c5e2904d5a5016e12d7675db86e67d9f54db672cec4a7f99164d8c"
+  },
+  "four-paths": {
+   "source": "addon",
+   "lap_length_m": 1842.8,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/3976007845f2ea05144003.zip",
+   "sha256": "3cb245c052d380311fbf62fe8f4feaff745a8b9ad8030bcb48875db8323b0975"
+  },
+  "frozen-drive": {
+   "source": "addon",
+   "lap_length_m": 1165.0,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/19286407105e13d27e2e812.zip",
+   "sha256": "b1b18ebadd98209dd4e6165dc2b03d3117eb5be9c8cff5607424d611c5e6b99e"
+  },
+  "frozen-valley": {
+   "source": "addon",
+   "lap_length_m": 3401.2,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/11343472516a63542959200.zip",
+   "sha256": "a60a1b70f5e35bb5ceacbf6ed00d85df73b2eb841d6308d7abc409314efe64da"
+  },
+  "garguree": {
+   "source": "addon",
+   "lap_length_m": 2208.6,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/39397414461c8d0431ebdf.zip",
+   "sha256": "a1405953d480d95266ffb5ce88e5f18c8196002ad19313d679f398398d7054d4"
+  },
+  "gears-lane": {
+   "source": "addon",
+   "lap_length_m": 1294.7,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/1493008479629b9ddcbfc0f.zip",
+   "sha256": "f871a0016b2ac99f63fe165d979b4b730699f88a75bd8e27a10582b2da1fe820"
+  },
+  "golem-bight": {
+   "source": "addon",
+   "lap_length_m": 2254.3,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/45783458268c0737fed209.zip",
+   "sha256": "6eeddeec7c56bde2c195941aa4a26debf4a907003ce998a0395a05206fe074d1"
+  },
+  "gown-s-bow": {
+   "source": "addon",
+   "lap_length_m": 1409.3,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/58823249857c9f218533fc.zip",
+   "sha256": "be04929d076fe53f2732038f60fd8953ccb4a8df45babe084160f325818210d2"
+  },
+  "gown-s-bow--classic-remix-": {
+   "source": "addon",
+   "lap_length_m": 1409.3,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/3329270061b5394a22754.zip",
+   "sha256": "1fb048fd97fbfc169af068e7c6492d454e24cba0b511f9614c6c19bfef6f77af"
+  },
+  "grand-coastia--not-complete--": {
+   "source": "addon",
+   "lap_length_m": 1431.5,
+   "revision": 10,
+   "file": "https://online.supertuxkart.net/dl/1504268603643945375e0e6.zip",
+   "sha256": "92d50b469d1a9d8f04146561c8efb8c26e787d3088c27a5ae361a29bb48bc4ff"
+  },
+  "gravity-boost": {
+   "source": "addon",
+   "lap_length_m": 3151.3,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/32893254566fda2636cd63.zip",
+   "sha256": "36b67e3c0a2f9e6cf9bf716399f761aefa3686806bfd27a8520944423caa17ce"
+  },
+  "green-canyon": {
+   "source": "addon",
+   "lap_length_m": 2214.5,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/169097030959f6d509baa3a.zip",
+   "sha256": "90106e4a55d068d79a8a9a7fe6ccd6d1eb984358b656665348c632f57fcc2942"
+  },
+  "green-hill_1": {
+   "source": "addon",
+   "lap_length_m": 1466.3,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/914147806aaad603eb064.zip",
+   "sha256": "2fb4479a3ba342529ab1fc66ac33814d50260e737ac1c820610a45bbca47f008"
+  },
+  "green-valley": {
+   "source": "addon",
+   "lap_length_m": 1514.5,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/2880105386aab0db453002.zip",
+   "sha256": "d657cc4eadf949fafbab1e2955a78e46766666b5be17cdb0d853c2f8c7dc9723"
+  },
+  "grubby-tricks": {
+   "source": "addon",
+   "lap_length_m": 1340.1,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/91288225366d9fe242ae5f.zip",
+   "sha256": "c90dd4cd33b88a51db5c650265f32b4bce0507d2edd23739aa71bfe8b828b6b8"
+  },
+  "hacienda": {
+   "source": "builtin",
+   "lap_length_m": 1166.5
+  },
+  "hacienda--edit-_1": {
+   "source": "addon",
+   "lap_length_m": 1166.7,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1503015026579ab60ad8a88.zip",
+   "sha256": "183af6f63558eeff760c3fc536e215353c3db7e401b1e9c7e58434e6271aa003"
+  },
+  "happiz-sadoor": {
+   "source": "addon",
+   "lap_length_m": 5120.8,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/14413945045f0ee4ec2ef0b.zip",
+   "sha256": "0d775e4f29eb6883ac6cbea4641cf9bf62221af693561f849a7f6eb85472d7d3"
+  },
+  "happy-birthday": {
+   "source": "addon",
+   "lap_length_m": 726.1,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/120506737064e38208769af.zip",
+   "sha256": "68a9da917e351fcb3ffb98d5bc9de8dd1c1d7f0a5f44ddad2866d2faade4f798"
+  },
+  "hardcore-fort-magma": {
+   "source": "addon",
+   "lap_length_m": 1036.6,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/212899161464e8e914031c3.zip",
+   "sha256": "7df19a668d7ffd89cd91b1840a5726e9dae7bace7b63ca28e21df5b515645ae2"
+  },
+  "hello": {
+   "source": "addon",
+   "lap_length_m": 2176.9,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/219703986611e77f9384bd.zip",
+   "sha256": "d97fc29fde4cca57dfdf7e36cbf456b985fac6d2158ddadd0c34af217989b522"
+  },
+  "high-in-the-sky": {
+   "source": "addon",
+   "lap_length_m": 1193.9,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/18456751405e59d4cabf049.zip",
+   "sha256": "75392cc54503875b39d9d0cc865b9b5b5f2d311e2ddc1efcaa2a114f86fdb6f6"
+  },
+  "high-mountain-race-track": {
+   "source": "addon",
+   "lap_length_m": 2586.7,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/11385625025fa66f2976ac3.zip",
+   "sha256": "aa827a9fbbe714fe2594153349e48131c606f5be11e56d2e218124aeb4afb003"
+  },
+  "hill-valley": {
+   "source": "addon",
+   "lap_length_m": 976.8,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/129232349169aafef7d615c.zip",
+   "sha256": "de55bfc8102e800044dffe6822b7bf2df8724ed955d9fe3fafc11ba4450b04e0"
+  },
+  "hillside": {
+   "source": "addon",
+   "lap_length_m": 911.0,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/107049303664e3eba9486e0.zip",
+   "sha256": "d2f0c1eeb3eb4f4c6f1670d6d43814168b09c682c34dd5ff4d5c7595ccf824b1"
+  },
+  "holiday4way1": {
+   "source": "addon",
+   "lap_length_m": 1449.9,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/16750924355d07cc0aae42f.zip",
+   "sha256": "4983a80802d665dc873b2ad72e882819583ede96d79dc78b4bed7c5aa9f91b1f"
+  },
+  "icy-downhill": {
+   "source": "addon",
+   "lap_length_m": 1526.6,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/3529113235f8604a2abade.zip",
+   "sha256": "7c31fa145f35dba409fdcf38548f2b7c3ae9fda15c1377318b0aeaafefff3c29"
+  },
+  "icy-racing-maze": {
+   "source": "addon",
+   "lap_length_m": 685.2,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/28240419268c0752b33036.zip",
+   "sha256": "fa124e97f50de7de08bdb956b35be6df59850f0f2ce0cf4e156b6d313225adba"
+  },
+  "imminent-cold-effects": {
+   "source": "addon",
+   "lap_length_m": 1519.7,
+   "revision": 5,
+   "file": "https://online.supertuxkart.net/dl/118834126366d9fec907e79.zip",
+   "sha256": "fdc65020669a1cc1469e6c5a3de2257d1a5c992aba055e1350a259144930cebd"
+  },
+  "in-a-cave": {
+   "source": "addon",
+   "lap_length_m": 850.6,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/5614590065e135f46ae3e4.zip",
+   "sha256": "84b4083fb749dc6eb95dc944f6e6ae992c10a4996006ec8d37a3635db2c0e213"
+  },
+  "in-a-pit-ii_1": {
+   "source": "addon",
+   "lap_length_m": 927.8,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/13623350136021ed3125a00.zip",
+   "sha256": "a69169cfc8366183b48e735c143b0dfb01bbc221fcd52accb41bb3731e8694ae"
+  },
+  "in-the-lair-of-the-volcano": {
+   "source": "addon",
+   "lap_length_m": 2817.7,
+   "revision": 5,
+   "file": "https://online.supertuxkart.net/dl/316908331643ec41bedae7.zip",
+   "sha256": "855a6bce86d9928ee90911029e0d93078bbf75dd33460b50176ed163151b5874"
+  },
+  "industry": {
+   "source": "addon",
+   "lap_length_m": 1037.8,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/15042181663974fd64d2ee.zip",
+   "sha256": "e991831718dd2ffeb8af73b44c71099761153041e9455fabc447bfb72a812df1"
+  },
+  "interplanetary": {
+   "source": "addon",
+   "lap_length_m": 1359.5,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/18261235226509ac5d3b040.zip",
+   "sha256": "314fc23c3e8688b1f6fbd04c0070ce7028894d0df35df2940e76a04e06ebf680"
+  },
+  "inuksuk--alpine-": {
+   "source": "addon",
+   "lap_length_m": 2650.8,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/15587467856266e59996011.zip",
+   "sha256": "9cccf099b4778b72b2551d22cf08936fb0795b3d3b54a5c8d22d51aa72034fc3"
+  },
+  "israel-ramat-gan": {
+   "source": "addon",
+   "lap_length_m": 1241.5,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/817497895647f25dccf226.zip",
+   "sha256": "80ea51af06ceeaae5973a974c411a3f291375eb153ddbcdf3eae62f3ee7ddff8"
+  },
+  "japanese-garden": {
+   "source": "addon",
+   "lap_length_m": 2262.6,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/561862736652970243280b.zip",
+   "sha256": "e32766c1a2085a3ac9d5c7f79e114d7ca6653b1fbcce0435a3ff837da923fa4e"
+  },
+  "jumptrack": {
+   "source": "addon",
+   "lap_length_m": 175.3,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/3710588585e94853b66d77.zip",
+   "sha256": "3e6743228ce2c854c1e2ce9242150ad4d5b84d072dfca8ab762210409e967dc3"
+  },
+  "jungle-cave": {
+   "source": "addon",
+   "lap_length_m": 609.1,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/15579288415f89ed75defed.zip",
+   "sha256": "866ce90c9813b3ce174df35610f613698f7f219fe0b8f4dc998270c935eaf6ef"
+  },
+  "jungle-trance": {
+   "source": "addon",
+   "lap_length_m": 912.1,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/5386753436a721f7048fb2.zip",
+   "sha256": "98794293712c3872cd3492144437f20c192c82311347ae6127563ca644c83304"
+  },
+  "jungle_1": {
+   "source": "addon",
+   "lap_length_m": 1424.0,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1922018718673df947957f7.zip",
+   "sha256": "867ae1cc269df5b301c44785a53b45d70e4588fcdf7a434c5526ef6e9f0e809f"
+  },
+  "kapman-island-resort": {
+   "source": "addon",
+   "lap_length_m": 1940.1,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/6221494625f093d8d5b664.zip",
+   "sha256": "8d2344f299463ff62c48f337920cbddfa4331fc752c020c3a5ca4d5a6cfee841"
+  },
+  "kart-track": {
+   "source": "addon",
+   "lap_length_m": 1686.3,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/109531988765663c8bca6c1.zip",
+   "sha256": "171053e29ab5c937a9d6dc900ee837bdfd165b24341644a3e67b194a7beb2755"
+  },
+  "karwada": {
+   "source": "addon",
+   "lap_length_m": 5213.3,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/1724459016255b0fd1d410.zip",
+   "sha256": "8f291fb1fef388737b51339838fc39e0e64b0abd3ee17fd550d5db714ec28af6"
+  },
+  "knock-knock-phantom": {
+   "source": "addon",
+   "lap_length_m": 847.4,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/7331788736827506da56d9.zip",
+   "sha256": "a0f4edf09a2dcf3680a9f11466e550069628a252e8b536882a98d3a4d962e2db"
+  },
+  "kota-lava": {
+   "source": "addon",
+   "lap_length_m": 1134.0,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/139942512160afc2b09c7e0.zip",
+   "sha256": "63f7ae845ca9bd5a9ff21eeeee0f7113c5d9e9b1fd9fd0e8653560c9fd8225cb"
+  },
+  "kristi-s-park": {
+   "source": "addon",
+   "lap_length_m": 1198.4,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/254194200631225cd97fd4.zip",
+   "sha256": "4c32a24b0769c8f3ac01d6d8af649c99bc4ea607fa23ad12583774f5f8daf98d"
+  },
+  "lacer-trac": {
+   "source": "addon",
+   "lap_length_m": 668.8,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/210356849664ea125ad4bf2.zip",
+   "sha256": "e0f2ba382cff4e333f52fefa2ddeda7f11de514b6fe7e356e3d2c0d08b216324"
+  },
+  "lake-ikeal": {
+   "source": "addon",
+   "lap_length_m": 2019.4,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/3797077315f07a5da4b98a.zip",
+   "sha256": "e09ae6fde809169a6eee24de7c7c5a1f7349cb8b7dfb85ce7948fdea5baa1d62"
+  },
+  "lava-fields": {
+   "source": "addon",
+   "lap_length_m": 1357.3,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/48702619857dc65e8c942b.zip",
+   "sha256": "c2268c1540b4b236bbdb2706eb2d7fbc40056ceed760ff8ec9323993bf7553fd"
+  },
+  "le-mans--lm-track-edit-": {
+   "source": "addon",
+   "lap_length_m": 2951.3,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/7310191906883f79c420fb.zip",
+   "sha256": "9b67e9e667a7b8a1cb8ed19080833fb7227e23ba8f54ec4cc6397271473232b1"
+  },
+  "le-tour-de-l-antarctique": {
+   "source": "addon",
+   "lap_length_m": 3113.1,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/248791571614656c2de028.zip",
+   "sha256": "4137021fd10b8b90f7b000684046317352e07993238e050020a5516f213c5637"
+  },
+  "leaf-clouds": {
+   "source": "addon",
+   "lap_length_m": 1077.0,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/1424633346621ab2339a000.zip",
+   "sha256": "5cbd98883269c180dde219e879dd81aad788ff339cfdf4cc9736afd9ac54c895"
+  },
+  "ledneon-town": {
+   "source": "addon",
+   "lap_length_m": 803.7,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/13117005661070009258a1.zip",
+   "sha256": "e863545a892d1782480ea59c54976f3cc79f46e67e0881f6b24d312a0b39446f"
+  },
+  "lighthouse": {
+   "source": "builtin",
+   "lap_length_m": 879.9
+  },
+  "litspore-moor": {
+   "source": "addon",
+   "lap_length_m": 1414.1,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/1809380272685027c4678af.zip",
+   "sha256": "3c4bd0b0d0b2e9531b5c5d8d900eb7d000b949ef37fd1981b72910bbfb1c9d6e"
+  },
+  "ljubljana": {
+   "source": "addon",
+   "lap_length_m": 990.4,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/705243661630263ce6e302.zip",
+   "sha256": "cac7a006af69b06f901560ef14103f9630a60e53314f2dca6e2315355a08022e"
+  },
+  "llsp01_1": {
+   "source": "addon",
+   "lap_length_m": 1144.3,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/207571607263404fb457b44.zip",
+   "sha256": "38e2c303b28dd2970dfab6b6542943f3dd9b47e4ee73b2b8efebce005b098af2"
+  },
+  "llsp02": {
+   "source": "addon",
+   "lap_length_m": 1037.4,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/890854250642dfcae23c82.zip",
+   "sha256": "46df2ff11347e5b1cfb69c6eefde1e30cd700c63ab114266e24aae2b44a06d53"
+  },
+  "llsp03": {
+   "source": "addon",
+   "lap_length_m": 2001.6,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/76484999368857dcd0404c.zip",
+   "sha256": "093b971493dffa831653e9385cf6a50be3cace9d4d4efa9b970b508cf48368d1"
+  },
+  "llsp04": {
+   "source": "addon",
+   "lap_length_m": 921.9,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/62512754863ccb50573908.zip",
+   "sha256": "1201aa02c4bebe38a4c0d93104851f84ebe43a638ca3763c7a10aec4f3c4ba00"
+  },
+  "llsp05": {
+   "source": "addon",
+   "lap_length_m": 1542.9,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/680957036785a76246271.zip",
+   "sha256": "7fbc87615ea91d802a300e981f7ebb90123268f2979b5590e56e56505bd6bcb1"
+  },
+  "llsp06": {
+   "source": "addon",
+   "lap_length_m": 4212.3,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/11110795296904df9cecd3a.zip",
+   "sha256": "dc3971569627be16d40c20815099dbfb026e92a2e23ab7727e4146d262a40d2d"
+  },
+  "lost-chasm": {
+   "source": "addon",
+   "lap_length_m": 1196.8,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/78608524575b8640d8605.zip",
+   "sha256": "c6cbcd91fa476b50ceafb7815e23d492680232801a94da6fc3dd616f35a80687"
+  },
+  "lost-speedway": {
+   "source": "addon",
+   "lap_length_m": 796.5,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/20601587257d2ffd979b0e.zip",
+   "sha256": "02710e6474e0bd9c73f775571a4311e34684601b8abd1152e0f064b89cea7e20"
+  },
+  "lunar-astrocharge": {
+   "source": "addon",
+   "lap_length_m": 3713.6,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/65501652463c68b617ef5e.zip",
+   "sha256": "41b29226a3b81197d8ed936e64b9d396e49a71e20be98f70429e3fb9e48ce206"
+  },
+  "macabre-dunes": {
+   "source": "addon",
+   "lap_length_m": 724.0,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/88181839468c85dfc38a7f.zip",
+   "sha256": "7f682467e51e182c5df5b363326a0534bcec4e9878c290a2e5c32d9f75b612f1"
+  },
+  "magic-cross": {
+   "source": "addon",
+   "lap_length_m": 1059.0,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/92478695257c71d84419e0.zip",
+   "sha256": "c413f300e4466b292b255f0c4f93653370e41ed374d1049756e23e1bef4abdfe"
+  },
+  "maple-overpass": {
+   "source": "addon",
+   "lap_length_m": 2946.9,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1391493895642dc1e91e49a.zip",
+   "sha256": "300db7549b1240028be82b44b1c163496fa0971906638d5dac891b9707606c92"
+  },
+  "maple-overpass---short": {
+   "source": "addon",
+   "lap_length_m": 1317.2,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/261244849642dc9a54bedb.zip",
+   "sha256": "a0ee96746fdea47613edfd90f4d1b10901f91ab2dd05a00dfd9ab0bb196628cf"
+  },
+  "marine-remains": {
+   "source": "addon",
+   "lap_length_m": 722.9,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/21230306515fea5080c3cde.zip",
+   "sha256": "d86a2560d72bfb1a3d6e5d95386ad87b6c3fc1d4e0253129607dea794daca82a"
+  },
+  "mars-park": {
+   "source": "addon",
+   "lap_length_m": 2052.0,
+   "revision": 6,
+   "file": "https://online.supertuxkart.net/dl/80898116864ca269649374.zip",
+   "sha256": "74d260130f6e38a202bbce21738d7b23d57eec634a19e6f0c36d229144d9f1c7"
+  },
+  "mesa-canyon": {
+   "source": "addon",
+   "lap_length_m": 1272.1,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/16467493206a79bf29b12be.zip",
+   "sha256": "dd1b8c3412cab07b43c71004a76af0ba8f193ce1c159b437834ef8c01097ca77"
+  },
+  "mesa-party": {
+   "source": "addon",
+   "lap_length_m": 1069.3,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/2028465600629fbcca95de0.zip",
+   "sha256": "9653c613a54eba6670683efee4c66fa8c9fb8b0b1fbc241c767599f8cdb8e271"
+  },
+  "messy-pond": {
+   "source": "addon",
+   "lap_length_m": 1097.3,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/87286937864270abfbeb6a.zip",
+   "sha256": "621abcd16c7fed0fff93ebda05046cdd8dad0e33660c49fcf4a8a814ef276b9c"
+  },
+  "metal-island": {
+   "source": "addon",
+   "lap_length_m": 1178.0,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/997073286693f3006306d7.zip",
+   "sha256": "907f2381f28a3b82c15522e615b1987eb95fe31c28669d2cab19db3b5e74e661"
+  },
+  "metal-island-2": {
+   "source": "addon",
+   "lap_length_m": 557.6,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/156566806469af1f59672c0.zip",
+   "sha256": "c22fe719f2479ab586a59bfddd050898e0bad4b04ee648a52ab844aa7b12c54c"
+  },
+  "migrants": {
+   "source": "addon",
+   "lap_length_m": 3586.5,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/197155886255c5255eb5b.zip",
+   "sha256": "d6e4277103642487cefec0683cdd988dd7a12702ada8516bfc30a6d5a49d1176"
+  },
+  "minigolf": {
+   "source": "builtin",
+   "lap_length_m": 750.9
+  },
+  "mobius-strip": {
+   "source": "addon",
+   "lap_length_m": 752.6,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/15007766315fe189e251928.zip",
+   "sha256": "d1b8addb075db79454a0531b4a3a6be9cc89f0e3aabaa382b85e610e351ee15b"
+  },
+  "mod-circuit": {
+   "source": "addon",
+   "lap_length_m": 764.3,
+   "revision": 5,
+   "file": "https://online.supertuxkart.net/dl/11299733346261c2407fcdc.zip",
+   "sha256": "ad884992fba77e483ca0d335c69b6da7351324a71fc77fe2aa66873b3cb79e6a"
+  },
+  "moebius-track-2": {
+   "source": "addon",
+   "lap_length_m": 2854.2,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/198240520060967130771fa.zip",
+   "sha256": "390e475ef0c64ba471f36ce4e9c28e539410b62b50924eb2283cda9adb898e53"
+  },
+  "monandgo": {
+   "source": "addon",
+   "lap_length_m": 2743.7,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/209417067669f3ab65852f4.zip",
+   "sha256": "ce4860009281a1a4e71d8728ef58e0eace8b8eb648460073716303c16f0f2ee1"
+  },
+  "months": {
+   "source": "addon",
+   "lap_length_m": 1248.7,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/2495679546951bfa3abe3e.zip",
+   "sha256": "937f7eaa622e072a4fbe47d30c12428a361ea23aca1330ba2d9654ce23c9565e"
+  },
+  "moria-s-race-city": {
+   "source": "addon",
+   "lap_length_m": 3462.2,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/920728802646ba58257eb2.zip",
+   "sha256": "e8be14c76dbf5b9437e68964f0643c8a0ae8e71d11996e075df28ea7b9191c9e"
+  },
+  "moria-s-race-home": {
+   "source": "addon",
+   "lap_length_m": 3845.6,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/1230718114646ba560eef87.zip",
+   "sha256": "639203b78388660c85d0cef1e08210bf3bf62c7ca95b1271a9ea8fcada9da917"
+  },
+  "moria-s-race-racetrack": {
+   "source": "addon",
+   "lap_length_m": 4458.0,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/12460589964690111e35ba.zip",
+   "sha256": "d68ca76b37b003785f0c38d5daeb942d663f5db3955e664f475058569d680280"
+  },
+  "motorsport-land": {
+   "source": "addon",
+   "lap_length_m": 771.7,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1519848119642c252b3d5cc.zip",
+   "sha256": "fef4c35e7f1666f9b6f99bd7ff23a953fc453bf3a16bccfc3ffbe6e6d2799408"
+  },
+  "mount-lago": {
+   "source": "addon",
+   "lap_length_m": 1928.8,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/1077710616a89d7249ff8c.zip",
+   "sha256": "f3cf8940c4ecb1090c30637d7785f6f3887ccb94859398eec72571cedcc50f0b"
+  },
+  "mountain-village": {
+   "source": "addon",
+   "lap_length_m": 1791.1,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/22449578857d19acf60d61.zip",
+   "sha256": "6abbff10fb1993253557321f6efafc1b46e63882000a49fa5f1bfc1f8cdac725"
+  },
+  "mystery-island_1": {
+   "source": "addon",
+   "lap_length_m": 690.2,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/5508737957d08007ec5b7.zip",
+   "sha256": "0ef2b7fcde9de0c60b98a71bae49dd4164bd8a8c1b154da6ffdcbaade857997b"
+  },
+  "mystic-island": {
+   "source": "addon",
+   "lap_length_m": 1668.7,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/166467299657d8382f48479.zip",
+   "sha256": "4e404fb1820564845cf3ca2ef5e5079cfb0e6d43ae4ab652967020dd7e64b008"
+  },
+  "narrow-woods": {
+   "source": "addon",
+   "lap_length_m": 931.3,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/7126280465f9d5e42048c0.zip",
+   "sha256": "c0926a001dbcd8fae34c564f6ffbbfc7cfa93c94dea6ed01af679e4e7317f9fe"
+  },
+  "nasty-void": {
+   "source": "addon",
+   "lap_length_m": 1283.1,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/7924983775f1c94f94eaf0.zip",
+   "sha256": "5ad04590de3921d54c55d258c26d26353823f095044ccc4cf11a5e38c8ed9655"
+  },
+  "nature-rock_2": {
+   "source": "addon",
+   "lap_length_m": 1379.5,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/15532764976942f184176b5.zip",
+   "sha256": "eea4ea7e59a4eda0c72f0f46662c1a307d2f66e9eff4fb0321f51478a0f4d749"
+  },
+  "night-by-the-sea": {
+   "source": "addon",
+   "lap_length_m": 454.4,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/211767727957cb52416c079.zip",
+   "sha256": "3e5e0dfe214422417d52453ce7a7cb5ec906eb0cb9300f7f6712d7ce5af5e97f"
+  },
+  "night-megapolis": {
+   "source": "addon",
+   "lap_length_m": 809.8,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/1343146480699879fea9915.zip",
+   "sha256": "efd98755f3417556824cdcede6dc61f49fa6eb98c228874205acdade10d42586"
+  },
+  "nitro-island-": {
+   "source": "addon",
+   "lap_length_m": 1254.0,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/18189735856446abaf3af30.zip",
+   "sha256": "24c76f73e2ef322b93b37d48183c8addb545db76296edd98c457df02ff9e6429"
+  },
+  "nolok-s-factory": {
+   "source": "addon",
+   "lap_length_m": 724.3,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/90202785957e03d7d49dcb.zip",
+   "sha256": "a419a2c344fcece6acbb2927e60155980b465d3905ef658734ce8b306d4bb6a9"
+  },
+  "northern-village": {
+   "source": "addon",
+   "lap_length_m": 1107.0,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/12392198986a9c219d55da2.zip",
+   "sha256": "a42e85bdd5885078357f8df5d604fdddefc22964170dd66a2451abd1c924c738"
+  },
+  "old-around-the-lighthouse": {
+   "source": "addon",
+   "lap_length_m": 879.8,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/103055717063f0e5ad07d8d.zip",
+   "sha256": "d079200b30980b0e1c5c7ee6885c9d71b09ca285be8edd1023990067aa359f36"
+  },
+  "old-crescent-crossing": {
+   "source": "addon",
+   "lap_length_m": 1736.1,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1051489420579e49f482472.zip",
+   "sha256": "6ea924b136ff51fcdfa316c18d0a7169772f08adf6631bb4d69444079927b70e"
+  },
+  "old-england3": {
+   "source": "addon",
+   "lap_length_m": 1329.4,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/74210820257d1b4acbb443.zip",
+   "sha256": "ef795a99c3a7aab2a666351c312f558b2d647628aa1037ffbbdeb13e7f9cfe3b"
+  },
+  "old-farm_1": {
+   "source": "addon",
+   "lap_length_m": 796.0,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/20443363455e6572d94a61f.zip",
+   "sha256": "5b2a68146d0d0826f3873a901ca362ae554fe54b19a58a10b277b66f9c00a385"
+  },
+  "old-fort-magma_1": {
+   "source": "addon",
+   "lap_length_m": 1027.7,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/4680148057d086cd03c0f.zip",
+   "sha256": "5db1b3e8da86515734670cfb14361de09a55cae265d68afed3f686d479222605"
+  },
+  "old-green-hill": {
+   "source": "addon",
+   "lap_length_m": 1300.0,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/668551172644863b6f2498.zip",
+   "sha256": "4c17630a8cc135e0c9a096a6156fb60176d07caf699ead7f7d42ce03f3e23c17"
+  },
+  "old-hacienda": {
+   "source": "addon",
+   "lap_length_m": 1166.7,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/1798957464e8c84ae3ea4.zip",
+   "sha256": "f1465896a6219076ad4dc9029795b1b00272ac9a8614e5f798d954343ec97803"
+  },
+  "old-lighthouse": {
+   "source": "addon",
+   "lap_length_m": 592.7,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/9127066957e2d8fda8a4c.zip",
+   "sha256": "6cbe8a45472e98e48285cdbcd4b4f962f2d8b00e8d0b8c57081e7220b03cc1fb"
+  },
+  "old-math-class": {
+   "source": "addon",
+   "lap_length_m": 400.0,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/835453239579c64f1511fa.zip",
+   "sha256": "2a570cc34026b95e980a39bbb48d2cbe60602de4dfc97e25f61bf56d17d307ea"
+  },
+  "old-mine--edit-": {
+   "source": "addon",
+   "lap_length_m": 1169.7,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/181151301457d435dc56ac1.zip",
+   "sha256": "d026097713252c96491dc8984dcee2f89c7af22adb9439201b2d3461100a63d9"
+  },
+  "old-minigolf-mischief": {
+   "source": "addon",
+   "lap_length_m": 756.9,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/154421706766f110ad82d0b.zip",
+   "sha256": "6cb21d778b64e3629b7232afc02a9a0e0de902176ce6b16304fe055eb6b0fee7"
+  },
+  "old-rome": {
+   "source": "addon",
+   "lap_length_m": 1164.7,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/3503702655b5c28f9248d3.zip",
+   "sha256": "d5bb95a09c54f1bc487a33dc6ed3c93ac293fe4762bf9eaad54a095bba67ab4e"
+  },
+  "old-scotland": {
+   "source": "addon",
+   "lap_length_m": 1328.7,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/44781435366b0fd1c410a3.zip",
+   "sha256": "1e7a6547bd2146e2c8517c38234d2739ea72e7cd566b5c1d48b8a906f495a432"
+  },
+  "old-shifting-sands": {
+   "source": "addon",
+   "lap_length_m": 1199.7,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/207978529964e7c37086cea.zip",
+   "sha256": "9d4fc073fb479731e19c142a8ab6f22a0d6107c52d592ad9ff2d8d9ce823a68b"
+  },
+  "old-snow-peak": {
+   "source": "addon",
+   "lap_length_m": 982.2,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/207193434863efee3ef002a.zip",
+   "sha256": "d45fe0eb3beb8f26075b5752799616fbaaa7856b557b25062bce4c1a3524a8eb"
+  },
+  "old-snowmountain": {
+   "source": "addon",
+   "lap_length_m": 1147.0,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/11120653957e18c44b7e1e.zip",
+   "sha256": "9318d8f7db89f031276777d65e7d9b142f08bcca7c6b9d91392ec0c074bc635a"
+  },
+  "old-star-track": {
+   "source": "addon",
+   "lap_length_m": 1331.3,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/21738433163989ff288f32.zip",
+   "sha256": "0a42bc7b52ebd5b8718d429b8f63bf1613e99acf3466d0a83299b4b2e9b48f2c"
+  },
+  "old-traditional-shifting-sands": {
+   "source": "addon",
+   "lap_length_m": 830.1,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/94766181057d1b44c90f5a.zip",
+   "sha256": "89b656cc10ce06cabf51ea21249aaf642a1836fc70d30100bb9eb5cbda8503cd"
+  },
+  "old-xr591": {
+   "source": "addon",
+   "lap_length_m": 1364.3,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/265604438579ab79c7883d.zip",
+   "sha256": "ec51462fbab8d62c1a8f876f13529e5517085bbeb68c6b5de8fb41768cb26cf2"
+  },
+  "old-zen-garden_1": {
+   "source": "addon",
+   "lap_length_m": 712.8,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/12659536995f1056945a779.zip",
+   "sha256": "06afd5fc6971fae183b83486e420a2f8d98fc3bb14ab840fdff666b798e6c957"
+  },
+  "oliver-up-class": {
+   "source": "addon",
+   "lap_length_m": 494.7,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/14043905664f7d8ecb1d85.zip",
+   "sha256": "dfbe3cf84faae5b478adbd249a01e4a65f9616c5e5f36fdda33822a7089bf787"
+  },
+  "olivermath": {
+   "source": "builtin",
+   "lap_length_m": 496.1
+  },
+  "on-an-iceberg": {
+   "source": "addon",
+   "lap_length_m": 2210.1,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/4705638035d9198b6efb6f.zip",
+   "sha256": "62309573dc70bc5e10178cbd8f6358b08fa7c0f7708201a67b7bb244048d6e43"
+  },
+  "on-the-beach-x": {
+   "source": "addon",
+   "lap_length_m": 1500.8,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/371368575694afc2083d5a.zip",
+   "sha256": "2d9c431ddf1577285873f8b18e2da961fb0960a9415b20f3d833b71263083d83"
+  },
+  "on-the-beach_2": {
+   "source": "addon",
+   "lap_length_m": 1511.9,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/7685625036769f6afbdec0.zip",
+   "sha256": "73ee7e69bc51fb1de610a992244037684efeaf39b143b53f79f96c6b624326dd"
+  },
+  "on-the-beach_3": {
+   "source": "addon",
+   "lap_length_m": 1511.9,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1220233565591142a597eca.zip",
+   "sha256": "b6d42dd1a84bc3ba81c4540925f8dae37a14ec19db77762d8b6b1b15eee445c0"
+  },
+  "origami-animosity": {
+   "source": "addon",
+   "lap_length_m": 1801.7,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/5063054475f07a4f7db256.zip",
+   "sha256": "283e5122ee0df9630a5f077a3fee40f51c9b4a77b4a3284a9b5344274a225ca3"
+  },
+  "original-shifting-sands": {
+   "source": "addon",
+   "lap_length_m": 891.2,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/17504781396857f5d5c1699.zip",
+   "sha256": "9d7a792012308f8ea2bb1e72675165d18a470cf59a1ebfb8b471533539a0b10f"
+  },
+  "overworld": {
+   "source": "builtin",
+   "lap_length_m": 1466.8
+  },
+  "palm-coast": {
+   "source": "addon",
+   "lap_length_m": 1041.1,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/7518279705f6f9dc68aaba.zip",
+   "sha256": "3a21b38b58fa7c68403108e5c36bedf50092daf309efa88cbf65395baddd53fe"
+  },
+  "palm-mountain": {
+   "source": "addon",
+   "lap_length_m": 1220.4,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/123941892965c15aec22907.zip",
+   "sha256": "ce5164e14db5ae6e4af9a4c01169c858d524f4b84c21da7cdf8a285075482484"
+  },
+  "palm-valley": {
+   "source": "addon",
+   "lap_length_m": 3284.8,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/145612287164fc9e5362b76.zip",
+   "sha256": "1c2cd923c82c709060454c3350167f34c6c0717866cbfa6da939fff58af48d68"
+  },
+  "paper-arena": {
+   "source": "addon",
+   "lap_length_m": 588.6,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/21461887975edf8135c9e0b.zip",
+   "sha256": "679ff874b4c6c4d27d6cb64394f97cd208ef576a601be60f32f6a32d97a5313d"
+  },
+  "parking-drift": {
+   "source": "addon",
+   "lap_length_m": 1560.1,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/12492438935fbf59ea1272e.zip",
+   "sha256": "bd8554c28c31b2250b2feb09664a7e3ff3d101d5e9eedea7c060ec792b0ad9fd"
+  },
+  "party-in-forest": {
+   "source": "addon",
+   "lap_length_m": 1093.7,
+   "revision": 5,
+   "file": "https://online.supertuxkart.net/dl/22680417160ed8dc51180e.zip",
+   "sha256": "02e96484b5662405fde795594ca3783c132ecb5363f0533a7b10d081aed6b39f"
+  },
+  "party-in-the-lake_1": {
+   "source": "addon",
+   "lap_length_m": 388.0,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/19984822176338f51116354.zip",
+   "sha256": "96a837bc27e28b336745ef08f89727ebbd81fa6b2ec95b1b0f46ad85902b2492"
+  },
+  "party-night-forest": {
+   "source": "addon",
+   "lap_length_m": 918.9,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/95192054763458e3b18246.zip",
+   "sha256": "4f51a282361393f267dbd04581a15e149d70c41aaba56a1d532132bdda99b859"
+  },
+  "peaceful-park": {
+   "source": "addon",
+   "lap_length_m": 796.0,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/110801901557eaf989300b9.zip",
+   "sha256": "7b48feac1247940fd19a558b83c0b0d87c994e24c1291698e96efb618b15590b"
+  },
+  "phantom-forest-1": {
+   "source": "addon",
+   "lap_length_m": 1537.5,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/10685236156ad70efe5d820.zip",
+   "sha256": "e8c73440a2dcaf2bb2225cbc7c6fa1b7ce9748daf5cde7c5af827584074c4449"
+  },
+  "pinabashi-park": {
+   "source": "addon",
+   "lap_length_m": 1440.5,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/167930130662742eaf595aa.zip",
+   "sha256": "cd071a9edef76d87a71344e218cac00112a57506566da5aeae579643c5ccf118"
+  },
+  "pipe-track": {
+   "source": "addon",
+   "lap_length_m": 1321.3,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/808920085fd7ed5e626bf.zip",
+   "sha256": "67f756348411f06c55fb524c389971dcab8b42782f944340bd8b810ee6497ea4"
+  },
+  "pipe-track-space-race": {
+   "source": "addon",
+   "lap_length_m": 1321.3,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/16718099896434b22bcf7ee.zip",
+   "sha256": "1a4b270e6a66ca227470c0909e5e49cf1c65cfb30104e8b92179b953a5dac93b"
+  },
+  "powder-rush": {
+   "source": "addon",
+   "lap_length_m": 2571.4,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/21046352705e6dfdfc99c7d.zip",
+   "sha256": "296c1a6346cedab36f3909d17c66bea7e3f81eef66fd7a55ebf15738cef168ee"
+  },
+  "prenzlau-road": {
+   "source": "addon",
+   "lap_length_m": 2282.8,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/7029397162699b52ccfa8.zip",
+   "sha256": "6bd962f1169695f3d6730b970118d28749ce12d3eac1a23ef189eecf2d75c62f"
+  },
+  "pyramid-clock": {
+   "source": "addon",
+   "lap_length_m": 945.0,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/2038365255f059a89d9cdf.zip",
+   "sha256": "530b04dd09578e92dcb6bfe23a791a29318f365afcfec026e763706150c8b8f4"
+  },
+  "quattreo": {
+   "source": "addon",
+   "lap_length_m": 752.3,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1848217285603b9be242a2a.zip",
+   "sha256": "15f4a76e4bd06c2673bcf4c48622f6df1d21167e9c62750bfcf5593c3ea096d6"
+  },
+  "race-the-halls": {
+   "source": "addon",
+   "lap_length_m": 895.6,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/50907420365665ab18bb1e.zip",
+   "sha256": "b506ce2363c27d053bf2147a09a0c2f05befc75de50a8d715ea400eef0c9a207"
+  },
+  "racer_1": {
+   "source": "addon",
+   "lap_length_m": 2066.5,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/16777537726483e06c081be.zip",
+   "sha256": "9dc879ee8805f19418fedfaf135570b0509ad02f8e0bffd24bbb6bf2defdb667"
+  },
+  "racetrack": {
+   "source": "addon",
+   "lap_length_m": 982.6,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/605652075d9197f4105b7.zip",
+   "sha256": "833baf374a2058fd81a0084c532c398644afb738695e39ce50a5e7251770cac0"
+  },
+  "racetrack-remake": {
+   "source": "addon",
+   "lap_length_m": 586.0,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/18373946385ec91f6eabdba.zip",
+   "sha256": "90aea08ee98bafd47366d0f1f23114aa378089ae77fe8cd3806886605183756e"
+  },
+  "rainbow-in-a-prison": {
+   "source": "addon",
+   "lap_length_m": 1714.0,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/98715671463c49bf9eb24a.zip",
+   "sha256": "9db0c5af6d1399d6ba5b93dd61ad4a30eb74c677966b6f9213be834ca00dcf75"
+  },
+  "rainbow-star": {
+   "source": "addon",
+   "lap_length_m": 909.2,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/14262221706913c3453a2be.zip",
+   "sha256": "3745153064f4f8b37482cd67c70669c23cd43998e8e413803c08bbdfbc33b2b9"
+  },
+  "rainy-swamp": {
+   "source": "addon",
+   "lap_length_m": 1102.1,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1488984459690b798bd8d01.zip",
+   "sha256": "7e7b18b5cd457a83a5596565e945276d42aca1adb7f31057713dc0f4fbd3d487"
+  },
+  "rally-fantasy": {
+   "source": "addon",
+   "lap_length_m": 1190.9,
+   "revision": 6,
+   "file": "https://online.supertuxkart.net/dl/116586470561296bb93be44.zip",
+   "sha256": "e30b6175115e6768a6c413c4ce86c6e14399afa0744f6473d71621f08327becb"
+  },
+  "random-roads": {
+   "source": "addon",
+   "lap_length_m": 756.9,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/11435256435fab91fb5af64.zip",
+   "sha256": "7f5a7bc41e627407fc280d7f11ec875df093be089f8f43915cad6afc7c1d7f94"
+  },
+  "ravenbridge_mansion": {
+   "source": "builtin",
+   "lap_length_m": 1487.5
+  },
+  "red-bovine-ring": {
+   "source": "addon",
+   "lap_length_m": 1857.3,
+   "revision": 5,
+   "file": "https://online.supertuxkart.net/dl/4761709466a102a3b1cc5.zip",
+   "sha256": "de1727d5c8072d7d0a1b5c9d55dbafbebecbacadbc29c930623050d6f321600f"
+  },
+  "red-bovine-ring---south-track": {
+   "source": "addon",
+   "lap_length_m": 1229.9,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/19944619046596d003c73fa.zip",
+   "sha256": "0862cf8691c587dd7c99e93d49f0cf447b8d49d32cb1d9773b976a7245148905"
+  },
+  "resort-going-south": {
+   "source": "addon",
+   "lap_length_m": 850.5,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/61567899169cd3d2aab0b8.zip",
+   "sha256": "a83a04a0f73c22b6b05f3eadfa15631f81dce9ebbbda35613a636b43a7f5dff7"
+  },
+  "revublik-track": {
+   "source": "addon",
+   "lap_length_m": 509.8,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/2273989606084cfef09dbd.zip",
+   "sha256": "bf84b81b18e2f860cf6f74d1bd32f204f97d6d01a0a813e6d6c1f5e3be64da11"
+  },
+  "rhomboor": {
+   "source": "addon",
+   "lap_length_m": 1281.5,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/11411881935f1b1ff25548c.zip",
+   "sha256": "5cf49662668bdaa893ffc9df4f8eec808e854fd95b1a1aac35ddd74609976564"
+  },
+  "ribble-raceway": {
+   "source": "addon",
+   "lap_length_m": 1485.6,
+   "revision": 5,
+   "file": "https://online.supertuxkart.net/dl/155358154869d41b55bf6b0.zip",
+   "sha256": "55890e57759e9531a8fede2394bd02b41d450dab61659f6eeac4c5baf3ab0ef6"
+  },
+  "roadraces": {
+   "source": "addon",
+   "lap_length_m": 1395.5,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/175853046862e1facf49eaf.zip",
+   "sha256": "1c62f023e514c852beb88ad42eeca51feafabaaa42e5fa9602c8193c750024ef"
+  },
+  "roadraces-starry-night": {
+   "source": "addon",
+   "lap_length_m": 1395.5,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/128457966965a4c948b29d1.zip",
+   "sha256": "cc2ee19c21f73fe2b794e3c37ea557e88fdefad84b1ee8ef0c51d82a3c84e29c"
+  },
+  "rock-stadium-moon": {
+   "source": "addon",
+   "lap_length_m": 2016.8,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/197638889666bfa656e8dc8.zip",
+   "sha256": "69b8e23547849b629fe61632b8b61121bf5f89f293d7ef0af22e4c9f1660d331"
+  },
+  "rocky-polygon": {
+   "source": "addon",
+   "lap_length_m": 1544.5,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/34989994164dc0a9163a57.zip",
+   "sha256": "c68aeab37aa94cef81cd3d14444a8122291b9e917ecadbe3e3ce8d659729bef6"
+  },
+  "rocky-splash-effect": {
+   "source": "addon",
+   "lap_length_m": 1560.1,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/12157413716a808ea651c9d.zip",
+   "sha256": "ebf4d3082d2036fbc9b2f613c8f149059770c8a87fa8a6dbe4450744dd9ce042"
+  },
+  "roving-city": {
+   "source": "addon",
+   "lap_length_m": 484.3,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/6497811215f78b5f1b740b.zip",
+   "sha256": "8d601d51bb2f836c986ae1ef48803e186dd382b46e8347b31876ac0cfcfa8440"
+  },
+  "rt1": {
+   "source": "addon",
+   "lap_length_m": 924.9,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/166614744361201dac6fd86.zip",
+   "sha256": "c3e76ef347b3bc2737a24f894489201c30122add9977fbbfa9ff448c0f0b7050"
+  },
+  "rt1-ernu-circuit": {
+   "source": "addon",
+   "lap_length_m": 1351.1,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/1197376360630af2dc78afd.zip",
+   "sha256": "8f183075600cf34dabc24c425e1ac1c8cabb2af850e2ea5dc72b4015445c0c17"
+  },
+  "rt2-sunset-speedway": {
+   "source": "addon",
+   "lap_length_m": 1206.0,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/1143396111648dad6d7460a.zip",
+   "sha256": "ef5101ec671af139b4c317bbc4021745a85590bbc9187155cc6df428ac6b40d9"
+  },
+  "rt3-pit-time": {
+   "source": "addon",
+   "lap_length_m": 1414.2,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/1759700139611b86cfe9eda.zip",
+   "sha256": "b76c50e9f3dc28cf202c5fd6bacd186c77eecdaa15e887663030747999844801"
+  },
+  "rt5-lime-windland": {
+   "source": "addon",
+   "lap_length_m": 1331.9,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/144122034463012feb0342d.zip",
+   "sha256": "46e923a76ff25949e0f1e1502d66a7b6ddcb23a51024d1afe98c373e902ad729"
+  },
+  "rt6-finny-splashdown": {
+   "source": "addon",
+   "lap_length_m": 2288.8,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/153210636364eb44a4e01c6.zip",
+   "sha256": "b3b4921b7fe2d19677dbfddd758ea117ba15a54c598984fd6f82fe8a44cf0035"
+  },
+  "rt7-new-racetrack_1": {
+   "source": "addon",
+   "lap_length_m": 1190.2,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1636605344644faf5d28528.zip",
+   "sha256": "e88e2295ac88b34b92b0ceb2abb89afdeca79d9bd1cd0809c7644329e907c2e7"
+  },
+  "rt7-retro": {
+   "source": "addon",
+   "lap_length_m": 589.1,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/170862992665e37843b9d45.zip",
+   "sha256": "27b2f65a8e95768d8177227a9e4f2926955f62764e9dd0492027c3e5aec97d19"
+  },
+  "rt8-waterfall-gardens": {
+   "source": "addon",
+   "lap_length_m": 1331.6,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/179040610268c075eaebd2f.zip",
+   "sha256": "99c500ea54042c4614e35c7056fc538e36b5758803045c6b4dcdad57fe1ec48b"
+  },
+  "rt9-country-city": {
+   "source": "addon",
+   "lap_length_m": 3520.3,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/5844135606a81a58d8318d.zip",
+   "sha256": "a6528552833383ff747a6fe47e047ba7466efc7fee0720d53b4859d7d5b0e476"
+  },
+  "rv-airport-1": {
+   "source": "addon",
+   "lap_length_m": 1309.5,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/1707973411691a564061338.zip",
+   "sha256": "80f856cf8ccf95ea73f6428db51cf579ea6b52c1de3cf3cba8c26779721b52fc"
+  },
+  "rv-cardboard-castle": {
+   "source": "addon",
+   "lap_length_m": 1126.5,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/593535224692771bee45b8.zip",
+   "sha256": "2d6c2f91accba8295e8453e7d22af17e96844cd189887ddbdec053186c1bc6a0"
+  },
+  "rv-crystal-caves": {
+   "source": "addon",
+   "lap_length_m": 1870.4,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/6478480869750f8349d99.zip",
+   "sha256": "c18105cebe8bf851208dafcd14b213d68926969dd49f3851ae13860e9d3279be"
+  },
+  "rv-game-room-1": {
+   "source": "addon",
+   "lap_length_m": 1061.4,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/16706080846969247d5ef2f.zip",
+   "sha256": "4704edc6d01ce7b2393797e58e78b8de227fa75a75edf4f9acd258ec79721fe7"
+  },
+  "rv-home-2": {
+   "source": "addon",
+   "lap_length_m": 1455.0,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/1243965945696fa4024b55e.zip",
+   "sha256": "18719187315c72b03ea5f50740d42b87a4f9a11b2d09fa4a303fc51f5d45f06f"
+  },
+  "rv-into-the-cargo-plane": {
+   "source": "addon",
+   "lap_length_m": 5080.0,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/9027192896929a3221df01.zip",
+   "sha256": "0a9f42f03b543819b153b5fbce39c2e15f358c2f728677258c1ba5494627fead"
+  },
+  "rv-office-1": {
+   "source": "addon",
+   "lap_length_m": 1282.9,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/8060133236975168f8806b.zip",
+   "sha256": "c8a4a267d0334ce2345a36c74eaa3e4b8a665265eee65ff543002871af14e587"
+  },
+  "rv-school-s-out-2": {
+   "source": "addon",
+   "lap_length_m": 4716.8,
+   "revision": 5,
+   "file": "https://online.supertuxkart.net/dl/2108865386697627ef40131.zip",
+   "sha256": "1b823a47c5cac05b0bba3ee3de5e76156ee7a0e03c7fe7819fdf7ab5c1f3ae45"
+  },
+  "rv-splat-": {
+   "source": "addon",
+   "lap_length_m": 1005.1,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/1620404522697a93f23bb3f.zip",
+   "sha256": "840859cc38f0304f4a455b4807a5574160a903b7beba9e302ff7a9296cb5300e"
+  },
+  "salzfelden": {
+   "source": "addon",
+   "lap_length_m": 2979.2,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/15821745876276e26818007.zip",
+   "sha256": "fe3f1f735df050d66d62de4139167307b92441ef3b00f28b122e0beb870f58ec"
+  },
+  "sand-playground": {
+   "source": "addon",
+   "lap_length_m": 1212.1,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/1234737726699c0e75ab9b2.zip",
+   "sha256": "86e83eb625ec5214d899218b8df95bc7697d8b3e1edfab1ef3a001f3ea480b48"
+  },
+  "sand-road-way": {
+   "source": "addon",
+   "lap_length_m": 1244.3,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/926212386a250cbbd24ca.zip",
+   "sha256": "2327cb4ed86ca421ff88e4d7c7ae95fe56bf58b1361c0438decb54b4166e94cc"
+  },
+  "sandstorm-swirl": {
+   "source": "addon",
+   "lap_length_m": 1341.2,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/187497699565abe74648193.zip",
+   "sha256": "d1357859d4dde9792edcb333dcdd12dc6f16bcfc09a12a29ee76314948891937"
+  },
+  "sandtrack": {
+   "source": "builtin",
+   "lap_length_m": 1199.7
+  },
+  "sao-paulo": {
+   "source": "addon",
+   "lap_length_m": 3029.4,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1894503227631cedc5b6c12.zip",
+   "sha256": "2fee6ab68b64ab0ee33079b28ab4316018bba895c05ae03bb3b8d3d5f9fc0eb3"
+  },
+  "scary-swamp": {
+   "source": "addon",
+   "lap_length_m": 1455.4,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/190203437157c89fe455665.zip",
+   "sha256": "891398c6ffd7c1674b56ae3bb0eae5148ec011ab3ef7be908cd27d34e7587de4"
+  },
+  "scary-swamp-x": {
+   "source": "addon",
+   "lap_length_m": 1059.6,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/5963352046399f95902bce.zip",
+   "sha256": "3d2a7fa0c24199fef7960bfecc4754501f2ac65a327e8201bd3009a075a80165"
+  },
+  "scary-trees": {
+   "source": "addon",
+   "lap_length_m": 1059.0,
+   "revision": 6,
+   "file": "https://online.supertuxkart.net/dl/21082050496a6ef2be09a4a.zip",
+   "sha256": "ca0d726adbeeca87a54935b1a43c2af28e90dfde7b6ce17e350b13f3b5c175a2"
+  },
+  "scotland": {
+   "source": "builtin",
+   "lap_length_m": 1328.7
+  },
+  "scrupt": {
+   "source": "addon",
+   "lap_length_m": 622.8,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/14758342096426ea338b5b8.zip",
+   "sha256": "99a15f581e1915227931c7c7f91e479dfc166a47c5682adb800fd366f16c833c"
+  },
+  "sea-boardwalk": {
+   "source": "addon",
+   "lap_length_m": 603.7,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/9200756065f42c350e0573.zip",
+   "sha256": "cb04cdec95d54c0baf336dfce07256fe1816dfd2a774589e05cbe1ebe2818aec"
+  },
+  "sea-race": {
+   "source": "addon",
+   "lap_length_m": 802.8,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/10414658975ce16c29e0d00.zip",
+   "sha256": "aae84e6259a84d9c16fa18fd095196f17d1f02cd38aed984a0eeab59bbd97339"
+  },
+  "secret-garden_1": {
+   "source": "addon",
+   "lap_length_m": 836.2,
+   "revision": 5,
+   "file": "https://online.supertuxkart.net/dl/56380415963975584f2274.zip",
+   "sha256": "840ddf105088c041a5e4dde7263d04a0933e3ff6cfef587fb1d3233f742a2a16"
+  },
+  "sector-5---mini": {
+   "source": "addon",
+   "lap_length_m": 1217.4,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/199079538765a7d7608ce31.zip",
+   "sha256": "06dbef253318baffd39a4aea99d7690241acbfde37a3189a4db62a71190b2c99"
+  },
+  "sewer": {
+   "source": "addon",
+   "lap_length_m": 1110.8,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/162017691757d5cc3a2366a.zip",
+   "sha256": "22caff395812b6fce128e5261f74a928ce332089f71db37f6f663094d36492d6"
+  },
+  "shifting-sands--timewarp-": {
+   "source": "addon",
+   "lap_length_m": 1098.7,
+   "revision": 5,
+   "file": "https://online.supertuxkart.net/dl/5103440795fccc76cc0687.zip",
+   "sha256": "87007c40d171b96327f4d5faf6511c67545e266f8382f3bdeefdfde1186190b3"
+  },
+  "shifting-sands-rework": {
+   "source": "addon",
+   "lap_length_m": 1198.0,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/148929195763d012729282b.zip",
+   "sha256": "3aff81eab53bbc1d858e9eaf829273ad5d41588c22e7474ae5d9c4325f4c3538"
+  },
+  "shimotsuma-sweeper": {
+   "source": "addon",
+   "lap_length_m": 1898.9,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/1636662206631f8e46e5006.zip",
+   "sha256": "8e9864e0e4c71f0cebfed652b592e8db66d76ab3b5306492ae22033aaf0eba27"
+  },
+  "shipayi-park": {
+   "source": "addon",
+   "lap_length_m": 918.1,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/4234795976a11c3534b65d.zip",
+   "sha256": "be3d263b4d9d49a344e22d35befe3fec91ff28a59af3832e4875a65dd6e18a79"
+  },
+  "shipyard-tower": {
+   "source": "addon",
+   "lap_length_m": 986.5,
+   "revision": 5,
+   "file": "https://online.supertuxkart.net/dl/11472691685f47e389bba97.zip",
+   "sha256": "913905fa7949b464b0d9e78435847300349b7cd26846b9e17d126cb722896503"
+  },
+  "shrooms-mine": {
+   "source": "addon",
+   "lap_length_m": 1050.6,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/6987449369c7b43347714.zip",
+   "sha256": "18fd937fb782ee7cea6c26a8ab147bc639c5b7dd25641f0367b66ac6196b3d4d"
+  },
+  "sky-city": {
+   "source": "addon",
+   "lap_length_m": 714.7,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1301714290697a30d59dadf.zip",
+   "sha256": "803f96c49542d4355f2d242f53cac0bcf1f7d5e24ee468a1d92775e133bba11e"
+  },
+  "skyline": {
+   "source": "addon",
+   "lap_length_m": 1105.7,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/164614204620d903f1af32.zip",
+   "sha256": "bbc8510604898f093277e33748d9fc30ada192c6318faf173ec456c19b6b3ae9"
+  },
+  "smash-dark": {
+   "source": "addon",
+   "lap_length_m": 887.7,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1183277980642fc73864fe8.zip",
+   "sha256": "4de9aa4360eaada44ba6697b4c3b0d1c07658b88e1c81508362e309b9a7df6e9"
+  },
+  "snow-peak-rework": {
+   "source": "addon",
+   "lap_length_m": 992.6,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/172403849264fb65e6e4764.zip",
+   "sha256": "4f668e8cba4bb0499da1855375b70f874970f8af77c34f90d3525ca96e784e82"
+  },
+  "snowmountain": {
+   "source": "builtin",
+   "lap_length_m": 1147.0
+  },
+  "snowtuxpeak": {
+   "source": "builtin",
+   "lap_length_m": 992.6
+  },
+  "sooth-cavern": {
+   "source": "addon",
+   "lap_length_m": 1109.9,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/247237603605279d93e75e.zip",
+   "sha256": "4e7b518d57973da0af12e655589ed0d1126951b118c4cacfba89a615b2633fac"
+  },
+  "space-cake": {
+   "source": "addon",
+   "lap_length_m": 682.6,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/302472134626bfa43c2ec0.zip",
+   "sha256": "47309f5c38e8e42b9491346bf5691f330e71f58d30797eaf42e6478a814d4972"
+  },
+  "space-race": {
+   "source": "addon",
+   "lap_length_m": 1477.4,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/192405266760072fec36ccd.zip",
+   "sha256": "a4b182977cad15cbbb5e47da334cdc178f7e0e08aa377f521bd19d43ede3566b"
+  },
+  "stadium-v": {
+   "source": "addon",
+   "lap_length_m": 301.5,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/5051340376314ea74552af.zip",
+   "sha256": "8d2cc6f9e53a55334e5c77ddda6ad00bfdcd8c984d84ccc6e43d5628a1031902"
+  },
+  "standoor-elevin": {
+   "source": "addon",
+   "lap_length_m": 3440.8,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/12573176866d9fe8eb79ba.zip",
+   "sha256": "b8fb567e97bee8af6b52f13e6b97924900f40c251a4cb73aaebe81141b522c3f"
+  },
+  "stardust-terrains": {
+   "source": "addon",
+   "lap_length_m": 2450.6,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/834694353601db3e3853af.zip",
+   "sha256": "c67f241c2830eb70a1717aa313c663ed76c77922b377d0e886dfbce78daaf4f7"
+  },
+  "stk-algarve": {
+   "source": "addon",
+   "lap_length_m": 1457.1,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/4714107306891e23553f8c.zip",
+   "sha256": "ece72da92e4519a29a719ecee22227f8e5c10e7a72ae07f5b8621f2068a0c00c"
+  },
+  "stk-hungaroring_1": {
+   "source": "addon",
+   "lap_length_m": 1347.5,
+   "revision": 7,
+   "file": "https://online.supertuxkart.net/dl/194436705068a325686da6b.zip",
+   "sha256": "94fcde810ddcb4097e5b71881e0e4b3be93c4a9eef26e45e4e3871179efa0336"
+  },
+  "stk-imola": {
+   "source": "addon",
+   "lap_length_m": 1324.0,
+   "revision": 8,
+   "file": "https://online.supertuxkart.net/dl/2878221116891e2892cf31.zip",
+   "sha256": "afc22d5ce9fd7311c678a3a29505ff0df367652bf42cc4992595b42a66b549e8"
+  },
+  "stk_enterprise": {
+   "source": "builtin",
+   "lap_length_m": 1468.3
+  },
+  "stormy-pier": {
+   "source": "addon",
+   "lap_length_m": 1679.3,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/2018805353603d6489588aa.zip",
+   "sha256": "5f09cb1ce14be36f91554580d678fd1d5419fa5bebf34f80a401ba396888ed3a"
+  },
+  "strandvoort": {
+   "source": "addon",
+   "lap_length_m": 4284.6,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/11657172636421bcaf47a87.zip",
+   "sha256": "93b47eb955f8ab78cadd1687f41799c899fc0fee182facde49f2357da0ea167a"
+  },
+  "subsea": {
+   "source": "addon",
+   "lap_length_m": 2682.5,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/13654448075eb0a6cc92242.zip",
+   "sha256": "a29b2761dfd80c7e826de6fb9c3404c2b15c54c93f53a3fbdf68269cc5427e4f"
+  },
+  "subway": {
+   "source": "addon",
+   "lap_length_m": 2172.9,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/15170868146542a7e982fb7.zip",
+   "sha256": "f7d23ae5581de42b8bcb926b0c3fd9647b5707ec5ec3e437e4f8d0219588f77f"
+  },
+  "sunshine-raceway": {
+   "source": "addon",
+   "lap_length_m": 629.0,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/10007838906a7c809070dc4.zip",
+   "sha256": "ea3d09072f17213f7844c84daadd90b76db4e6c18b184f517d7572867fab5c36"
+  },
+  "supertux-raceway": {
+   "source": "addon",
+   "lap_length_m": 1155.9,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/17902044515fdbe253bad9e.zip",
+   "sha256": "d39ef0ca59b0cf8797942ec74f494e028db2f9f6603071182df463748c71e012"
+  },
+  "swamp-danger": {
+   "source": "addon",
+   "lap_length_m": 678.4,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/567318326a9833c0e5781.zip",
+   "sha256": "e311bdfabb0a3ab5f5332e81023de27afe735c46deedb472b80303d002a8d4c5"
+  },
+  "sweet-cake": {
+   "source": "addon",
+   "lap_length_m": 664.6,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/569338652608c9f2d3185c.zip",
+   "sha256": "236658ccd8efc6a45800cd6f31b5a0caf58ce28cf492529ba8b1cf518919c4e0"
+  },
+  "sweet-mountain": {
+   "source": "addon",
+   "lap_length_m": 1099.0,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/15664469216908b27c59371.zip",
+   "sha256": "008be8b09aec8605157324a3472a03da38a509e1940f6fef849326f445eb1489"
+  },
+  "syncopia---race-track": {
+   "source": "addon",
+   "lap_length_m": 1098.9,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/1612354608615dd36fa352a.zip",
+   "sha256": "47ac92039e3f777e0348304465ef822adb723ec22f1d7cd692bc6c9a9d5a48ac"
+  },
+  "tactical-powertank": {
+   "source": "addon",
+   "lap_length_m": 965.2,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/33817840162d85a63e8b27.zip",
+   "sha256": "a5ead2b1139ac886107842bff5d0296e50ca5994fb13dbc5cf4d9cf044f4c89b"
+  },
+  "tall-8": {
+   "source": "addon",
+   "lap_length_m": 1251.1,
+   "revision": 8,
+   "file": "https://online.supertuxkart.net/dl/159362136463d735c0cdaf9.zip",
+   "sha256": "75285438003e830c13a4f3b20b9c69db9df50d4bc7941b6e1b5d1213d246e4f5"
+  },
+  "teknofest-parkur": {
+   "source": "addon",
+   "lap_length_m": 337.3,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/91278119862fc68791560f.zip",
+   "sha256": "ac799a87b7d93484781e554995f43a188d1cadada1ade8606941a67a27bccb35"
+  },
+  "terabite": {
+   "source": "addon",
+   "lap_length_m": 1587.5,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/6800035955f093c2435608.zip",
+   "sha256": "9ca3e5f50e24b1620f200740da3bcfa32ac947b6bad081e1b7d27131ef54f0ea"
+  },
+  "terabite-space-race": {
+   "source": "addon",
+   "lap_length_m": 1587.5,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/866007030669c7b2f8d3ef.zip",
+   "sha256": "442571b0926bb739f0c4e6cf4fee84c9b30dbbbe0f0706a6e0069265d359f0f1"
+  },
+  "termashein-dragester": {
+   "source": "addon",
+   "lap_length_m": 4540.1,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/652255247606b59e56b1b8.zip",
+   "sha256": "20f15559da254ebb7db3b028e5584c40fd381a895882efab993d2addec232412"
+  },
+  "thanato-1-aware-": {
+   "source": "addon",
+   "lap_length_m": 905.5,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/176961400966340f2635162.zip",
+   "sha256": "78f7cc0431e9edf94cc3635dfadd39e44fbfee60abbda222fbfc09f88f26b9ca"
+  },
+  "the-chill-house": {
+   "source": "addon",
+   "lap_length_m": 186.3,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/16148293526ab95e10c9f78.zip",
+   "sha256": "404cf50bfbb2a6ef0c4d089bf18590e3f68ce8408146278a2e860cd1c32bd9de"
+  },
+  "the-dark-chaos": {
+   "source": "addon",
+   "lap_length_m": 766.8,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/5367042462fde2208ac4f.zip",
+   "sha256": "5a3eb32e42a9a98700ce3aa13405e58abba5cda5fb829e26d9c8fa26f045620c"
+  },
+  "the-farm": {
+   "source": "addon",
+   "lap_length_m": 979.3,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/151135328660a2deefc5d4f.zip",
+   "sha256": "eab5f1e863d75fc5794c4f10e07c14b64449f64b3f2d5cdcebbb598d9afe6a14"
+  },
+  "the-island": {
+   "source": "addon",
+   "lap_length_m": 1405.3,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/19409677785d9199fd08ec3.zip",
+   "sha256": "4c8a8407bde5f02e60d1aff331952cb72588b26b82c6e8ecc4dd65a41072f638"
+  },
+  "the-lair-of-the-volcano": {
+   "source": "addon",
+   "lap_length_m": 2817.7,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/91090790469df6179ee185.zip",
+   "sha256": "32e123b1d3c2f8aef5bf362a7885fc7ea6970bbd9853d301938ed1acb68b7ab7"
+  },
+  "the-old--old-mine": {
+   "source": "addon",
+   "lap_length_m": 892.7,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1778929264c81c4040a0f.zip",
+   "sha256": "150400600cd7001245c6aab33697d6da923e618402a8b6598350e19d08863697"
+  },
+  "the-old-island": {
+   "source": "addon",
+   "lap_length_m": 941.8,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/54550343656af8580b0729.zip",
+   "sha256": "a6cf412c538142f9883af14b41618a657f2ffd915546e6f75dd2acaea3027b42"
+  },
+  "the-old-mine": {
+   "source": "addon",
+   "lap_length_m": 1169.7,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/175996263866f1108a3eb55.zip",
+   "sha256": "7ef0b0da499e46888b361ccce18950f468852385ed2f753ff970f563c0d05fa9"
+  },
+  "the-old-west_4": {
+   "source": "addon",
+   "lap_length_m": 1562.5,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/17990762325e63c42d81322.zip",
+   "sha256": "7e7e3c052b11da51bd5656fafa9f95aa7987f53b07613f4bfcc84442479df01c"
+  },
+  "the-parking": {
+   "source": "addon",
+   "lap_length_m": 315.4,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/70977966461c8a80af2c7b.zip",
+   "sha256": "eae6934fb704eec995097d5941051c618cf58e700f67478ef940a6e0d6ddd138"
+  },
+  "the-ring-of-sand": {
+   "source": "addon",
+   "lap_length_m": 417.3,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/80178120361c8a8a1dc91a.zip",
+   "sha256": "04b4895c34874618ff27ecee5ab3f20b8d03b6cc905a4f57d44f459c39583f87"
+  },
+  "the-rock": {
+   "source": "addon",
+   "lap_length_m": 314.8,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/168083135861c8a756a8ebb.zip",
+   "sha256": "6d0c93cb9dfc5abd4d983aae7b333d4224e0e7688ec2955d59cf830bebaf6339"
+  },
+  "the-savanna-of-africa": {
+   "source": "addon",
+   "lap_length_m": 1899.2,
+   "revision": 5,
+   "file": "https://online.supertuxkart.net/dl/2656993696a6ef340505fd.zip",
+   "sha256": "db049d0ea89497895a4bc8128cf72cdcccf9d3ecaae82638929bce4a19a3367d"
+  },
+  "the-valley-of-ice_1": {
+   "source": "addon",
+   "lap_length_m": 1564.3,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/188678001561e96eeaba541.zip",
+   "sha256": "c0e7abfc1ff0c541ac5c42cd5dfa059ea3dec86dee7afc934ddb2b0d14117cc9"
+  },
+  "the-valley-of-liquorice": {
+   "source": "addon",
+   "lap_length_m": 1546.0,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/58563392667a62f2eecd0a.zip",
+   "sha256": "f34bdc92e82f87240f56b02cad93d8f1fcef7bd9d6445dca6e2ec6fd8c2e5e72"
+  },
+  "toy-block-raceway": {
+   "source": "addon",
+   "lap_length_m": 1034.2,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/6773918895f70cfb18373c.zip",
+   "sha256": "b6d33e6ea1ce5aee36a44a053322d2d08aacb8561a8d244b83a63b68d13d759b"
+  },
+  "trackeditortrack": {
+   "source": "addon",
+   "lap_length_m": 246.9,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/10816415006a836e8917d8d.zip",
+   "sha256": "edd6d23f6222fd2871d131a1fcb73f4101f48c9fb3dbe5f193e0f53570457f36"
+  },
+  "tux-island": {
+   "source": "addon",
+   "lap_length_m": 845.7,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/11032951860ec83c4b36eb.zip",
+   "sha256": "bd6a8235955a4146aa7f23b0923c683e65462d86657c8b9caa925dfe201afac7"
+  },
+  "tux-racer": {
+   "source": "addon",
+   "lap_length_m": 2022.9,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/200113078464e7c5f595d1a.zip",
+   "sha256": "c951f67ea1cb1dbb94be9160383c92966b0db95e974ef55e44509541fc4a4b50"
+  },
+  "tux-s-christmas": {
+   "source": "addon",
+   "lap_length_m": 1221.6,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/106213725861b2583fcd897.zip",
+   "sha256": "219b6f55e2304fbbaf0350beaa1cb836b021b674697cf0c8644e762baa5fea6f"
+  },
+  "tux-stadium": {
+   "source": "addon",
+   "lap_length_m": 974.9,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/19858083746936e1339c372.zip",
+   "sha256": "79f9643f594382737372a80c357468fc510e83492cf3c359f4153285de275fb3"
+  },
+  "tux-tollway": {
+   "source": "addon",
+   "lap_length_m": 1674.0,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/878255342620d28540c62c.zip",
+   "sha256": "f7c66b2bdbdfbe31353a08a7a6543266d9a5f3c1c4d975dee19199950b97cffe"
+  },
+  "tuxis-wooden-road": {
+   "source": "addon",
+   "lap_length_m": 702.8,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/13850785055f3aa5d26cea4.zip",
+   "sha256": "463b0ded88055133f25eb4dfed9ced1583980026e7eb7863b4d71d58af5b1c48"
+  },
+  "twisted-library": {
+   "source": "addon",
+   "lap_length_m": 1030.9,
+   "revision": 5,
+   "file": "https://online.supertuxkart.net/dl/133586302766da02dff3169.zip",
+   "sha256": "a2da4c0676879a1711691b7979971a3bc3cd2cb3aff0478c11e417d6fdc3176f"
+  },
+  "twisted-library-2": {
+   "source": "addon",
+   "lap_length_m": 1216.2,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/94182994966da031fe0f3b.zip",
+   "sha256": "31906a22ed68b2b350acc808488a1b2cfd66cdfcad3f88cf18fde8a874d82cda"
+  },
+  "twisted-library-3": {
+   "source": "addon",
+   "lap_length_m": 870.4,
+   "revision": 3,
+   "file": "https://online.supertuxkart.net/dl/102360645566da034e6d77b.zip",
+   "sha256": "5589d75ef19e5c7bf860e362e917a1005d287add2ab8d132f5ce95653738e526"
+  },
+  "twisted-library-4": {
+   "source": "addon",
+   "lap_length_m": 972.6,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/43164062166da03813c06c.zip",
+   "sha256": "6250eee383f052b4d883a7cbc9a4caf584ec5879e90b3d5b95782732772f0ebf"
+  },
+  "two-way-road": {
+   "source": "addon",
+   "lap_length_m": 593.3,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/16753338365fa31d73745cb.zip",
+   "sha256": "9384a8ccf95206ca02cf28a968f54a607b08818099b8a9e32aac8f74732c1488"
+  },
+  "usc19": {
+   "source": "addon",
+   "lap_length_m": 1805.1,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/2925297455efe292146cf3.zip",
+   "sha256": "b74c21ec278a085e8c8b376e717912fb8d238d8e66ccf2184139d75167c79b77"
+  },
+  "usc31": {
+   "source": "addon",
+   "lap_length_m": 2120.8,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1506538673608b06ce59c1b.zip",
+   "sha256": "7f003f76bef497aa09a58156926955839f493bdceba7515e80fecefdb23da373"
+  },
+  "usc70": {
+   "source": "addon",
+   "lap_length_m": 1643.7,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/957237145ed7ea14e6de6.zip",
+   "sha256": "f3434b305823dff2256330cf36606f7bc2c830b0250a06a20af21218a5d45f66"
+  },
+  "usc74": {
+   "source": "addon",
+   "lap_length_m": 2010.2,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/5345051065e99ef026a0de.zip",
+   "sha256": "508c2d95d6da58034ae194ba47ae641f436df331e663ec1a859499fdb0420bc7"
+  },
+  "valles-marineris": {
+   "source": "addon",
+   "lap_length_m": 898.7,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/15216224185d606c775b559.zip",
+   "sha256": "a923143b6f787848e75a3ac63bd7066e46920eb9610cf1b49beadf010346aa56"
+  },
+  "valley": {
+   "source": "addon",
+   "lap_length_m": 1554.5,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/9740246666ad641fbd0774.zip",
+   "sha256": "6c35478a46326244d3058072b0998a64e85c91467611db11b03f3e8aebb4748e"
+  },
+  "valley-house": {
+   "source": "addon",
+   "lap_length_m": 695.9,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/1967342408579ab8049bb55.zip",
+   "sha256": "aa7240d4bb4abb133d12cdecc7951648c7e44976c86272419b7ad4ac33f6fafe"
+  },
+  "velstoo": {
+   "source": "addon",
+   "lap_length_m": 1076.0,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/15944199375fb247cb4b3ee.zip",
+   "sha256": "de7805fac768ad7ea1c5e2b5831ac5526ef0f7a2aa03d9f17d8b0076af51954d"
+  },
+  "villimounrock": {
+   "source": "addon",
+   "lap_length_m": 997.1,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/8358574146a61a3b0e363c.zip",
+   "sha256": "a497e1d6e2599ba83549e05aab883646c1993353148f8385746db3f952a3a949"
+  },
+  "volcan-island": {
+   "source": "addon",
+   "lap_length_m": 2069.7,
+   "revision": 5,
+   "file": "https://online.supertuxkart.net/dl/157223053573c93f8060ee.zip",
+   "sha256": "bd22432e6bfb90859e00328c048781e3f581f21cdb002fe3adc6aa50fcd070ae"
+  },
+  "volcan-island--2020-upgrade-": {
+   "source": "addon",
+   "lap_length_m": 2064.5,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/20560113936373ef9d70bdc.zip",
+   "sha256": "d05fa4ea8fbbc02e3f12908390276db04bf531a969aef61a98e4a2e9b9d8c280"
+  },
+  "volcano-remake": {
+   "source": "addon",
+   "lap_length_m": 1796.9,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/155757451600ef9132e9cb.zip",
+   "sha256": "cc2cdd8bdce81904d70d1ec0780fef10599f2b3354c9f2413f9a84a5526a800a"
+  },
+  "volcano_island": {
+   "source": "builtin",
+   "lap_length_m": 2066.9
+  },
+  "voxel-village": {
+   "source": "addon",
+   "lap_length_m": 2914.2,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/8709406075f093ce436b69.zip",
+   "sha256": "4258d21984f431dd0c86d51e3ebcf3918ff19941626935aa064a85583563caf8"
+  },
+  "waphin": {
+   "source": "addon",
+   "lap_length_m": 1291.7,
+   "revision": 5,
+   "file": "https://online.supertuxkart.net/dl/20909506965fe69846d8f0a.zip",
+   "sha256": "566f033b1437e138b73fdfec613607e25b0cbd01c20e7c0b376955bc1f57cfca"
+  },
+  "warehouse_1": {
+   "source": "addon",
+   "lap_length_m": 3004.3,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/33222641864fd69c79a08f.zip",
+   "sha256": "2a3a96ec9ff79592192c15c4013dc45c136ea309351e1f571f901bbb80b356e0"
+  },
+  "wet-pipes": {
+   "source": "addon",
+   "lap_length_m": 1163.2,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/50068347469415a0a63394.zip",
+   "sha256": "d01f0cd82b42fbbb700ce95fb278833e59981f6af2a71c7f4d6dc8660326221a"
+  },
+  "what-a-great-game": {
+   "source": "addon",
+   "lap_length_m": 1359.7,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/73016692762c74b0bc8e71.zip",
+   "sha256": "5e3fe0c86de551e04b3af0967cc4a9c2e84b6a946c4cf7eb82aa32e09c30ba2f"
+  },
+  "what-a-mesh": {
+   "source": "addon",
+   "lap_length_m": 383.8,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/11349973145a2dd0791e3fb.zip",
+   "sha256": "b13e896ff4929e0cee4a672ae46cbb464e91aebb8dd1fca2c7a817a096cfba0e"
+  },
+  "whip-cliff": {
+   "source": "addon",
+   "lap_length_m": 912.7,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/7173852385fb5743ce65ec.zip",
+   "sha256": "c0dd77bbed4a27c984f369299852207f30e3674fe0d89e1e3232c99c97a6e14e"
+  },
+  "wide-view-mugello": {
+   "source": "addon",
+   "lap_length_m": 998.2,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/162617295868cd4af5158d1.zip",
+   "sha256": "c1aa92742233392f58f1f4f73c657dc00e02da3780593bc1df225945949f1cb3"
+  },
+  "wreckboor": {
+   "source": "addon",
+   "lap_length_m": 1699.1,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/437173774638fc2ae53793.zip",
+   "sha256": "b2c7923bd8b6178d4bd8d49cf3571ef3531c6d8f40403eed12cacf60a175f10f"
+  },
+  "x-kart-1": {
+   "source": "addon",
+   "lap_length_m": 1533.9,
+   "revision": 4,
+   "file": "https://online.supertuxkart.net/dl/1910333381639694ee1cd50.zip",
+   "sha256": "81ca719d3af4fcff463882a10e2643edda09ef4162533ea341dff3855ea40812"
+  },
+  "xr591": {
+   "source": "builtin",
+   "lap_length_m": 1241.1
+  },
+  "xuniav": {
+   "source": "addon",
+   "lap_length_m": 729.3,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/5103154595fb42f963c5e0.zip",
+   "sha256": "ed76e244ee78745033aeb4f9983042603e0edb12c0ccb739e65d79e48c323a1c"
+  },
+  "yenbas": {
+   "source": "addon",
+   "lap_length_m": 1361.6,
+   "revision": 2,
+   "file": "https://online.supertuxkart.net/dl/182997559366da02b8b3705.zip",
+   "sha256": "816aeb72c2195aaec4be8a2c440fc544d90185e828182742d46f956ef303a513"
+  },
+  "yes-i-m-serious": {
+   "source": "addon",
+   "lap_length_m": 1131.5,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/117964147562c46e96413e4.zip",
+   "sha256": "68e4d51162b235f7fe22f983b44dd6eb5ca57899b133587f5c2c839e58ffff2b"
+  },
+  "zengarden": {
+   "source": "builtin",
+   "lap_length_m": 710.4
+  },
+  "zenith-race_1": {
+   "source": "addon",
+   "lap_length_m": 1010.4,
+   "revision": 1,
+   "file": "https://online.supertuxkart.net/dl/12333617206607e8267d6df.zip",
+   "sha256": "becfdcac82e694c5bff3240d0bbac601b7a68977927dd74c7bd10136f45a907d"
+  }
+ }
+}

@@ -1,0 +1,20 @@
+# The road models of the contract's main method: every kind of the contract's frames on the 253 training tracks, all
+# five augmentations, a frozen DINOv2 reading the 140x75 frames scaled up twice. Four seeds (831 to 834) make the
+# method; with the teacher and the odometry they are the pipeline every ablation is compared with. Record 4.29's
+# recipe without its 113 reference-only tracks. Not trained yet (docs/RESULTS.md).
+road_model:
+  data:
+    - {kind: rule, split: train}
+    - {kind: own, split: train}
+    - {kind: scatter, split: train}
+    - {kind: karts, split: train}
+    - {kind: traffic, split: train}
+    - {kind: own_traffic, split: train}
+  # Scored after training on the rule's frames of these tracks, every frame.
+  heldout: unseen_builtin
+  augment: [mirror, shift_zoom, color_mix, vehicle, console_hud]
+  encoder: dinov2_vits14
+  input_scale: 2.0
+  epochs: 8
+  # About 650,000 frames: they stay in the logs on disk and are read when a batch needs them.
+  frames_on_disk: true

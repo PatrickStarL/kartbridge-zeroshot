@@ -1,0 +1,177 @@
+{
+ "copied_from": "qilin/algo-generalization machines: runs/teacher/geometry_seed831/eval_on_clean253_varied_dinov2_four_seeds_mirror_odometry_speed_unseen30/scotland.json",
+ "track": "scotland",
+ "panel": "validation",
+ "offroad_seconds": null,
+ "teacher": "policy_600k.pt",
+ "road_model": [
+  "seed831.pt",
+  "seed832.pt",
+  "seed833.pt",
+  "seed834.pt"
+ ],
+ "speed": "odometry odometry_pose253_seed831.pt",
+ "mirror": true,
+ "episodes": [
+  {
+   "control": "policy",
+   "condition_id": "start00",
+   "completed": true,
+   "highest_progress": 1.0004315358244604,
+   "end_reason": "completed",
+   "steps": 815
+  },
+  {
+   "control": "policy",
+   "condition_id": "start01",
+   "completed": true,
+   "highest_progress": 1.0004798071662029,
+   "end_reason": "completed",
+   "steps": 812
+  },
+  {
+   "control": "policy",
+   "condition_id": "start02",
+   "completed": true,
+   "highest_progress": 1.0007519571552808,
+   "end_reason": "completed",
+   "steps": 813
+  },
+  {
+   "control": "policy",
+   "condition_id": "start03",
+   "completed": true,
+   "highest_progress": 1.0000501078911865,
+   "end_reason": "completed",
+   "steps": 813
+  },
+  {
+   "control": "policy",
+   "condition_id": "start04",
+   "completed": true,
+   "highest_progress": 1.0001335251610355,
+   "end_reason": "completed",
+   "steps": 814
+  },
+  {
+   "control": "policy",
+   "condition_id": "start05",
+   "completed": true,
+   "highest_progress": 1.0000197989710775,
+   "end_reason": "completed",
+   "steps": 808
+  },
+  {
+   "control": "policy",
+   "condition_id": "start06",
+   "completed": true,
+   "highest_progress": 1.000755071200958,
+   "end_reason": "completed",
+   "steps": 822
+  },
+  {
+   "control": "policy",
+   "condition_id": "start07",
+   "completed": true,
+   "highest_progress": 1.0011088801922468,
+   "end_reason": "completed",
+   "steps": 808
+  },
+  {
+   "control": "policy",
+   "condition_id": "start08",
+   "completed": true,
+   "highest_progress": 1.000524259297981,
+   "end_reason": "completed",
+   "steps": 809
+  },
+  {
+   "control": "policy",
+   "condition_id": "start09",
+   "completed": true,
+   "highest_progress": 1.0001024401519836,
+   "end_reason": "completed",
+   "steps": 810
+  },
+  {
+   "control": "policy",
+   "condition_id": "start10",
+   "completed": true,
+   "highest_progress": 1.0004906561718965,
+   "end_reason": "completed",
+   "steps": 809
+  },
+  {
+   "control": "policy",
+   "condition_id": "start11",
+   "completed": true,
+   "highest_progress": 1.0007415197010343,
+   "end_reason": "completed",
+   "steps": 808
+  },
+  {
+   "control": "policy",
+   "condition_id": "start12",
+   "completed": true,
+   "highest_progress": 1.000572837979921,
+   "end_reason": "completed",
+   "steps": 808
+  },
+  {
+   "control": "policy",
+   "condition_id": "start13",
+   "completed": true,
+   "highest_progress": 1.0003382362506918,
+   "end_reason": "completed",
+   "steps": 809
+  },
+  {
+   "control": "policy",
+   "condition_id": "start14",
+   "completed": true,
+   "highest_progress": 1.0010554091891488,
+   "end_reason": "completed",
+   "steps": 810
+  },
+  {
+   "control": "policy",
+   "condition_id": "start15",
+   "completed": true,
+   "highest_progress": 1.0010959258770624,
+   "end_reason": "completed",
+   "steps": 808
+  },
+  {
+   "control": "policy",
+   "condition_id": "start16",
+   "completed": true,
+   "highest_progress": 1.0006331536389113,
+   "end_reason": "completed",
+   "steps": 809
+  },
+  {
+   "control": "policy",
+   "condition_id": "start17",
+   "completed": true,
+   "highest_progress": 1.0009154382729644,
+   "end_reason": "completed",
+   "steps": 808
+  },
+  {
+   "control": "policy",
+   "condition_id": "start18",
+   "completed": true,
+   "highest_progress": 1.0010602326043758,
+   "end_reason": "completed",
+   "steps": 825
+  },
+  {
+   "control": "policy",
+   "condition_id": "start19",
+   "completed": true,
+   "highest_progress": 1.0008644019461237,
+   "end_reason": "completed",
+   "steps": 809
+  }
+ ]
+}

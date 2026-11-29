@@ -1,0 +1,1099 @@
+{
+ "split": "unseen",
+ "tracks": 30,
+ "interval": {
+  "kind": "percentile bootstrap over tracks",
+  "level": 0.95,
+  "draws": 10000,
+  "seed": 0
+ },
+ "runs": {
+  "baseline": {
+   "starts": 600,
+   "completed": 427,
+   "completed_interval": [
+    341.0,
+    503.0
+   ],
+   "completion_rate": 0.7116666666666667,
+   "completion_rate_interval": [
+    0.5683333333333334,
+    0.8383333333333334
+   ],
+   "mean_progress": 0.8404290789303683,
+   "mean_progress_interval": [
+    0.74698311658006,
+    0.9203875555447315
+   ]
+  },
+  "dinov2_three_kinds": {
+   "starts": 600,
+   "completed": 456,
+   "completed_interval": [
+    373.0,
+    530.0
+   ],
+   "completion_rate": 0.76,
+   "completion_rate_interval": [
+    0.6216666666666667,
+    0.8833333333333333
+   ],
+   "mean_progress": 0.8642654167741894,
+   "mean_progress_interval": [
+    0.771440899446534,
+    0.944020463851995
+   ]
+  },
+  "varied_4_29": {
+   "starts": 600,
+   "completed": 428,
+   "completed_interval": [
+    339.0,
+    508.0
+   ],
+   "completion_rate": 0.7133333333333334,
+   "completion_rate_interval": [
+    0.565,
+    0.8466666666666667
+   ],
+   "mean_progress": 0.8367428120201972,
+   "mean_progress_interval": [
+    0.7399211759841307,
+    0.9212740092197107
+   ]
+  },
+  "final_280x150": {
+   "starts": 600,
+   "completed": 436,
+   "completed_interval": [
+    349.0,
+    514.0
+   ],
+   "completion_rate": 0.7266666666666667,
+   "completion_rate_interval": [
+    0.5816666666666667,
+    0.8566666666666667
+   ],
+   "mean_progress": 0.8431906109920129,
+   "mean_progress_interval": [
+    0.7467121563859258,
+    0.925536092372307
+   ]
+  },
+  "pixel_rl_clean253": {
+   "starts": 600,
+   "completed": 315,
+   "completed_interval": [
+    226.0,
+    403.0
+   ],
+   "completion_rate": 0.525,
+   "completion_rate_interval": [
+    0.3766250000000004,
+    0.6716666666666666
+   ],
+   "mean_progress": 0.7483323572839763,
+   "mean_progress_interval": [
+    0.6525731982039549,
+    0.839414386614306
+   ]
+  },
+  "student_first": {
+   "starts": 600,
+   "completed": 275,
+   "completed_interval": [
+    182.0,
+    374.0
+   ],
+   "completion_rate": 0.4583333333333333,
+   "completion_rate_interval": [
+    0.30333333333333334,
+    0.6233333333333333
+   ],
+   "mean_progress": 0.6536443631161339,
+   "mean_progress_interval": [
+    0.5405390445269784,
+    0.7688535779843035
+   ]
+  },
+  "teacher_true_road": {
+   "starts": 600,
+   "completed": 596,
+   "completed_interval": [
+    589.0,
+    600.0
+   ],
+   "completion_rate": 0.9933333333333333,
+   "completion_rate_interval": [
+    0.9816666666666667,
+    1.0
+   ],
+   "mean_progress": 0.9956774885508571,
+   "mean_progress_interval": [
+    0.9853953452519584,
+    1.0013656149538719
+   ]
+  }
+ },
+ "per_track": {
+  "baseline": {
+   "scotland": {
+    "completed": 20,
+    "mean_progress": 1.0005041687036327
+   },
+   "snowtuxpeak": {
+    "completed": 9,
+    "mean_progress": 0.6178323030038559
+   },
+   "lighthouse": {
+    "completed": 20,
+    "mean_progress": 1.0009940460269622
+   },
+   "hacienda": {
+    "completed": 0,
+    "mean_progress": 0.4583707520327066
+   },
+   "zengarden": {
+    "completed": 20,
+    "mean_progress": 1.0010001039621932
+   },
+   "abyss": {
+    "completed": 20,
+    "mean_progress": 1.0005814077631743
+   },
+   "around-the-abandoned-house_1": {
+    "completed": 20,
+    "mean_progress": 1.0012336386645062
+   },
+   "baseball-field": {
+    "completed": 20,
+    "mean_progress": 1.0017191509891845
+   },
+   "battery-jumpscare": {
+    "completed": 20,
+    "mean_progress": 1.0004270101852042
+   },
+   "bebelious-circuit-1": {
+    "completed": 20,
+    "mean_progress": 1.0012080687532123
+   },
+   "charmey": {
+    "completed": 20,
+    "mean_progress": 1.0003422367375445
+   },
+   "cyberpark-x-3": {
+    "completed": 0,
+    "mean_progress": 0.2880251458456185
+   },
+   "dangerous-mini-plateau": {
+    "completed": 0,
+    "mean_progress": 0.19919326400088222
+   },
+   "dani-s-race-karting": {
+    "completed": 3,
+    "mean_progress": 0.8187658601889796
+   },
+   "grand-coastia--not-complete--": {
+    "completed": 0,
+    "mean_progress": 0.3891898383123739
+   },
+   "inuksuk--alpine-": {
+    "completed": 18,
+    "mean_progress": 0.9962819683076554
+   },
+   "jungle-cave": {
+    "completed": 20,
+    "mean_progress": 1.0012857729736981
+   },
+   "jungle_1": {
+    "completed": 19,
+    "mean_progress": 0.9721114933426845
+   },
+   "lacer-trac": {
+    "completed": 17,
+    "mean_progress": 0.9464951116979015
+   },
+   "metal-island-2": {
+    "completed": 5,
+    "mean_progress": 0.5520699443729031
+   },
+   "monandgo": {
+    "completed": 13,
+    "mean_progress": 0.8483282744312
+   },
+   "motorsport-land": {
+    "completed": 20,
+    "mean_progress": 1.0007850850165463
+   },
+   "night-by-the-sea": {
+    "completed": 17,
+    "mean_progress": 0.9117588432665199
+   },
+   "roving-city": {
+    "completed": 20,
+    "mean_progress": 1.0014923667840228
+   },
+   "rt2-sunset-speedway": {
+    "completed": 20,
+    "mean_progress": 1.0007315271349546
+   },
+   "salzfelden": {
+    "completed": 10,
+    "mean_progress": 0.8377014096410933
+   },
+   "stadium-v": {
+    "completed": 5,
+    "mean_progress": 0.5071658997861612
+   },
+   "supertux-raceway": {
+    "completed": 17,
+    "mean_progress": 0.966257442184204
+   },
+   "usc70": {
+    "completed": 19,
+    "mean_progress": 0.9933074097104772
+   },
+   "what-a-mesh": {
+    "completed": 15,
+    "mean_progress": 0.8977128240909945
+   }
+  },
+  "dinov2_three_kinds": {
+   "scotland": {
+    "completed": 20,
+    "mean_progress": 1.0006087403457735
+   },
+   "snowtuxpeak": {
+    "completed": 0,
+    "mean_progress": 0.30757759694335707
+   },
+   "lighthouse": {
+    "completed": 20,
+    "mean_progress": 1.0007248854623252
+   },
+   "hacienda": {
+    "completed": 20,
+    "mean_progress": 1.0006470988969238
+   },
+   "zengarden": {
+    "completed": 20,
+    "mean_progress": 1.0010375293852074
+   },
+   "abyss": {
+    "completed": 16,
+    "mean_progress": 0.9442586758009908
+   },
+   "around-the-abandoned-house_1": {
+    "completed": 20,
+    "mean_progress": 1.0012118260635237
+   },
+   "baseball-field": {
+    "completed": 1,
+    "mean_progress": 0.39938194122469217
+   },
+   "battery-jumpscare": {
+    "completed": 20,
+    "mean_progress": 1.0005167756569118
+   },
+   "bebelious-circuit-1": {
+    "completed": 20,
+    "mean_progress": 1.0017226429843447
+   },
+   "charmey": {
+    "completed": 20,
+    "mean_progress": 1.000331458315773
+   },
+   "cyberpark-x-3": {
+    "completed": 2,
+    "mean_progress": 0.3623524282402947
+   },
+   "dangerous-mini-plateau": {
+    "completed": 0,
+    "mean_progress": 0.2017976951867943
+   },
+   "dani-s-race-karting": {
+    "completed": 0,
+    "mean_progress": 0.9909222157489577
+   },
+   "grand-coastia--not-complete--": {
+    "completed": 7,
+    "mean_progress": 0.5677168468842362
+   },
+   "inuksuk--alpine-": {
+    "completed": 20,
+    "mean_progress": 1.0003665055069677
+   },
+   "jungle-cave": {
+    "completed": 20,
+    "mean_progress": 1.0014642350492795
+   },
+   "jungle_1": {
+    "completed": 17,
+    "mean_progress": 0.9052469911820046
+   },
+   "lacer-trac": {
+    "completed": 19,
+    "mean_progress": 0.9800083037143594
+   },
+   "metal-island-2": {
+    "completed": 20,
+    "mean_progress": 1.0015350526330777
+   },
+   "monandgo": {
+    "completed": 19,
+    "mean_progress": 0.9954668227247504
+   },
+   "motorsport-land": {
+    "completed": 20,
+    "mean_progress": 1.0009260968916296
+   },
+   "night-by-the-sea": {
+    "completed": 7,
+    "mean_progress": 0.6620463931622377
+   },
+   "roving-city": {
+    "completed": 20,
+    "mean_progress": 1.001077190503845
+   },
+   "rt2-sunset-speedway": {
+    "completed": 20,
+    "mean_progress": 1.0008526835562965
+   },
+   "salzfelden": {
+    "completed": 20,
+    "mean_progress": 1.0003692725528366
+   },
+   "stadium-v": {
+    "completed": 13,
+    "mean_progress": 0.7479198670450881
+   },
+   "supertux-raceway": {
+    "completed": 20,
+    "mean_progress": 1.0008577736533493
+   },
+   "usc70": {
+    "completed": 15,
+    "mean_progress": 0.8469353875151283
+   },
+   "what-a-mesh": {
+    "completed": 20,
+    "mean_progress": 1.0020815703947297
+   }
+  },
+  "varied_4_29": {
+   "scotland": {
+    "completed": 20,
+    "mean_progress": 1.0006062597322274
+   },
+   "snowtuxpeak": {
+    "completed": 2,
+    "mean_progress": 0.40791318882702654
+   },
+   "lighthouse": {
+    "completed": 20,
+    "mean_progress": 1.0008654731426225
+   },
+   "hacienda": {
+    "completed": 13,
+    "mean_progress": 0.8270934427722512
+   },
+   "zengarden": {
+    "completed": 20,
+    "mean_progress": 1.0010308321590276
+   },
+   "abyss": {
+    "completed": 12,
+    "mean_progress": 0.8060141613059116
+   },
+   "around-the-abandoned-house_1": {
+    "completed": 20,
+    "mean_progress": 1.0014586609291034
+   },
+   "baseball-field": {
+    "completed": 0,
+    "mean_progress": 0.207696108190621
+   },
+   "battery-jumpscare": {
+    "completed": 20,
+    "mean_progress": 1.000569253112326
+   },
+   "bebelious-circuit-1": {
+    "completed": 20,
+    "mean_progress": 1.0021035144668868
+   },
+   "charmey": {
+    "completed": 20,
+    "mean_progress": 1.0004105795908114
+   },
+   "cyberpark-x-3": {
+    "completed": 0,
+    "mean_progress": 0.44601829468149506
+   },
+   "dangerous-mini-plateau": {
+    "completed": 0,
+    "mean_progress": 0.2505860654578111
+   },
+   "dani-s-race-karting": {
+    "completed": 4,
+    "mean_progress": 0.9964017087287687
+   },
+   "grand-coastia--not-complete--": {
+    "completed": 2,
+    "mean_progress": 0.5065236103155053
+   },
+   "inuksuk--alpine-": {
+    "completed": 20,
+    "mean_progress": 1.0004017754855519
+   },
+   "jungle-cave": {
+    "completed": 20,
+    "mean_progress": 1.0015007712235493
+   },
+   "jungle_1": {
+    "completed": 10,
+    "mean_progress": 0.6677115660040013
+   },
+   "lacer-trac": {
+    "completed": 20,
+    "mean_progress": 1.0010651467288947
+   },
+   "metal-island-2": {
+    "completed": 20,
+    "mean_progress": 1.0011835464045602
+   },
+   "monandgo": {
+    "completed": 19,
+    "mean_progress": 0.9855418645337837
+   },
+   "motorsport-land": {
+    "completed": 20,
+    "mean_progress": 1.0008210755116704
+   },
+   "night-by-the-sea": {
+    "completed": 5,
+    "mean_progress": 0.6088360097357381
+   },
+   "roving-city": {
+    "completed": 20,
+    "mean_progress": 1.0012345652349768
+   },
+   "rt2-sunset-speedway": {
+    "completed": 20,
+    "mean_progress": 1.0006571277803138
+   },
+   "salzfelden": {
+    "completed": 19,
+    "mean_progress": 0.9510428308217411
+   },
+   "stadium-v": {
+    "completed": 2,
+    "mean_progress": 0.42361242625761336
+   },
+   "supertux-raceway": {
+    "completed": 20,
+    "mean_progress": 1.0007348979467912
+   },
+   "usc70": {
+    "completed": 20,
+    "mean_progress": 1.0003625935207294
+   },
+   "what-a-mesh": {
+    "completed": 20,
+    "mean_progress": 1.002287010003604
+   }
+  },
+  "final_280x150": {
+   "scotland": {
+    "completed": 20,
+    "mean_progress": 1.0006769158747222
+   },
+   "snowtuxpeak": {
+    "completed": 0,
+    "mean_progress": 0.3113529916067729
+   },
+   "lighthouse": {
+    "completed": 20,
+    "mean_progress": 1.0009403956621035
+   },
+   "hacienda": {
+    "completed": 19,
+    "mean_progress": 0.9741756097628779
+   },
+   "zengarden": {
+    "completed": 20,
+    "mean_progress": 1.0010742245141544
+   },
+   "abyss": {
+    "completed": 12,
+    "mean_progress": 0.8435329128644102
+   },
+   "around-the-abandoned-house_1": {
+    "completed": 20,
+    "mean_progress": 1.0013262540236885
+   },
+   "baseball-field": {
+    "completed": 1,
+    "mean_progress": 0.271261241973507
+   },
+   "battery-jumpscare": {
+    "completed": 20,
+    "mean_progress": 1.0005042104714423
+   },
+   "bebelious-circuit-1": {
+    "completed": 20,
+    "mean_progress": 1.0017011086387548
+   },
+   "charmey": {
+    "completed": 20,
+    "mean_progress": 1.000396799105842
+   },
+   "cyberpark-x-3": {
+    "completed": 8,
+    "mean_progress": 0.6153975716794974
+   },
+   "dangerous-mini-plateau": {
+    "completed": 0,
+    "mean_progress": 0.19523634287641844
+   },
+   "dani-s-race-karting": {
+    "completed": 0,
+    "mean_progress": 0.9857649062056831
+   },
+   "grand-coastia--not-complete--": {
+    "completed": 3,
+    "mean_progress": 0.47796767320084255
+   },
+   "inuksuk--alpine-": {
+    "completed": 20,
+    "mean_progress": 1.0004503678362542
+   },
+   "jungle-cave": {
+    "completed": 20,
+    "mean_progress": 1.0011338712738438
+   },
+   "jungle_1": {
+    "completed": 14,
+    "mean_progress": 0.7844966623586851
+   },
+   "lacer-trac": {
+    "completed": 20,
+    "mean_progress": 1.0011155300470727
+   },
+   "metal-island-2": {
+    "completed": 20,
+    "mean_progress": 1.001284127659897
+   },
+   "monandgo": {
+    "completed": 18,
+    "mean_progress": 0.9496691711493191
+   },
+   "motorsport-land": {
+    "completed": 20,
+    "mean_progress": 1.0007938562414866
+   },
+   "night-by-the-sea": {
+    "completed": 6,
+    "mean_progress": 0.6123134908420342
+   },
+   "roving-city": {
+    "completed": 20,
+    "mean_progress": 1.0016731728640123
+   },
+   "rt2-sunset-speedway": {
+    "completed": 20,
+    "mean_progress": 1.000442356008848
+   },
+   "salzfelden": {
+    "completed": 17,
+    "mean_progress": 0.8525340847372529
+   },
+   "stadium-v": {
+    "completed": 0,
+    "mean_progress": 0.4385713242517314
+   },
+   "supertux-raceway": {
+    "completed": 20,
+    "mean_progress": 1.0007831009602057
+   },
+   "usc70": {
+    "completed": 18,
+    "mean_progress": 0.9667730409843062
+   },
+   "what-a-mesh": {
+    "completed": 20,
+    "mean_progress": 1.0023750140847223
+   }
+  },
+  "pixel_rl_clean253": {
+   "scotland": {
+    "completed": 20,
+    "mean_progress": 1.000656143033141
+   },
+   "snowtuxpeak": {
+    "completed": 0,
+    "mean_progress": 0.31876942281027904
+   },
+   "lighthouse": {
+    "completed": 19,
+    "mean_progress": 0.9586019091698343
+   },
+   "hacienda": {
+    "completed": 13,
+    "mean_progress": 0.8899861579919117
+   },
+   "zengarden": {
+    "completed": 20,
+    "mean_progress": 1.0007829789443552
+   },
+   "abyss": {
+    "completed": 2,
+    "mean_progress": 0.625399781587009
+   },
+   "around-the-abandoned-house_1": {
+    "completed": 9,
+    "mean_progress": 0.6831696203549179
+   },
+   "baseball-field": {
+    "completed": 17,
+    "mean_progress": 0.97144030581451
+   },
+   "battery-jumpscare": {
+    "completed": 20,
+    "mean_progress": 1.0005460995013906
+   },
+   "bebelious-circuit-1": {
+    "completed": 20,
+    "mean_progress": 1.001687221746662
+   },
+   "charmey": {
+    "completed": 20,
+    "mean_progress": 1.0004298573682984
+   },
+   "cyberpark-x-3": {
+    "completed": 0,
+    "mean_progress": 0.23819839004264712
+   },
+   "dangerous-mini-plateau": {
+    "completed": 2,
+    "mean_progress": 0.483934992942937
+   },
+   "dani-s-race-karting": {
+    "completed": 3,
+    "mean_progress": 0.9846903631756977
+   },
+   "grand-coastia--not-complete--": {
+    "completed": 0,
+    "mean_progress": 0.3298830520699914
+   },
+   "inuksuk--alpine-": {
+    "completed": 20,
+    "mean_progress": 1.0003736151812324
+   },
+   "jungle-cave": {
+    "completed": 20,
+    "mean_progress": 1.0014491085119623
+   },
+   "jungle_1": {
+    "completed": 2,
+    "mean_progress": 0.4529164390271503
+   },
+   "lacer-trac": {
+    "completed": 0,
+    "mean_progress": 0.2879928724279085
+   },
+   "metal-island-2": {
+    "completed": 0,
+    "mean_progress": 0.4133194599934561
+   },
+   "monandgo": {
+    "completed": 7,
+    "mean_progress": 0.6294085840138106
+   },
+   "motorsport-land": {
+    "completed": 20,
+    "mean_progress": 1.0008552983162855
+   },
+   "night-by-the-sea": {
+    "completed": 17,
+    "mean_progress": 0.9464385973590957
+   },
+   "roving-city": {
+    "completed": 15,
+    "mean_progress": 0.8930386184140879
+   },
+   "rt2-sunset-speedway": {
+    "completed": 19,
+    "mean_progress": 0.9760564960867247
+   },
+   "salzfelden": {
+    "completed": 11,
+    "mean_progress": 0.7906788407418379
+   },
+   "stadium-v": {
+    "completed": 0,
+    "mean_progress": 0.4158371089912677
+   },
+   "supertux-raceway": {
+    "completed": 0,
+    "mean_progress": 0.5825554460966724
+   },
+   "usc70": {
+    "completed": 14,
+    "mean_progress": 0.8505170216550194
+   },
+   "what-a-mesh": {
+    "completed": 5,
+    "mean_progress": 0.7203569151491951
+   }
+  },
+  "student_first": {
+   "scotland": {
+    "completed": 20,
+    "mean_progress": 1.0006234724339977
+   },
+   "snowtuxpeak": {
+    "completed": 0,
+    "mean_progress": 0.44370755723489064
+   },
+   "lighthouse": {
+    "completed": 0,
+    "mean_progress": 0.33514738513784936
+   },
+   "hacienda": {
+    "completed": 16,
+    "mean_progress": 0.9402112735252418
+   },
+   "zengarden": {
+    "completed": 13,
+    "mean_progress": 0.8161251932406429
+   },
+   "abyss": {
+    "completed": 0,
+    "mean_progress": 0.09668457102377669
+   },
+   "around-the-abandoned-house_1": {
+    "completed": 0,
+    "mean_progress": 0.22466633812653666
+   },
+   "baseball-field": {
+    "completed": 0,
+    "mean_progress": 0.23703167135488115
+   },
+   "battery-jumpscare": {
+    "completed": 20,
+    "mean_progress": 1.00045575509419
+   },
+   "bebelious-circuit-1": {
+    "completed": 20,
+    "mean_progress": 1.0015652144944192
+   },
+   "charmey": {
+    "completed": 20,
+    "mean_progress": 1.0004346328901361
+   },
+   "cyberpark-x-3": {
+    "completed": 0,
+    "mean_progress": 0.19009500558585746
+   },
+   "dangerous-mini-plateau": {
+    "completed": 1,
+    "mean_progress": 0.3656883825141416
+   },
+   "dani-s-race-karting": {
+    "completed": 0,
+    "mean_progress": 0.8593074552871922
+   },
+   "grand-coastia--not-complete--": {
+    "completed": 0,
+    "mean_progress": 0.2267615411577515
+   },
+   "inuksuk--alpine-": {
+    "completed": 20,
+    "mean_progress": 1.0002915447142515
+   },
+   "jungle-cave": {
+    "completed": 20,
+    "mean_progress": 1.0010623619276606
+   },
+   "jungle_1": {
+    "completed": 1,
+    "mean_progress": 0.24542397958902723
+   },
+   "lacer-trac": {
+    "completed": 1,
+    "mean_progress": 0.41070853749843117
+   },
+   "metal-island-2": {
+    "completed": 14,
+    "mean_progress": 0.80497814694203
+   },
+   "monandgo": {
+    "completed": 13,
+    "mean_progress": 0.8308331138145706
+   },
+   "motorsport-land": {
+    "completed": 20,
+    "mean_progress": 1.001163406376511
+   },
+   "night-by-the-sea": {
+    "completed": 3,
+    "mean_progress": 0.5723948147378783
+   },
+   "roving-city": {
+    "completed": 20,
+    "mean_progress": 1.0013454994548596
+   },
+   "rt2-sunset-speedway": {
+    "completed": 20,
+    "mean_progress": 1.0005328058058582
+   },
+   "salzfelden": {
+    "completed": 20,
+    "mean_progress": 1.000315245563864
+   },
+   "stadium-v": {
+    "completed": 1,
+    "mean_progress": 0.4978927491199191
+   },
+   "supertux-raceway": {
+    "completed": 8,
+    "mean_progress": 0.631046918602963
+   },
+   "usc70": {
+    "completed": 0,
+    "mean_progress": 0.25209148945945736
+   },
+   "what-a-mesh": {
+    "completed": 4,
+    "mean_progress": 0.6207448307752343
+   }
+  },
+  "teacher_true_road": {
+   "scotland": {
+    "completed": 20,
+    "mean_progress": 1.000527240706473
+   },
+   "snowtuxpeak": {
+    "completed": 20,
+    "mean_progress": 1.0007139677770813
+   },
+   "lighthouse": {
+    "completed": 20,
+    "mean_progress": 1.0009423067915988
+   },
+   "hacienda": {
+    "completed": 20,
+    "mean_progress": 1.000650730037883
+   },
+   "zengarden": {
+    "completed": 20,
+    "mean_progress": 1.0009039843754226
+   },
+   "abyss": {
+    "completed": 20,
+    "mean_progress": 1.000514008449245
+   },
+   "around-the-abandoned-house_1": {
+    "completed": 20,
+    "mean_progress": 1.0014350377215528
+   },
+   "baseball-field": {
+    "completed": 20,
+    "mean_progress": 1.0040231574202416
+   },
+   "battery-jumpscare": {
+    "completed": 20,
+    "mean_progress": 1.0005788236396964
+   },
+   "bebelious-circuit-1": {
+    "completed": 20,
+    "mean_progress": 1.0016405018795786
+   },
+   "charmey": {
+    "completed": 20,
+    "mean_progress": 1.0004347346861706
+   },
+   "cyberpark-x-3": {
+    "completed": 17,
+    "mean_progress": 0.8611165490221515
+   },
+   "dangerous-mini-plateau": {
+    "completed": 20,
+    "mean_progress": 1.0022163167991398
+   },
+   "dani-s-race-karting": {
+    "completed": 20,
+    "mean_progress": 1.0001766937800955
+   },
+   "grand-coastia--not-complete--": {
+    "completed": 20,
+    "mean_progress": 1.0006736287775833
+   },
+   "inuksuk--alpine-": {
+    "completed": 20,
+    "mean_progress": 1.0003784279478274
+   },
+   "jungle-cave": {
+    "completed": 20,
+    "mean_progress": 1.0015926352508595
+   },
+   "jungle_1": {
+    "completed": 20,
+    "mean_progress": 1.0004999551782192
+   },
+   "lacer-trac": {
+    "completed": 20,
+    "mean_progress": 1.0009291371511189
+   },
+   "metal-island-2": {
+    "completed": 20,
+    "mean_progress": 1.0011928016095883
+   },
+   "monandgo": {
+    "completed": 19,
+    "mean_progress": 0.9750192978889313
+   },
+   "motorsport-land": {
+    "completed": 20,
+    "mean_progress": 1.001149126442669
+   },
+   "night-by-the-sea": {
+    "completed": 20,
+    "mean_progress": 1.0019496561677914
+   },
+   "roving-city": {
+    "completed": 20,
+    "mean_progress": 1.0014534752188358
+   },
+   "rt2-sunset-speedway": {
+    "completed": 20,
+    "mean_progress": 1.0007631269968948
+   },
+   "salzfelden": {
+    "completed": 20,
+    "mean_progress": 1.0004038860443354
+   },
+   "stadium-v": {
+    "completed": 20,
+    "mean_progress": 1.004865910765032
+   },
+   "supertux-raceway": {
+    "completed": 20,
+    "mean_progress": 1.0008399850264869
+   },
+   "usc70": {
+    "completed": 20,
+    "mean_progress": 1.0004609584643993
+   },
+   "what-a-mesh": {
+    "completed": 20,
+    "mean_progress": 1.002278594508813
+   }
+  }
+ },
+ "base": "baseline",
+ "differences": {
+  "dinov2_three_kinds": {
+   "completed": 29,
+   "completed_interval": [
+    -45.0,
+    106.0
+   ],
+   "completion_rate": 0.04833333333333334,
+   "completion_rate_interval": [
+    -0.07499999999999996,
+    0.17666666666666664
+   ],
+   "mean_progress": 0.02383633784382111,
+   "mean_progress_interval": [
+    -0.04851747672279418,
+    0.09715108998096372
+   ]
+  },
+  "varied_4_29": {
+   "completed": 1,
+   "completed_interval": [
+    -72.0,
+    71.0
+   ],
+   "completion_rate": 0.0016666666666667052,
+   "completion_rate_interval": [
+    -0.12,
+    0.11833333333333329
+   ],
+   "mean_progress": -0.0036862669101711543,
+   "mean_progress_interval": [
+    -0.08376268393860385,
+    0.06899948667239564
+   ]
+  },
+  "final_280x150": {
+   "completed": 9,
+   "completed_interval": [
+    -66.0,
+    85.0
+   ],
+   "completion_rate": 0.015000000000000013,
+   "completion_rate_interval": [
+    -0.10999999999999999,
+    0.1416666666666666
+   ],
+   "mean_progress": 0.002761532061644534,
+   "mean_progress_interval": [
+    -0.07565946010290288,
+    0.08053684919538517
+   ]
+  },
+  "pixel_rl_clean253": {
+   "completed": -112,
+   "completed_interval": [
+    -186.0,
+    -39.0
+   ],
+   "completion_rate": -0.18666666666666665,
+   "completion_rate_interval": [
+    -0.31000000000000005,
+    -0.06499999999999995
+   ],
+   "mean_progress": -0.09209672164639204,
+   "mean_progress_interval": [
+    -0.16825117743380713,
+    -0.014986711570858069
+   ]
+  },
+  "student_first": {
+   "completed": -152,
+   "completed_interval": [
+    -255.0,
+    -47.0
+   ],
+   "completion_rate": -0.25333333333333335,
+   "completion_rate_interval": [
+    -0.425,
+    -0.07833333333333337
+   ],
+   "mean_progress": -0.1867847158142344,
+   "mean_progress_interval": [
+    -0.30920912272585566,
+    -0.06550404327552888
+   ]
+  },
+  "teacher_true_road": {
+   "completed": 169,
+   "completed_interval": [
+    95.0,
+    252.0
+   ],
+   "completion_rate": 0.2816666666666666,
+   "completion_rate_interval": [
+    0.15833333333333333,
+    0.41999999999999993
+   ],
+   "mean_progress": 0.1552484096204888,
+   "mean_progress_interval": [
+    0.07793022022204542,
+    0.24541331903121363
+   ]
+  }
+ }
+}

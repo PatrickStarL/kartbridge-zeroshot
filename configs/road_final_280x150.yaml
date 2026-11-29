@@ -1,0 +1,20 @@
+# Not in the contract: the final four of record 4.34 (checkpoints/road_final_280x150_seed83*.pt), record 4.29's
+# recipe on frames collected at 280x150 (stk_algo.data.collect --width 280 --height 150 --root <a folder of its own>),
+# DINOv2 reading them at their own size. Kept to reproduce that record.
+road_model:
+  reference_only: true
+  data:
+    - {kind: rule, split: train}
+    - {kind: own, split: train}
+    - {kind: scatter, split: train}
+    - {kind: karts, split: train}
+    - {kind: traffic, split: train}
+    - {kind: own_traffic, split: train}
+    - {kind: traffic_extra, split: extra_reference_only}
+    - {kind: scatter_extra, split: extra_reference_only}
+  heldout: unseen_builtin
+  augment: [mirror, shift_zoom, color_mix, vehicle, console_hud]
+  encoder: dinov2_vits14
+  input_scale: 1.0
+  epochs: 8
+  frames_on_disk: true

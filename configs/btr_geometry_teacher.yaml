@@ -1,0 +1,75 @@
+# The teacher: BTR on the true road ahead and the speed (checkpoints/btr_geometry_teacher_seed831_600k.pt), the
+# control half of the contract's pipeline and the upper bound of control.
+seed: 831
+source:
+  # Built-in and add-on tracks together, made by tools/setup/fetch_addons.py.
+  asset_root: runs/data/addons/stk-1.5
+  track: lighthouse
+  kart: tux
+  difficulty: 0
+  render_width: 320
+  render_height: 180
+  width: 140
+  height: 75
+  # The teacher reads geometry.geometry_state (the road up to 30 m ahead and the speed), not frames, and renders
+  # nothing; it drives tux alone. The tracked teacher is this run's policy at 600k decisions (--steps 600000).
+  observation: geometry
+  history: 1
+  step_size: 0.1
+  horizon: 3000
+  stall_seconds: 5.0
+  stall_progress_m: 0.5
+  steering:
+  - -1.0
+  - -0.4
+  - 0.0
+  - 0.4
+  - 1.0
+  reward:
+    progress_scale: 100.0
+    time: -0.01
+    # Never paid: a completed lap does not end the value (training.completion_is_terminal).
+    success: 0.0
+    # Progress is paid per metre, so that the same stretch of road is worth the same on every track.
+    progress_per_metre: 0.1
+    # Progress pays the same anywhere on the road. This is taken off per decision in proportion to the distance
+    # from the centerline: nothing in the middle, this much at the edge of the road and beyond.
+    center: 0.1
+    failure: -10.0
+    on_road_only: true
+    offroad: -0.2
+  # Training only: 5 s off the road before an episode ends, so that coming back can be learned.
+  # The evaluation sets its own limit (stk_algo.eval.evaluate and the contract set it).
+  offroad_seconds: 5.0
+  # false: every training episode starts at the grid. true: at a random lap fraction, scored on one lap from there.
+  random_starts: true
+  # The contract's 253 training tracks (configs/contract/splits.json).
+  train_split: train
+network:
+  device: auto
+  model_size: 1
+  linear_size: 256
+  # With one update every 8 decisions, 128 means that a transition is sampled 16 times on average, not 4.
+  batch_size: 128
+  learning_rate: 0.0001
+training:
+  # State vectors are small: a million transitions take about 50 MB.
+  replay_capacity: 1048576
+  learning_starts: 4096
+  update_every: 8
+  n_step: 3
+  # A horizon of about 3 s instead of 30 s: with the lines above, the value depends on the road just ahead
+  # and no longer on the lap position or the track (record 4.12).
+  gamma: 0.97
+  completion_is_terminal: false
+  per_alpha: 0.2
+  per_beta: 0.45
+  schedule_steps: 2000000
+  target_every: 500
+  epsilon_final: 0.01
+  epsilon_steps: 32768
+  munchausen_alpha: 0.9
+  entropy_temperature: 0.03
+  grad_clip: 10.0
+  checkpoint_every: 10000
+  budget: 3000000

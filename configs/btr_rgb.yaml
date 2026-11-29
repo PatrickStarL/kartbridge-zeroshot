@@ -1,0 +1,64 @@
+# The original BTR baseline on three tracks (checkpoints/btr_rgb_seed831_1100k.pt), a reference outside the contract.
+# Its source section is also the environment of every collection (configs/contract/dataset.json) and the base
+# config of the road models.
+seed: 831
+source:
+  asset_root: assets/stk-1.5
+  track: lighthouse
+  kart: tux
+  difficulty: 0
+  render_width: 320
+  render_height: 180
+  width: 140
+  height: 75
+  history: 4
+  step_size: 0.1
+  horizon: 3000
+  stall_seconds: 5.0
+  stall_progress_m: 0.5
+  steering:
+  - -1.0
+  - -0.4
+  - 0.0
+  - 0.4
+  - 1.0
+  reward:
+    progress_scale: 100.0
+    time: -0.01
+    success: 10.0
+    failure: -10.0
+    on_road_only: true
+    offroad: -0.2
+  offroad_seconds: 2.0
+  # false: every training episode starts at the grid. true: at a random lap fraction, scored on one lap from there.
+  random_starts: false
+  # The original BTR baseline's three tracks (configs/contract/splits.json); not the contract's training split.
+  train_split: btr_original
+network:
+  device: auto
+  model_size: 1
+  linear_size: 256
+  batch_size: 32
+  learning_rate: 0.0001
+training:
+  replay_capacity: 16384
+  learning_starts: 4096
+  update_every: 8
+  n_step: 3
+  gamma: 0.997
+  per_alpha: 0.2
+  per_beta: 0.45
+  schedule_steps: 2000000
+  target_every: 500
+  epsilon_final: 0.01
+  epsilon_steps: 32768
+  munchausen_alpha: 0.9
+  entropy_temperature: 0.03
+  grad_clip: 10.0
+  checkpoint_every: 10000
+  budget: 1100000
+  # The original baseline's colour jitter, applied at update time; not one of the contract's augmentations.
+  rgb_augmentation:
+    brightness: 0.2
+    contrast: 0.2
+    saturation: 0.2

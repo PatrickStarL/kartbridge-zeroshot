@@ -1,0 +1,177 @@
+{
+ "copied_from": "qilin/algo-generalization machines: runs/teacher/geometry_seed831/eval_on_clean253_combined_dinov2_four_seeds_mirror_odometry_speed_unseen30/grand-coastia--not-complete--.json",
+ "track": "grand-coastia--not-complete--",
+ "panel": "validation",
+ "offroad_seconds": null,
+ "teacher": "policy_600k.pt",
+ "road_model": [
+  "epochs8_seed831.pt",
+  "epochs8_seed832.pt",
+  "epochs8_seed833.pt",
+  "epochs8_seed834.pt"
+ ],
+ "speed": "odometry odometry_pose253_seed831.pt",
+ "mirror": true,
+ "episodes": [
+  {
+   "control": "policy",
+   "condition_id": "start00",
+   "completed": false,
+   "highest_progress": 0.3019812531551823,
+   "end_reason": "teleport",
+   "steps": 317
+  },
+  {
+   "control": "policy",
+   "condition_id": "start01",
+   "completed": false,
+   "highest_progress": 0.29277073967274786,
+   "end_reason": "teleport",
+   "steps": 311
+  },
+  {
+   "control": "policy",
+   "condition_id": "start02",
+   "completed": true,
+   "highest_progress": 1.000827249303726,
+   "end_reason": "completed",
+   "steps": 1026
+  },
+  {
+   "control": "policy",
+   "condition_id": "start03",
+   "completed": false,
+   "highest_progress": 0.29349999045983827,
+   "end_reason": "stalled",
+   "steps": 350
+  },
+  {
+   "control": "policy",
+   "condition_id": "start04",
+   "completed": true,
+   "highest_progress": 1.0005962134936899,
+   "end_reason": "completed",
+   "steps": 1013
+  },
+  {
+   "control": "policy",
+   "condition_id": "start05",
+   "completed": false,
+   "highest_progress": 0.005500015349534483,
+   "end_reason": "stalled",
+   "steps": 119
+  },
+  {
+   "control": "policy",
+   "condition_id": "start06",
+   "completed": false,
+   "highest_progress": 0.08902629801632851,
+   "end_reason": "teleport",
+   "steps": 122
+  },
+  {
+   "control": "policy",
+   "condition_id": "start07",
+   "completed": false,
+   "highest_progress": 0.08821916832811166,
+   "end_reason": "teleport",
+   "steps": 117
+  },
+  {
+   "control": "policy",
+   "condition_id": "start08",
+   "completed": false,
+   "highest_progress": 0.0907126788860331,
+   "end_reason": "teleport",
+   "steps": 118
+  },
+  {
+   "control": "policy",
+   "condition_id": "start09",
+   "completed": false,
+   "highest_progress": 0.0961326634682785,
+   "end_reason": "teleport",
+   "steps": 119
+  },
+  {
+   "control": "policy",
+   "condition_id": "start10",
+   "completed": false,
+   "highest_progress": 0.904896160399223,
+   "end_reason": "teleport",
+   "steps": 929
+  },
+  {
+   "control": "policy",
+   "condition_id": "start11",
+   "completed": true,
+   "highest_progress": 1.0009882968327093,
+   "end_reason": "completed",
+   "steps": 1017
+  },
+  {
+   "control": "policy",
+   "condition_id": "start12",
+   "completed": false,
+   "highest_progress": 0.8923768242495347,
+   "end_reason": "teleport",
+   "steps": 906
+  },
+  {
+   "control": "policy",
+   "condition_id": "start13",
+   "completed": false,
+   "highest_progress": 0.5565921134091836,
+   "end_reason": "stalled",
+   "steps": 609
+  },
+  {
+   "control": "policy",
+   "condition_id": "start14",
+   "completed": true,
+   "highest_progress": 1.00001547744727,
+   "end_reason": "completed",
+   "steps": 1009
+  },
+  {
+   "control": "policy",
+   "condition_id": "start15",
+   "completed": false,
+   "highest_progress": 0.3786436383854333,
+   "end_reason": "stalled",
+   "steps": 523
+  },
+  {
+   "control": "policy",
+   "condition_id": "start16",
+   "completed": true,
+   "highest_progress": 1.0003901340014374,
+   "end_reason": "completed",
+   "steps": 997
+  },
+  {
+   "control": "policy",
+   "condition_id": "start17",
+   "completed": true,
+   "highest_progress": 1.0008159983081395,
+   "end_reason": "completed",
+   "steps": 1001
+  },
+  {
+   "control": "policy",
+   "condition_id": "start18",
+   "completed": true,
+   "highest_progress": 1.0004420665931024,
+   "end_reason": "completed",
+   "steps": 1005
+  },
+  {
+   "control": "policy",
+   "condition_id": "start19",
+   "completed": false,
+   "highest_progress": 0.35990995792522035,
+   "end_reason": "stalled",
+   "steps": 412
+  }
+ ]
+}

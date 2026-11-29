@@ -1,0 +1,117 @@
+{
+ "about": "How every method is scored and reported (docs/CONTRACT.md section 4). stk_algo.eval.unseen runs the starts, stk_algo.eval.report computes the measures below from the saved reports.",
+ "stk": {
+  "asset_root": "runs/data/addons/stk-1.5",
+  "driving": {
+   "about": "Set on every evaluated policy, whatever it was trained with.",
+   "kart": "tux",
+   "action_delay": 0,
+   "opponents": 0,
+   "step_size": 0.1,
+   "stall_seconds": 5.0,
+   "stall_progress_m": 0.5,
+   "horizon": 3000
+  },
+  "tracks": "unseen",
+  "panel": "validation",
+  "starts_per_track": 20,
+  "offroad_seconds": {
+   "main": null,
+   "beside": 2.0
+  },
+  "measures": [
+   "completed starts out of all starts",
+   "completion rate",
+   "mean highest progress in laps"
+  ],
+  "interval": {
+   "kind": "percentile bootstrap over tracks",
+   "level": 0.95,
+   "draws": 10000,
+   "seed": 0
+  },
+  "comparison": "Two methods on the same tracks: the difference of each measure, with its 95% interval from the same track draws.",
+  "seeds": {
+   "road_models": 2,
+   "road_models_for_a_final_candidate": 4,
+   "online_rl": 2,
+   "rule": "Two methods are compared at the same number of seeds; a method of four seeds is compared with a two-seed one through the average of its seeds 831 and 832."
+  },
+  "final_test": {
+   "tracks": "test",
+   "panel": "test",
+   "rule": "Each method is scored here once, after it is frozen; nothing is chosen on these results."
+  }
+ },
+ "mkw": {
+  "tracks": 32,
+  "comparison_protocol": {
+   "starts_per_track": 5,
+   "laps": 1,
+   "stall_seconds": 5.0
+  },
+  "race": {
+   "laps": 3,
+   "mode": "solo time trial under the game's rules",
+   "give_up_seconds": 15.0,
+   "measures": [
+    "tracks finished",
+    "share of the race covered",
+    "rescues per race",
+    "time over the CPU karts' median time"
+   ]
+  },
+  "kinds_of_result": [
+   "zero-shot",
+   "calibrated",
+   "adapted",
+   "diagnostic"
+  ],
+  "interval": {
+   "kind": "percentile bootstrap over tracks",
+   "level": 0.95,
+   "draws": 10000,
+   "seed": 0
+  },
+  "groups": {
+   "about": "The game's first two cups of each series are the easier 16, the other two the harder 16 (docs/MARIO_KART.md section 5).",
+   "easier": [
+    "luigi_circuit",
+    "moo_moo_meadows",
+    "mushroom_gorge",
+    "toads_factory",
+    "mario_circuit",
+    "coconut_mall",
+    "dk_summit",
+    "warios_gold_mine",
+    "gcn_peach_beach",
+    "ds_yoshi_falls",
+    "snes_ghost_valley_2",
+    "n64_mario_raceway",
+    "n64_sherbet_land",
+    "gba_shy_guy_beach",
+    "ds_delfino_square",
+    "gcn_waluigi_stadium"
+   ],
+   "harder": [
+    "daisy_circuit",
+    "koopa_cape",
+    "maple_treeway",
+    "grumble_volcano",
+    "dry_dry_ruins",
+    "moonview_highway",
+    "bowsers_castle",
+    "rainbow_road",
+    "gcn_mario_circuit",
+    "ds_peach_gardens",
+    "gcn_dk_mountain",
+    "n64_bowsers_castle",
+    "gba_bowser_castle_3",
+    "n64_dks_jungle_parkway",
+    "ds_desert_hills",
+    "snes_mario_circuit_3"
+   ]
+  },
+  "selection": "No method is chosen on Mario Kart Wii: methods are chosen on STK, and Mario Kart Wii reports every method once, zero-shot, on all 32 tracks and on each group."
+ }
+}

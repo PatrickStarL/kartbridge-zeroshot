@@ -1,0 +1,177 @@
+{
+ "copied_from": "qilin/algo-generalization machines: runs/teacher/geometry_seed831/eval_on_clean253_combined_dinov2_four_seeds_mirror_odometry_speed_unseen30/salzfelden.json",
+ "track": "salzfelden",
+ "panel": "validation",
+ "offroad_seconds": null,
+ "teacher": "policy_600k.pt",
+ "road_model": [
+  "epochs8_seed831.pt",
+  "epochs8_seed832.pt",
+  "epochs8_seed833.pt",
+  "epochs8_seed834.pt"
+ ],
+ "speed": "odometry odometry_pose253_seed831.pt",
+ "mirror": true,
+ "episodes": [
+  {
+   "control": "policy",
+   "condition_id": "start00",
+   "completed": true,
+   "highest_progress": 1.0001850046282013,
+   "end_reason": "completed",
+   "steps": 1819
+  },
+  {
+   "control": "policy",
+   "condition_id": "start01",
+   "completed": true,
+   "highest_progress": 1.0004663932092213,
+   "end_reason": "completed",
+   "steps": 1790
+  },
+  {
+   "control": "policy",
+   "condition_id": "start02",
+   "completed": true,
+   "highest_progress": 1.000906932388774,
+   "end_reason": "completed",
+   "steps": 1789
+  },
+  {
+   "control": "policy",
+   "condition_id": "start03",
+   "completed": true,
+   "highest_progress": 1.000518943079732,
+   "end_reason": "completed",
+   "steps": 1812
+  },
+  {
+   "control": "policy",
+   "condition_id": "start04",
+   "completed": true,
+   "highest_progress": 1.000413302105074,
+   "end_reason": "completed",
+   "steps": 1804
+  },
+  {
+   "control": "policy",
+   "condition_id": "start05",
+   "completed": true,
+   "highest_progress": 1.0003078012805597,
+   "end_reason": "completed",
+   "steps": 1659
+  },
+  {
+   "control": "policy",
+   "condition_id": "start06",
+   "completed": true,
+   "highest_progress": 1.0001325190406873,
+   "end_reason": "completed",
+   "steps": 1664
+  },
+  {
+   "control": "policy",
+   "condition_id": "start07",
+   "completed": true,
+   "highest_progress": 1.0002058278380201,
+   "end_reason": "completed",
+   "steps": 1678
+  },
+  {
+   "control": "policy",
+   "condition_id": "start08",
+   "completed": true,
+   "highest_progress": 1.000380096105126,
+   "end_reason": "completed",
+   "steps": 1664
+  },
+  {
+   "control": "policy",
+   "condition_id": "start09",
+   "completed": true,
+   "highest_progress": 1.0003365817772192,
+   "end_reason": "completed",
+   "steps": 1666
+  },
+  {
+   "control": "policy",
+   "condition_id": "start10",
+   "completed": true,
+   "highest_progress": 1.0008191629079157,
+   "end_reason": "completed",
+   "steps": 1662
+  },
+  {
+   "control": "policy",
+   "condition_id": "start11",
+   "completed": true,
+   "highest_progress": 1.0002812491611408,
+   "end_reason": "completed",
+   "steps": 1691
+  },
+  {
+   "control": "policy",
+   "condition_id": "start12",
+   "completed": true,
+   "highest_progress": 1.0003591912661036,
+   "end_reason": "completed",
+   "steps": 1664
+  },
+  {
+   "control": "policy",
+   "condition_id": "start13",
+   "completed": true,
+   "highest_progress": 1.0001607432683333,
+   "end_reason": "completed",
+   "steps": 1664
+  },
+  {
+   "control": "policy",
+   "condition_id": "start14",
+   "completed": true,
+   "highest_progress": 1.0004445287168677,
+   "end_reason": "completed",
+   "steps": 1664
+  },
+  {
+   "control": "policy",
+   "condition_id": "start15",
+   "completed": true,
+   "highest_progress": 1.0003648140377317,
+   "end_reason": "completed",
+   "steps": 1667
+  },
+  {
+   "control": "policy",
+   "condition_id": "start16",
+   "completed": true,
+   "highest_progress": 1.000368917265722,
+   "end_reason": "completed",
+   "steps": 1663
+  },
+  {
+   "control": "policy",
+   "condition_id": "start17",
+   "completed": true,
+   "highest_progress": 1.0002968417196083,
+   "end_reason": "completed",
+   "steps": 1666
+  },
+  {
+   "control": "policy",
+   "condition_id": "start18",
+   "completed": true,
+   "highest_progress": 1.000246721548359,
+   "end_reason": "completed",
+   "steps": 1665
+  },
+  {
+   "control": "policy",
+   "condition_id": "start19",
+   "completed": true,
+   "highest_progress": 1.0001898797123323,
+   "end_reason": "completed",
+   "steps": 1662
+  }
+ ]
+}

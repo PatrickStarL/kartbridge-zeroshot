@@ -1,0 +1,12 @@
+# The baseline's road models (checkpoints/road_rgb253_combined_seed83*.pt, record 4.21): BTR's convolutional trunk
+# trained from scratch on three of the contract's kinds with two of its augmentations. A layer of ablation under
+# the contract; the tracked checkpoints were trained on an earlier collection of the same kinds.
+road_model:
+  data:
+    - {kind: rule, split: train}
+    - {kind: own, split: train}
+    - {kind: scatter, split: train}
+  heldout: unseen_builtin
+  augment: [mirror, color_mix]
+  encoder: impala
+  epochs: 16
