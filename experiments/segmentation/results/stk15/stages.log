@@ -1,0 +1,60 @@
+20:17 === stages start
+20:17 seg_train: start (try 1)
+20:17 eval_anchor (qilin 4.29, his four DINOv2 road models): start
+21:22 seg_train: ok
+21:22 road_pseg_mix_831: start (try 1)
+22:08 road_pseg_mix_831: ok
+22:08 road_pseg_mix_831: unseen aim error nan m, same action 0.655, within one level 0.931
+22:08 road_rgb_831: start (try 1)
+22:33 road_rgb_831: ok
+22:33 road_rgb_831: unseen aim error nan m, same action 0.549, within one level 0.896
+22:33 road_seg_831: start (try 1)
+22:34 eval_anchor: qilin_4.29_dinov2: 434/600 starts completed on 30 tracks, 19 tracks at 18/20 or more
+22:34 eval_pseg_mix_831: start
+22:54 road_seg_831: ok
+22:54 road_seg_831: unseen aim error nan m, same action 0.723, within one level 0.956
+22:54 road_dino_831: start (try 1)
+00:06 road_dino_831: ok
+00:06 road_dino_831: unseen aim error nan m, same action 0.607, within one level 0.923
+00:06 road_pseg_mix_832: start (try 1)
+00:41 eval_pseg_mix_831: pseg_mix_831: 372/600 starts completed on 30 tracks, 15 tracks at 18/20 or more
+00:41 eval_rgb_831: start
+00:46 road_pseg_mix_832: ok
+00:46 road_pseg_mix_832: unseen aim error nan m, same action 0.645, within one level 0.925
+00:46 road_rgb_832: start (try 1)
+01:07 road_rgb_832: ok
+01:07 road_rgb_832: unseen aim error nan m, same action 0.541, within one level 0.892
+01:07 road_dino_832: start (try 1)
+01:51 eval_rgb_831: rgb_831: 351/600 starts completed on 30 tracks, 15 tracks at 18/20 or more
+01:51 eval_dino_831: start
+02:16 road_dino_832: ok
+02:16 road_dino_832: unseen aim error nan m, same action 0.590, within one level 0.922
+02:16 road_seg_832: start (try 1)
+02:41 road_seg_832: ok
+02:41 road_seg_832: unseen aim error nan m, same action 0.707, within one level 0.955
+02:41 lane 1 (training) over
+03:16 eval_dino_831: dino_831: 401/600 starts completed on 30 tracks, 15 tracks at 18/20 or more
+03:16 eval_pseg_mix_831_832: start
+04:25 eval_pseg_mix_831_832: pseg_mix_831_832: 368/600 starts completed on 30 tracks, 16 tracks at 18/20 or more
+04:25 eval_rgb_831_832: start
+04:59 eval_rgb_831_832: rgb_831_832: 343/600 starts completed on 30 tracks, 13 tracks at 18/20 or more
+04:59 eval_dino_831_832: start
+06:02 eval_dino_831_832: dino_831_832: 415/600 starts completed on 30 tracks, 18 tracks at 18/20 or more
+06:02 lane 2 (closed loop) over
+06:02 === all stages over
+01:32 === fusion stages start
+01:32 road_fusion_831: start (try 1)
+01:32 eval_dino_pseg_mix_831_832: start
+02:56 road_fusion_831: ok
+02:56 road_fusion_831: unseen aim error 1.78 m, same action 0.613, within one level 0.931
+02:56 road_fusion_832: start (try 1)
+04:20 road_fusion_832: ok
+04:20 road_fusion_832: unseen aim error 1.75 m, same action 0.608, within one level 0.926
+04:20 lane 1 (fusion training) over
+04:44 eval_dino_pseg_mix_831_832: dino_pseg_mix_831_832: 397/600 starts completed on 30 tracks, 17 tracks at 18/20 or more
+04:44 eval_fusion_831: start
+06:50 eval_fusion_831: fusion_831: 430/600 starts completed on 30 tracks, 19 tracks at 18/20 or more
+06:50 eval_fusion_831_832: start
+08:55 eval_fusion_831_832: fusion_831_832: 416/600 starts completed on 30 tracks, 18 tracks at 18/20 or more
+08:55 lane 2 (fusion closed loop) over
+08:55 === fusion stages over

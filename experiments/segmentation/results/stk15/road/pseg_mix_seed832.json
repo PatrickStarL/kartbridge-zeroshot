@@ -1,0 +1,578 @@
+{
+ "kind": "pseg_mix",
+ "seed": 832,
+ "epochs": 16,
+ "augment": "none",
+ "train_logs": 498,
+ "train_frames": 169320,
+ "train_tracks_validation": {
+  "all_frames": {
+   "frames": 29880,
+   "aim_lateral_mae_m": 2.4407284259796143,
+   "aim_lateral_median_m": 0.7309045791625977,
+   "aim_lateral_mae_if_straight_m": 3.968964099884033,
+   "same_action": 0.6372489959839357,
+   "action_within_one_level": 0.9036813922356091
+  },
+  "on_road_frames": {
+   "frames": 25648,
+   "aim_lateral_mae_m": 1.4203317165374756,
+   "aim_lateral_median_m": 0.6023188829421997,
+   "aim_lateral_mae_if_straight_m": 2.528810501098633,
+   "same_action": 0.6308094198378041,
+   "action_within_one_level": 0.9213194011228946
+  }
+ },
+ "left_out_broken_labels": [
+  "aquadromo",
+  "bouncy-plungers",
+  "christoph---s-living-room",
+  "crickets-were-here",
+  "old-star-track",
+  "sector-5---mini",
+  "wet-pipes",
+  "yes-i-m-serious"
+ ],
+ "unseen": {
+  "lighthouse": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 1.2463630437850952,
+    "aim_lateral_median_m": 0.655619204044342,
+    "aim_lateral_mae_if_straight_m": 2.8371949195861816,
+    "same_action": 0.65,
+    "action_within_one_level": 0.9525
+   },
+   "on_road_frames": {
+    "frames": 357,
+    "aim_lateral_mae_m": 0.8530155420303345,
+    "aim_lateral_median_m": 0.5625659823417664,
+    "aim_lateral_mae_if_straight_m": 2.0793380737304688,
+    "same_action": 0.6358543417366946,
+    "action_within_one_level": 0.9607843137254902
+   }
+  },
+  "hacienda": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 1.8308590650558472,
+    "aim_lateral_median_m": 0.5975077152252197,
+    "aim_lateral_mae_if_straight_m": 3.227393388748169,
+    "same_action": 0.6375,
+    "action_within_one_level": 0.92
+   },
+   "on_road_frames": {
+    "frames": 330,
+    "aim_lateral_mae_m": 0.8816910982131958,
+    "aim_lateral_median_m": 0.48050498962402344,
+    "aim_lateral_mae_if_straight_m": 1.9460537433624268,
+    "same_action": 0.6484848484848484,
+    "action_within_one_level": 0.9666666666666667
+   }
+  },
+  "zengarden": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 1.1416335105895996,
+    "aim_lateral_median_m": 0.5904287695884705,
+    "aim_lateral_mae_if_straight_m": 1.8520721197128296,
+    "same_action": 0.5475,
+    "action_within_one_level": 0.9125
+   },
+   "on_road_frames": {
+    "frames": 393,
+    "aim_lateral_mae_m": 1.128982663154602,
+    "aim_lateral_median_m": 0.5756658315658569,
+    "aim_lateral_mae_if_straight_m": 1.8289564847946167,
+    "same_action": 0.549618320610687,
+    "action_within_one_level": 0.916030534351145
+   }
+  },
+  "snowtuxpeak": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 2.9337499141693115,
+    "aim_lateral_median_m": 0.751144289970398,
+    "aim_lateral_mae_if_straight_m": 3.7430689334869385,
+    "same_action": 0.5975,
+    "action_within_one_level": 0.86
+   },
+   "on_road_frames": {
+    "frames": 332,
+    "aim_lateral_mae_m": 1.4249869585037231,
+    "aim_lateral_median_m": 0.5703534483909607,
+    "aim_lateral_mae_if_straight_m": 2.0728073120117188,
+    "same_action": 0.6024096385542169,
+    "action_within_one_level": 0.9096385542168675
+   }
+  },
+  "scotland": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 1.6168020963668823,
+    "aim_lateral_median_m": 0.6828504204750061,
+    "aim_lateral_mae_if_straight_m": 3.374096632003784,
+    "same_action": 0.7275,
+    "action_within_one_level": 0.9625
+   },
+   "on_road_frames": {
+    "frames": 377,
+    "aim_lateral_mae_m": 0.8891811370849609,
+    "aim_lateral_median_m": 0.6258982419967651,
+    "aim_lateral_mae_if_straight_m": 2.897723913192749,
+    "same_action": 0.7453580901856764,
+    "action_within_one_level": 0.9946949602122016
+   }
+  },
+  "abyss": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 2.142080783843994,
+    "aim_lateral_median_m": 1.0768837928771973,
+    "aim_lateral_mae_if_straight_m": 3.0970330238342285,
+    "same_action": 0.5825,
+    "action_within_one_level": 0.8825
+   },
+   "on_road_frames": {
+    "frames": 371,
+    "aim_lateral_mae_m": 1.7027655839920044,
+    "aim_lateral_median_m": 0.9002081155776978,
+    "aim_lateral_mae_if_straight_m": 2.3165295124053955,
+    "same_action": 0.568733153638814,
+    "action_within_one_level": 0.876010781671159
+   }
+  },
+  "around-the-abandoned-house_1": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 1.1231303215026855,
+    "aim_lateral_median_m": 0.48372000455856323,
+    "aim_lateral_mae_if_straight_m": 1.8183997869491577,
+    "same_action": 0.61,
+    "action_within_one_level": 0.9475
+   },
+   "on_road_frames": {
+    "frames": 375,
+    "aim_lateral_mae_m": 0.9569200873374939,
+    "aim_lateral_median_m": 0.4594993591308594,
+    "aim_lateral_mae_if_straight_m": 1.4735718965530396,
+    "same_action": 0.608,
+    "action_within_one_level": 0.952
+   }
+  },
+  "baseball-field": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 1.8579996824264526,
+    "aim_lateral_median_m": 0.7717874050140381,
+    "aim_lateral_mae_if_straight_m": 2.0672740936279297,
+    "same_action": 0.6,
+    "action_within_one_level": 0.9125
+   },
+   "on_road_frames": {
+    "frames": 379,
+    "aim_lateral_mae_m": 1.8994240760803223,
+    "aim_lateral_median_m": 0.7719461917877197,
+    "aim_lateral_mae_if_straight_m": 1.7885645627975464,
+    "same_action": 0.5804749340369393,
+    "action_within_one_level": 0.9076517150395779
+   }
+  },
+  "battery-jumpscare": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 0.7743688821792603,
+    "aim_lateral_median_m": 0.4502485394477844,
+    "aim_lateral_mae_if_straight_m": 2.481928825378418,
+    "same_action": 0.745,
+    "action_within_one_level": 0.975
+   },
+   "on_road_frames": {
+    "frames": 391,
+    "aim_lateral_mae_m": 0.7141364812850952,
+    "aim_lateral_median_m": 0.4450876712799072,
+    "aim_lateral_mae_if_straight_m": 2.3301212787628174,
+    "same_action": 0.7442455242966752,
+    "action_within_one_level": 0.9744245524296675
+   }
+  },
+  "bebelious-circuit-1": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 1.4804906845092773,
+    "aim_lateral_median_m": 0.5070343017578125,
+    "aim_lateral_mae_if_straight_m": 4.843759536743164,
+    "same_action": 0.8,
+    "action_within_one_level": 0.98
+   },
+   "on_road_frames": {
+    "frames": 322,
+    "aim_lateral_mae_m": 0.8057602643966675,
+    "aim_lateral_median_m": 0.3532305955886841,
+    "aim_lateral_mae_if_straight_m": 3.4754199981689453,
+    "same_action": 0.8012422360248447,
+    "action_within_one_level": 0.9906832298136646
+   }
+  },
+  "charmey": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 1.2071080207824707,
+    "aim_lateral_median_m": 0.5494228601455688,
+    "aim_lateral_mae_if_straight_m": 2.5466349124908447,
+    "same_action": 0.58,
+    "action_within_one_level": 0.9625
+   },
+   "on_road_frames": {
+    "frames": 341,
+    "aim_lateral_mae_m": 0.7633132934570312,
+    "aim_lateral_median_m": 0.4534348249435425,
+    "aim_lateral_mae_if_straight_m": 1.5927698612213135,
+    "same_action": 0.5718475073313783,
+    "action_within_one_level": 0.9824046920821115
+   }
+  },
+  "cyberpark-x-3": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 2.5713391304016113,
+    "aim_lateral_median_m": 1.3131335973739624,
+    "aim_lateral_mae_if_straight_m": 4.207808494567871,
+    "same_action": 0.58,
+    "action_within_one_level": 0.8675
+   },
+   "on_road_frames": {
+    "frames": 365,
+    "aim_lateral_mae_m": 2.0609006881713867,
+    "aim_lateral_median_m": 1.1737720966339111,
+    "aim_lateral_mae_if_straight_m": 3.3030734062194824,
+    "same_action": 0.5780821917808219,
+    "action_within_one_level": 0.8794520547945206
+   }
+  },
+  "dangerous-mini-plateau": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 2.3330070972442627,
+    "aim_lateral_median_m": 1.5674848556518555,
+    "aim_lateral_mae_if_straight_m": 3.6760714054107666,
+    "same_action": 0.49,
+    "action_within_one_level": 0.89
+   },
+   "on_road_frames": {
+    "frames": 300,
+    "aim_lateral_mae_m": 1.6119472980499268,
+    "aim_lateral_median_m": 1.3301303386688232,
+    "aim_lateral_mae_if_straight_m": 1.8375129699707031,
+    "same_action": 0.4166666666666667,
+    "action_within_one_level": 0.8733333333333333
+   }
+  },
+  "dani-s-race-karting": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 0.5934451222419739,
+    "aim_lateral_median_m": 0.36419910192489624,
+    "aim_lateral_mae_if_straight_m": 1.2571848630905151,
+    "same_action": 0.64,
+    "action_within_one_level": 0.98
+   },
+   "on_road_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 0.5934451222419739,
+    "aim_lateral_median_m": 0.36419910192489624,
+    "aim_lateral_mae_if_straight_m": 1.2571848630905151,
+    "same_action": 0.64,
+    "action_within_one_level": 0.98
+   }
+  },
+  "grand-coastia--not-complete--": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 3.089700937271118,
+    "aim_lateral_median_m": 1.020400881767273,
+    "aim_lateral_mae_if_straight_m": 5.442111015319824,
+    "same_action": 0.7625,
+    "action_within_one_level": 0.9625
+   },
+   "on_road_frames": {
+    "frames": 360,
+    "aim_lateral_mae_m": 2.2132351398468018,
+    "aim_lateral_median_m": 0.7763462066650391,
+    "aim_lateral_mae_if_straight_m": 4.072823524475098,
+    "same_action": 0.7583333333333333,
+    "action_within_one_level": 0.975
+   }
+  },
+  "inuksuk--alpine-": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 0.7774603962898254,
+    "aim_lateral_median_m": 0.43504953384399414,
+    "aim_lateral_mae_if_straight_m": 1.7646244764328003,
+    "same_action": 0.705,
+    "action_within_one_level": 0.9525
+   },
+   "on_road_frames": {
+    "frames": 345,
+    "aim_lateral_mae_m": 0.6068071126937866,
+    "aim_lateral_median_m": 0.38529685139656067,
+    "aim_lateral_mae_if_straight_m": 1.304986834526062,
+    "same_action": 0.7217391304347827,
+    "action_within_one_level": 0.9797101449275363
+   }
+  },
+  "jungle-cave": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 1.3159047365188599,
+    "aim_lateral_median_m": 0.7088462114334106,
+    "aim_lateral_mae_if_straight_m": 2.41226863861084,
+    "same_action": 0.615,
+    "action_within_one_level": 0.945
+   },
+   "on_road_frames": {
+    "frames": 367,
+    "aim_lateral_mae_m": 1.1278624534606934,
+    "aim_lateral_median_m": 0.6455580592155457,
+    "aim_lateral_mae_if_straight_m": 2.068150043487549,
+    "same_action": 0.6212534059945504,
+    "action_within_one_level": 0.9509536784741145
+   }
+  },
+  "jungle_1": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 2.3953397274017334,
+    "aim_lateral_median_m": 0.6664976477622986,
+    "aim_lateral_mae_if_straight_m": 3.72800874710083,
+    "same_action": 0.62,
+    "action_within_one_level": 0.93
+   },
+   "on_road_frames": {
+    "frames": 358,
+    "aim_lateral_mae_m": 0.9393725395202637,
+    "aim_lateral_median_m": 0.5638602375984192,
+    "aim_lateral_mae_if_straight_m": 2.5851006507873535,
+    "same_action": 0.6452513966480447,
+    "action_within_one_level": 0.9860335195530726
+   }
+  },
+  "lacer-trac": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 3.5716850757598877,
+    "aim_lateral_median_m": 1.726653814315796,
+    "aim_lateral_mae_if_straight_m": 5.616291522979736,
+    "same_action": 0.6725,
+    "action_within_one_level": 0.89
+   },
+   "on_road_frames": {
+    "frames": 350,
+    "aim_lateral_mae_m": 2.5703916549682617,
+    "aim_lateral_median_m": 1.4300490617752075,
+    "aim_lateral_mae_if_straight_m": 4.405693531036377,
+    "same_action": 0.6657142857142857,
+    "action_within_one_level": 0.8914285714285715
+   }
+  },
+  "metal-island-2": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": NaN,
+    "aim_lateral_median_m": NaN,
+    "aim_lateral_mae_if_straight_m": NaN,
+    "same_action": 0.6,
+    "action_within_one_level": 0.8825
+   },
+   "on_road_frames": {
+    "frames": 399,
+    "aim_lateral_mae_m": NaN,
+    "aim_lateral_median_m": NaN,
+    "aim_lateral_mae_if_straight_m": NaN,
+    "same_action": 0.5989974937343359,
+    "action_within_one_level": 0.8822055137844611
+   }
+  },
+  "monandgo": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 1.2787317037582397,
+    "aim_lateral_median_m": 0.6134648323059082,
+    "aim_lateral_mae_if_straight_m": 2.9453423023223877,
+    "same_action": 0.685,
+    "action_within_one_level": 0.97
+   },
+   "on_road_frames": {
+    "frames": 333,
+    "aim_lateral_mae_m": 1.0162428617477417,
+    "aim_lateral_median_m": 0.5496166348457336,
+    "aim_lateral_mae_if_straight_m": 1.7748750448226929,
+    "same_action": 0.6486486486486487,
+    "action_within_one_level": 0.96996996996997
+   }
+  },
+  "motorsport-land": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 0.933616578578949,
+    "aim_lateral_median_m": 0.3698546886444092,
+    "aim_lateral_mae_if_straight_m": 3.317821741104126,
+    "same_action": 0.7725,
+    "action_within_one_level": 0.9875
+   },
+   "on_road_frames": {
+    "frames": 362,
+    "aim_lateral_mae_m": 0.5479751229286194,
+    "aim_lateral_median_m": 0.3357904255390167,
+    "aim_lateral_mae_if_straight_m": 2.371814012527466,
+    "same_action": 0.7596685082872928,
+    "action_within_one_level": 0.994475138121547
+   }
+  },
+  "night-by-the-sea": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 2.264146327972412,
+    "aim_lateral_median_m": 0.7380093336105347,
+    "aim_lateral_mae_if_straight_m": 4.00614070892334,
+    "same_action": 0.5725,
+    "action_within_one_level": 0.915
+   },
+   "on_road_frames": {
+    "frames": 325,
+    "aim_lateral_mae_m": 0.9486984610557556,
+    "aim_lateral_median_m": 0.6087702512741089,
+    "aim_lateral_mae_if_straight_m": 2.081662893295288,
+    "same_action": 0.556923076923077,
+    "action_within_one_level": 0.9476923076923077
+   }
+  },
+  "roving-city": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 0.933518648147583,
+    "aim_lateral_median_m": 0.5239282250404358,
+    "aim_lateral_mae_if_straight_m": 2.624286413192749,
+    "same_action": 0.6625,
+    "action_within_one_level": 0.9625
+   },
+   "on_road_frames": {
+    "frames": 375,
+    "aim_lateral_mae_m": 0.8130461573600769,
+    "aim_lateral_median_m": 0.4857630729675293,
+    "aim_lateral_mae_if_straight_m": 2.206664800643921,
+    "same_action": 0.6533333333333333,
+    "action_within_one_level": 0.968
+   }
+  },
+  "rt2-sunset-speedway": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 2.191026210784912,
+    "aim_lateral_median_m": 0.6505728960037231,
+    "aim_lateral_mae_if_straight_m": 3.9358272552490234,
+    "same_action": 0.72,
+    "action_within_one_level": 0.9375
+   },
+   "on_road_frames": {
+    "frames": 346,
+    "aim_lateral_mae_m": 1.3764055967330933,
+    "aim_lateral_median_m": 0.5228545069694519,
+    "aim_lateral_mae_if_straight_m": 2.9586682319641113,
+    "same_action": 0.7283236994219653,
+    "action_within_one_level": 0.9682080924855492
+   }
+  },
+  "salzfelden": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 0.9058122038841248,
+    "aim_lateral_median_m": 0.2923850417137146,
+    "aim_lateral_mae_if_straight_m": 3.2631378173828125,
+    "same_action": 0.8275,
+    "action_within_one_level": 0.9925
+   },
+   "on_road_frames": {
+    "frames": 296,
+    "aim_lateral_mae_m": 0.41180258989334106,
+    "aim_lateral_median_m": 0.16161558032035828,
+    "aim_lateral_mae_if_straight_m": 1.637832760810852,
+    "same_action": 0.8209459459459459,
+    "action_within_one_level": 0.9966216216216216
+   }
+  },
+  "stadium-v": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 4.859360694885254,
+    "aim_lateral_median_m": 2.6918959617614746,
+    "aim_lateral_mae_if_straight_m": 4.099399089813232,
+    "same_action": 0.315,
+    "action_within_one_level": 0.585
+   },
+   "on_road_frames": {
+    "frames": 321,
+    "aim_lateral_mae_m": 3.6873981952667236,
+    "aim_lateral_median_m": 2.3404784202575684,
+    "aim_lateral_mae_if_straight_m": 2.7572171688079834,
+    "same_action": 0.2866043613707165,
+    "action_within_one_level": 0.6012461059190031
+   }
+  },
+  "supertux-raceway": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 1.7203505039215088,
+    "aim_lateral_median_m": 0.6777719855308533,
+    "aim_lateral_mae_if_straight_m": 4.416131019592285,
+    "same_action": 0.695,
+    "action_within_one_level": 0.955
+   },
+   "on_road_frames": {
+    "frames": 342,
+    "aim_lateral_mae_m": 0.7822229862213135,
+    "aim_lateral_median_m": 0.579116940498352,
+    "aim_lateral_mae_if_straight_m": 2.8374669551849365,
+    "same_action": 0.6842105263157895,
+    "action_within_one_level": 0.97953216374269
+   }
+  },
+  "usc70": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 0.9937142133712769,
+    "aim_lateral_median_m": 0.515881359577179,
+    "aim_lateral_mae_if_straight_m": 2.7185001373291016,
+    "same_action": 0.66,
+    "action_within_one_level": 0.975
+   },
+   "on_road_frames": {
+    "frames": 361,
+    "aim_lateral_mae_m": 0.7641292214393616,
+    "aim_lateral_median_m": 0.4612901210784912,
+    "aim_lateral_mae_if_straight_m": 2.040583848953247,
+    "same_action": 0.6481994459833795,
+    "action_within_one_level": 0.9722991689750693
+   }
+  },
+  "what-a-mesh": {
+   "all_frames": {
+    "frames": 400,
+    "aim_lateral_mae_m": 2.3427014350891113,
+    "aim_lateral_median_m": 0.9385243058204651,
+    "aim_lateral_mae_if_straight_m": 4.580272674560547,
+    "same_action": 0.6825,
+    "action_within_one_level": 0.905
+   },
+   "on_road_frames": {
+    "frames": 299,
+    "aim_lateral_mae_m": 1.1112489700317383,
+    "aim_lateral_median_m": 0.613868236541748,
+    "aim_lateral_mae_if_straight_m": 2.476510763168335,
+    "same_action": 0.6655518394648829,
+    "action_within_one_level": 0.9331103678929766
+   }
+  }
+ }
+}

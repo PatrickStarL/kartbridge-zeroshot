@@ -1,0 +1,624 @@
+{
+  "teacher": "btr_geometry_teacher_seed831_600k.pt",
+  "road_model": [
+    "dapseg_mix_seed831.pt"
+  ],
+  "masks": true,
+  "depth": "depth-anything/Depth-Anything-V2-Small-hf",
+  "segmenter": "segformer_full.pt",
+  "mirror": true,
+  "track": "jungle_1",
+  "panel": "validation",
+  "offroad_seconds": null,
+  "speed": "odometry odometry_pose253_seed831.pt",
+  "summary": {
+    "policy": {
+      "episodes": 20,
+      "completed": 14,
+      "completion_rate": 0.7,
+      "mean_highest_progress": 0.8017466280468731
+    }
+  },
+  "episodes": [
+    {
+      "control": "policy",
+      "condition_id": "start00",
+      "steps": 977,
+      "highest_progress": 1.0005049768395538,
+      "completed": true,
+      "end_reason": "completed",
+      "action_counts": [
+        156,
+        313,
+        225,
+        0,
+        283
+      ],
+      "handover_state": {
+        "position": [
+          1.4767829179763794,
+          0.9823367595672607,
+          -0.7322244644165039
+        ],
+        "front": [
+          0.7696334719657898,
+          0.9826311469078064,
+          -0.8594319820404053
+        ],
+        "speed": 6.240696907043457,
+        "raw_distance": 1.0378912687301636,
+        "pending_steer": []
+      }
+    },
+    {
+      "control": "policy",
+      "condition_id": "start01",
+      "steps": 679,
+      "highest_progress": 0.6306394129234464,
+      "completed": false,
+      "end_reason": "stalled",
+      "action_counts": [
+        109,
+        212,
+        152,
+        1,
+        205
+      ],
+      "handover_state": {
+        "position": [
+          0.8048305511474609,
+          0.9809730052947998,
+          -0.8216423392295837
+        ],
+        "front": [
+          0.09828513860702515,
+          0.9808149933815002,
+          -0.952163815498352
+        ],
+        "speed": 7.014186382293701,
+        "raw_distance": 1.7004306316375732,
+        "pending_steer": []
+      }
+    },
+    {
+      "control": "policy",
+      "condition_id": "start02",
+      "steps": 1081,
+      "highest_progress": 1.000387878621792,
+      "completed": true,
+      "end_reason": "completed",
+      "action_counts": [
+        177,
+        320,
+        226,
+        0,
+        358
+      ],
+      "handover_state": {
+        "position": [
+          0.06466175615787506,
+          0.9797489643096924,
+          -0.7982584834098816
+        ],
+        "front": [
+          -0.6509720087051392,
+          0.9797809720039368,
+          -0.8623729944229126
+        ],
+        "speed": 7.581089019775391,
+        "raw_distance": 2.444044828414917,
+        "pending_steer": []
+      }
+    },
+    {
+      "control": "policy",
+      "condition_id": "start03",
+      "steps": 1095,
+      "highest_progress": 1.0002594072324207,
+      "completed": true,
+      "end_reason": "completed",
+      "action_counts": [
+        174,
+        335,
+        226,
+        0,
+        360
+      ],
+      "handover_state": {
+        "position": [
+          0.7888875007629395,
+          0.9809717535972595,
+          -0.6436818242073059
+        ],
+        "front": [
+          0.07039302587509155,
+          0.9808164238929749,
+          -0.6408367156982422
+        ],
+        "speed": 7.014215469360352,
+        "raw_distance": 1.7292778491973877,
+        "pending_steer": []
+      }
+    },
+    {
+      "control": "policy",
+      "condition_id": "start04",
+      "steps": 977,
+      "highest_progress": 1.0005398827895315,
+      "completed": true,
+      "end_reason": "completed",
+      "action_counts": [
+        165,
+        296,
+        234,
+        0,
+        282
+      ],
+      "handover_state": {
+        "position": [
+          1.4660266637802124,
+          0.9823396801948547,
+          -0.6122764348983765
+        ],
+        "front": [
+          0.7475268840789795,
+          0.9826262593269348,
+          -0.6127976179122925
+        ],
+        "speed": 6.240789890289307,
+        "raw_distance": 1.0589873790740967,
+        "pending_steer": []
+      }
+    },
+    {
+      "control": "policy",
+      "condition_id": "start05",
+      "steps": 979,
+      "highest_progress": 1.000365878362247,
+      "completed": true,
+      "end_reason": "completed",
+      "action_counts": [
+        157,
+        294,
+        243,
+        0,
+        285
+      ],
+      "handover_state": {
+        "position": [
+          -159.9959259033203,
+          0.950667679309845,
+          13.366410255432129
+        ],
+        "front": [
+          -159.46755981445312,
+          0.9505953192710876,
+          13.853314399719238
+        ],
+        "speed": 15.0,
+        "raw_distance": 286.584716796875,
+        "pending_steer": []
+      }
+    },
+    {
+      "control": "policy",
+      "condition_id": "start06",
+      "steps": 983,
+      "highest_progress": 1.0000933341300131,
+      "completed": true,
+      "end_reason": "completed",
+      "action_counts": [
+        178,
+        298,
+        211,
+        0,
+        296
+      ],
+      "handover_state": {
+        "position": [
+          -158.84593200683594,
+          0.9502004384994507,
+          14.324460983276367
+        ],
+        "front": [
+          -158.3186492919922,
+          0.949919581413269,
+          14.812538146972656
+        ],
+        "speed": 15.000000953674316,
+        "raw_distance": 288.1196594238281,
+        "pending_steer": []
+      }
+    },
+    {
+      "control": "policy",
+      "condition_id": "start07",
+      "steps": 171,
+      "highest_progress": 0.12208382815067087,
+      "completed": false,
+      "end_reason": "stalled",
+      "action_counts": [
+        31,
+        38,
+        9,
+        0,
+        93
+      ],
+      "handover_state": {
+        "position": [
+          -157.5666046142578,
+          0.9491594433784485,
+          15.123892784118652
+        ],
+        "front": [
+          -156.99562072753906,
+          0.9485828280448914,
+          15.560037612915039
+        ],
+        "speed": 15.000000953674316,
+        "raw_distance": 289.6658020019531,
+        "pending_steer": []
+      }
+    },
+    {
+      "control": "policy",
+      "condition_id": "start08",
+      "steps": 977,
+      "highest_progress": 1.0008049023928598,
+      "completed": true,
+      "end_reason": "completed",
+      "action_counts": [
+        165,
+        309,
+        215,
+        0,
+        288
+      ],
+      "handover_state": {
+        "position": [
+          -158.67440795898438,
+          0.9501762390136719,
+          14.099922180175781
+        ],
+        "front": [
+          -158.0648193359375,
+          0.949881374835968,
+          14.480240821838379
+        ],
+        "speed": 15.000000953674316,
+        "raw_distance": 288.1285095214844,
+        "pending_steer": []
+      }
+    },
+    {
+      "control": "policy",
+      "condition_id": "start09",
+      "steps": 977,
+      "highest_progress": 1.000680535468297,
+      "completed": true,
+      "end_reason": "completed",
+      "action_counts": [
+        161,
+        323,
+        202,
+        0,
+        291
+      ],
+      "handover_state": {
+        "position": [
+          -159.90127563476562,
+          0.9506659507751465,
+          13.242449760437012
+        ],
+        "front": [
+          -159.2925262451172,
+          0.9505800008773804,
+          13.624114990234375
+        ],
+        "speed": 15.000000953674316,
+        "raw_distance": 286.60504150390625,
+        "pending_steer": []
+      }
+    },
+    {
+      "control": "policy",
+      "condition_id": "start10",
+      "steps": 316,
+      "highest_progress": 0.2483472679439206,
+      "completed": false,
+      "end_reason": "stalled",
+      "action_counts": [
+        54,
+        132,
+        75,
+        0,
+        55
+      ],
+      "handover_state": {
+        "position": [
+          -107.24495697021484,
+          0.9907845258712769,
+          189.23904418945312
+        ],
+        "front": [
+          -106.56771087646484,
+          0.9910036325454712,
+          189.47900390625
+        ],
+        "speed": 15.000000953674316,
+        "raw_distance": 572.0428466796875,
+        "pending_steer": []
+      }
+    },
+    {
+      "control": "policy",
+      "condition_id": "start11",
+      "steps": 1091,
+      "highest_progress": 1.000115644308969,
+      "completed": true,
+      "end_reason": "completed",
+      "action_counts": [
+        191,
+        302,
+        236,
+        0,
+        362
+      ],
+      "handover_state": {
+        "position": [
+          -105.81106567382812,
+          0.9911009669303894,
+          189.66769409179688
+        ],
+        "front": [
+          -105.13442993164062,
+          0.9912067651748657,
+          189.9093780517578
+        ],
+        "speed": 15.000001907348633,
+        "raw_distance": 573.5390625,
+        "pending_steer": []
+      }
+    },
+    {
+      "control": "policy",
+      "condition_id": "start12",
+      "steps": 983,
+      "highest_progress": 1.000997335723144,
+      "completed": true,
+      "end_reason": "completed",
+      "action_counts": [
+        179,
+        289,
+        223,
+        0,
+        292
+      ],
+      "handover_state": {
+        "position": [
+          -104.32067108154297,
+          0.9913769364356995,
+          189.90008544921875
+        ],
+        "front": [
+          -103.62425231933594,
+          0.9915088415145874,
+          190.0768280029297
+        ],
+        "speed": 15.000000953674316,
+        "raw_distance": 575.031005859375,
+        "pending_steer": []
+      }
+    },
+    {
+      "control": "policy",
+      "condition_id": "start13",
+      "steps": 1097,
+      "highest_progress": 1.0001229738778454,
+      "completed": true,
+      "end_reason": "completed",
+      "action_counts": [
+        185,
+        317,
+        234,
+        0,
+        361
+      ],
+      "handover_state": {
+        "position": [
+          -105.7418212890625,
+          0.9911016821861267,
+          189.393798828125
+        ],
+        "front": [
+          -105.03182983398438,
+          0.9912098050117493,
+          189.50404357910156
+        ],
+        "speed": 15.000000953674316,
+        "raw_distance": 573.5187377929688,
+        "pending_steer": []
+      }
+    },
+    {
+      "control": "policy",
+      "condition_id": "start14",
+      "steps": 349,
+      "highest_progress": 0.24846188354146595,
+      "completed": false,
+      "end_reason": "stalled",
+      "action_counts": [
+        86,
+        102,
+        63,
+        0,
+        98
+      ],
+      "handover_state": {
+        "position": [
+          -107.20716094970703,
+          0.9907887578010559,
+          189.0877227783203
+        ],
+        "front": [
+          -106.49737548828125,
+          0.9909914135932922,
+          189.19931030273438
+        ],
+        "speed": 15.000000953674316,
+        "raw_distance": 572.029541015625,
+        "pending_steer": []
+      }
+    },
+    {
+      "control": "policy",
+      "condition_id": "start15",
+      "steps": 975,
+      "highest_progress": 1.0006339862764762,
+      "completed": true,
+      "end_reason": "completed",
+      "action_counts": [
+        150,
+        313,
+        233,
+        0,
+        279
+      ],
+      "handover_state": {
+        "position": [
+          51.69199752807617,
+          12.344708442687988,
+          230.72752380371094
+        ],
+        "front": [
+          51.079524993896484,
+          12.458138465881348,
+          230.36940002441406
+        ],
+        "speed": 12.092077255249023,
+        "raw_distance": 856.9660034179688,
+        "pending_steer": []
+      }
+    },
+    {
+      "control": "policy",
+      "condition_id": "start16",
+      "steps": 753,
+      "highest_progress": 0.7228320099675282,
+      "completed": false,
+      "end_reason": "stalled",
+      "action_counts": [
+        112,
+        218,
+        156,
+        0,
+        267
+      ],
+      "handover_state": {
+        "position": [
+          50.62840270996094,
+          12.541074752807617,
+          230.1704864501953
+        ],
+        "front": [
+          50.017086029052734,
+          12.656503677368164,
+          229.81103515625
+        ],
+        "speed": 12.216344833374023,
+        "raw_distance": 858.1896362304688,
+        "pending_steer": []
+      }
+    },
+    {
+      "control": "policy",
+      "condition_id": "start17",
+      "steps": 111,
+      "highest_progress": 0.055989205045246584,
+      "completed": false,
+      "end_reason": "stalled",
+      "action_counts": [
+        32,
+        13,
+        2,
+        0,
+        64
+      ],
+      "handover_state": {
+        "position": [
+          49.48308181762695,
+          12.732514381408691,
+          229.75059509277344
+        ],
+        "front": [
+          48.84060287475586,
+          12.829863548278809,
+          229.44403076171875
+        ],
+        "speed": 12.335884094238281,
+        "raw_distance": 859.4161987304688,
+        "pending_steer": []
+      }
+    },
+    {
+      "control": "policy",
+      "condition_id": "start18",
+      "steps": 973,
+      "highest_progress": 1.0004050122592387,
+      "completed": true,
+      "end_reason": "completed",
+      "action_counts": [
+        169,
+        302,
+        210,
+        0,
+        292
+      ],
+      "handover_state": {
+        "position": [
+          50.5345458984375,
+          12.539342880249023,
+          230.37252807617188
+        ],
+        "front": [
+          49.870697021484375,
+          12.652342796325684,
+          230.12197875976562
+        ],
+        "speed": 12.204782485961914,
+        "raw_distance": 858.1668090820312,
+        "pending_steer": []
+      }
+    },
+    {
+      "control": "policy",
+      "condition_id": "start19",
+      "steps": 970,
+      "highest_progress": 1.0006672050827943,
+      "completed": true,
+      "end_reason": "completed",
+      "action_counts": [
+        149,
+        326,
+        216,
+        0,
+        279
+      ],
+      "handover_state": {
+        "position": [
+          51.639381408691406,
+          12.344435691833496,
+          230.84532165527344
+        ],
+        "front": [
+          50.97584533691406,
+          12.455779075622559,
+          230.59320068359375
+        ],
+        "speed": 12.057762145996094,
+        "raw_distance": 856.949462890625,
+        "pending_steer": []
+      }
+    }
+  ]
+}

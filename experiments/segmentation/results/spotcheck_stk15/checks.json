@@ -1,0 +1,2018 @@
+{
+ "seed": 507531,
+ "limits": {
+  "empty_on_road": 0.05,
+  "ahead_missing": 0.2,
+  "sky_low": 0.02
+ },
+ "chosen": [
+  [
+   "rv-cardboard-castle",
+   "random"
+  ],
+  [
+   "on-an-iceberg",
+   "random"
+  ],
+  [
+   "tux-s-christmas",
+   "random"
+  ],
+  [
+   "green-valley",
+   "random"
+  ],
+  [
+   "paper-arena",
+   "random"
+  ],
+  [
+   "centre-vandoeuvre",
+   "random"
+  ],
+  [
+   "candela_city",
+   "random"
+  ],
+  [
+   "pipe-track",
+   "random"
+  ],
+  [
+   "old-star-track",
+   "suspect"
+  ],
+  [
+   "aquadromo",
+   "suspect"
+  ],
+  [
+   "rhomboor",
+   "suspect"
+  ],
+  [
+   "classic-volcano",
+   "suspect"
+  ]
+ ],
+ "suspect": [
+  "a-race-in-the-sky",
+  "aquadromo",
+  "bouncy-plungers",
+  "christoph---s-living-room",
+  "circuit-board",
+  "classic-volcano",
+  "color-dream",
+  "crickets-were-here",
+  "cross-race",
+  "cyberpark-x",
+  "cyberpark-x-2",
+  "extreme-dimension",
+  "gown-s-bow",
+  "gown-s-bow--classic-remix-",
+  "llsp04",
+  "nasty-void",
+  "old-star-track",
+  "rhomboor",
+  "roadraces",
+  "sky-city",
+  "tux-s-christmas"
+ ],
+ "tracks": {
+  "a-e-a-arena": {
+   "frames": 400,
+   "on_road": 0.9475,
+   "track_share": 0.4629487097263336,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 1.0,
+   "sky_low": 0.0
+  },
+  "a-race-in-the-sky": {
+   "frames": 400,
+   "on_road": 0.9525,
+   "track_share": 0.43208542466163635,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.028871391076115485,
+   "ahead_offroad": 0.05263157894736842,
+   "sky_low": 0.109029620885849
+  },
+  "a-tunnel_1": {
+   "frames": 400,
+   "on_road": 0.85,
+   "track_share": 0.20080657303333282,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.10294117647058823,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.006209905259311199
+  },
+  "abandoned-city": {
+   "frames": 400,
+   "on_road": 0.8525,
+   "track_share": 0.4593953788280487,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.005865102639296188,
+   "ahead_offroad": 0.03389830508474576,
+   "sky_low": 0.0012398235267028213
+  },
+  "alpine-2_1": {
+   "frames": 400,
+   "on_road": 0.82,
+   "track_share": 0.4025722146034241,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.1388888888888889,
+   "sky_low": 5.210084168538742e-07
+  },
+  "altura-geohatia": {
+   "frames": 400,
+   "on_road": 0.76,
+   "track_share": 0.36346861720085144,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.049342105263157895,
+   "ahead_offroad": 0.03125,
+   "sky_low": 0.0
+  },
+  "ampfing": {
+   "frames": 400,
+   "on_road": 0.82,
+   "track_share": 0.3645009696483612,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.012195121951219513,
+   "ahead_offroad": 0.013888888888888888,
+   "sky_low": 0.0014550868654623628
+  },
+  "aquadromo": {
+   "frames": 400,
+   "on_road": 0.8675,
+   "track_share": 0.005197437014430761,
+   "empty_on_road": 0.9510086455331412,
+   "ahead_missing": 0.9827089337175793,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.005815619602799416
+  },
+  "ardennen-spa": {
+   "frames": 400,
+   "on_road": 0.905,
+   "track_share": 0.3964831829071045,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0027624309392265192,
+   "ahead_offroad": 0.02631578947368421,
+   "sky_low": 0.00012887954653706402
+  },
+  "around-the-box_2": {
+   "frames": 400,
+   "on_road": 0.5625,
+   "track_share": 0.28165969252586365,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0044444444444444444,
+   "ahead_offroad": 0.22285714285714286,
+   "sky_low": 0.0
+  },
+  "around-the-forest-lake": {
+   "frames": 400,
+   "on_road": 0.8825,
+   "track_share": 0.4284374713897705,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.04815864022662889,
+   "ahead_offroad": 0.0425531914893617,
+   "sky_low": 3.896358521160437e-06
+  },
+  "art-museum": {
+   "frames": 400,
+   "on_road": 0.7675,
+   "track_share": 0.3939833343029022,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.006514657980456026,
+   "ahead_offroad": 0.021505376344086023,
+   "sky_low": 0.0
+  },
+  "at-the-top-of-the-volcano_1": {
+   "frames": 400,
+   "on_road": 0.785,
+   "track_share": 0.4346363842487335,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.009554140127388535,
+   "ahead_offroad": 0.32558139534883723,
+   "sky_low": 0.008749095723032951
+  },
+  "autodromo-lombaro": {
+   "frames": 400,
+   "on_road": 0.8725,
+   "track_share": 0.41498497128486633,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.008595988538681949,
+   "ahead_offroad": 0.0392156862745098,
+   "sky_low": 1.952380898728734e-06
+  },
+  "autumn-road-2": {
+   "frames": 400,
+   "on_road": 0.855,
+   "track_share": 0.49983516335487366,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.008771929824561403,
+   "ahead_offroad": 0.034482758620689655,
+   "sky_low": 0.0
+  },
+  "autumn-road": {
+   "frames": 400,
+   "on_road": 0.855,
+   "track_share": 0.46399590373039246,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.05172413793103448,
+   "sky_low": 0.0
+  },
+  "bbr-01": {
+   "frames": 400,
+   "on_road": 0.935,
+   "track_share": 0.6106055974960327,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0213903743315508,
+   "ahead_offroad": 1.0,
+   "sky_low": 0.0
+  },
+  "bbr-04-rock-stadium": {
+   "frames": 400,
+   "on_road": 0.9025,
+   "track_share": 0.5782191753387451,
+   "empty_on_road": 0.008310249307479225,
+   "ahead_missing": 0.0110803324099723,
+   "ahead_offroad": 0.0,
+   "sky_low": 3.375350388523657e-06
+  },
+  "bbr-04": {
+   "frames": 400,
+   "on_road": 0.9,
+   "track_share": 0.5715576410293579,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.011111111111111112,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.000912899267859757
+  },
+  "beam-runner_1": {
+   "frames": 400,
+   "on_road": 1.0,
+   "track_share": 0.567950427532196,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.0,
+   "sky_low": 1.1977590474998578e-05
+  },
+  "bebelious-circuit-2": {
+   "frames": 400,
+   "on_road": 0.845,
+   "track_share": 0.4213533103466034,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.005917159763313609,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0
+  },
+  "blackhill-mansion": {
+   "frames": 400,
+   "on_road": 0.77,
+   "track_share": 0.34355032444000244,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.021739130434782608,
+   "sky_low": 0.00011339496268192306
+  },
+  "bouncy-plungers": {
+   "frames": 400,
+   "on_road": 0.8125,
+   "track_share": 0.35830482840538025,
+   "empty_on_road": 0.06461538461538462,
+   "ahead_missing": 0.09846153846153846,
+   "ahead_offroad": 0.02666666666666667,
+   "sky_low": 0.019274063408374786
+  },
+  "bridge-on-the-sea": {
+   "frames": 400,
+   "on_road": 0.7475,
+   "track_share": 0.3329441547393799,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.0297029702970297,
+   "sky_low": 0.0
+  },
+  "brondehach": {
+   "frames": 400,
+   "on_road": 0.825,
+   "track_share": 0.37193894386291504,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0030303030303030303,
+   "ahead_offroad": 0.014285714285714285,
+   "sky_low": 1.296918867410568e-06
+  },
+  "calm-luminous-lagoon": {
+   "frames": 400,
+   "on_road": 0.9475,
+   "track_share": 0.44512173533439636,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.005277044854881266,
+   "ahead_offroad": 0.09523809523809523,
+   "sky_low": 0.0
+  },
+  "calm-village": {
+   "frames": 400,
+   "on_road": 0.95,
+   "track_share": 0.4729923605918884,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.05,
+   "sky_low": 0.0
+  },
+  "candela_city": {
+   "frames": 400,
+   "on_road": 0.74,
+   "track_share": 0.3720707595348358,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.006756756756756757,
+   "ahead_offroad": 0.028846153846153848,
+   "sky_low": 0.0
+  },
+  "canyon-42": {
+   "frames": 400,
+   "on_road": 0.945,
+   "track_share": 0.4556443691253662,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0007337198476307094
+  },
+  "car-park": {
+   "frames": 400,
+   "on_road": 0.725,
+   "track_share": 0.2745268940925598,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.020689655172413793,
+   "ahead_offroad": 0.03636363636363636,
+   "sky_low": 0.00038139213575050235
+  },
+  "casino-city": {
+   "frames": 400,
+   "on_road": 1.0,
+   "track_share": 0.5193949341773987,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0
+  },
+  "centre-vandoeuvre": {
+   "frames": 400,
+   "on_road": 0.7425,
+   "track_share": 0.3500394821166992,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.013468013468013467,
+   "ahead_offroad": 0.23300970873786409,
+   "sky_low": 3.7876747228438035e-05
+  },
+  "chemisay": {
+   "frames": 400,
+   "on_road": 0.9025,
+   "track_share": 0.4184305667877197,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.008310249307479225,
+   "ahead_offroad": 0.02564102564102564,
+   "sky_low": 0.0
+  },
+  "china": {
+   "frames": 400,
+   "on_road": 0.95,
+   "track_share": 0.5067062377929688,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.05,
+   "sky_low": 0.0
+  },
+  "christoph---s-living-room": {
+   "frames": 400,
+   "on_road": 0.85,
+   "track_share": 0.09718906134366989,
+   "empty_on_road": 0.21470588235294116,
+   "ahead_missing": 0.6911764705882353,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0
+  },
+  "circuit-board": {
+   "frames": 400,
+   "on_road": 0.77,
+   "track_share": 0.3312129080295563,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.016233766233766232,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.09359804540872574
+  },
+  "clash-o-8": {
+   "frames": 400,
+   "on_road": 0.94,
+   "track_share": 0.5127440690994263,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.16666666666666666,
+   "sky_low": 0.0016282409196719527
+  },
+  "classic-race_1": {
+   "frames": 400,
+   "on_road": 0.6775,
+   "track_share": 0.3175419569015503,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.02214022140221402,
+   "ahead_offroad": 0.015503875968992248,
+   "sky_low": 0.004564336501061916
+  },
+  "classic-tollway_1": {
+   "frames": 400,
+   "on_road": 0.81,
+   "track_share": 0.39372822642326355,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.02631578947368421,
+   "sky_low": 0.0
+  },
+  "classic-volcano": {
+   "frames": 400,
+   "on_road": 0.64,
+   "track_share": 0.2240941971540451,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.01171875,
+   "ahead_offroad": 0.006944444444444444,
+   "sky_low": 0.15911614894866943
+  },
+  "color-dream": {
+   "frames": 400,
+   "on_road": 0.9125,
+   "track_share": 0.43417593836784363,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0027397260273972603,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.06512866914272308
+  },
+  "corkscrew": {
+   "frames": 400,
+   "on_road": 0.725,
+   "track_share": 0.3369895815849304,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0034482758620689655,
+   "ahead_offroad": 0.01818181818181818,
+   "sky_low": 4.6383749577216804e-05
+  },
+  "coyote-canyon_1": {
+   "frames": 400,
+   "on_road": 0.945,
+   "track_share": 0.45199519395828247,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0
+  },
+  "crickets-were-here": {
+   "frames": 400,
+   "on_road": 0.7375,
+   "track_share": 0.3132729232311249,
+   "empty_on_road": 0.07457627118644068,
+   "ahead_missing": 0.23728813559322035,
+   "ahead_offroad": 0.1523809523809524,
+   "sky_low": 0.009704535827040672
+  },
+  "cross-race": {
+   "frames": 400,
+   "on_road": 0.855,
+   "track_share": 0.4031555652618408,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.034482758620689655,
+   "sky_low": 0.02523648925125599
+  },
+  "cyberpark-x-2": {
+   "frames": 400,
+   "on_road": 0.865,
+   "track_share": 0.39327943325042725,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.037037037037037035,
+   "sky_low": 0.08095966279506683
+  },
+  "cyberpark-x": {
+   "frames": 400,
+   "on_road": 0.9525,
+   "track_share": 0.42664864659309387,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.10526315789473684,
+   "sky_low": 0.04684682935476303
+  },
+  "cz45-dustyrally": {
+   "frames": 400,
+   "on_road": 0.8625,
+   "track_share": 0.42732664942741394,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.05454545454545454,
+   "sky_low": 0.0009372353670187294
+  },
+  "cz45-hillside": {
+   "frames": 400,
+   "on_road": 0.985,
+   "track_share": 0.5511524081230164,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.3333333333333333,
+   "sky_low": 0.0
+  },
+  "cz45-skhaiway": {
+   "frames": 400,
+   "on_road": 0.9025,
+   "track_share": 0.42721351981163025,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.05128205128205128,
+   "sky_low": 0.008315588347613811
+  },
+  "dale-tunnel": {
+   "frames": 400,
+   "on_road": 0.8175,
+   "track_share": 0.40847283601760864,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.1232876712328767,
+   "sky_low": 2.6050420274259523e-06
+  },
+  "dirt-1": {
+   "frames": 400,
+   "on_road": 0.8575,
+   "track_share": 0.43207892775535583,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.008746355685131196,
+   "ahead_offroad": 0.05263157894736842,
+   "sky_low": 0.0
+  },
+  "dirt-6": {
+   "frames": 400,
+   "on_road": 0.8725,
+   "track_share": 0.403065025806427,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.011461318051575931,
+   "ahead_offroad": 0.058823529411764705,
+   "sky_low": 3.949579934214853e-07
+  },
+  "dirt-mixed-2": {
+   "frames": 400,
+   "on_road": 0.87,
+   "track_share": 0.40384072065353394,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.014367816091954023,
+   "ahead_offroad": 0.038461538461538464,
+   "sky_low": 0.0038649749476462603
+  },
+  "dirty-stunts": {
+   "frames": 400,
+   "on_road": 0.9375,
+   "track_share": 0.45895400643348694,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.032,
+   "ahead_offroad": 0.04,
+   "sky_low": 6.666386616416276e-05
+  },
+  "double-8-track": {
+   "frames": 400,
+   "on_road": 1.0,
+   "track_share": 0.541012704372406,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0
+  },
+  "down-by-the-river": {
+   "frames": 400,
+   "on_road": 0.74,
+   "track_share": 0.35172364115715027,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.030405405405405407,
+   "ahead_offroad": 0.038461538461538464,
+   "sky_low": 0.004172882065176964
+  },
+  "druid-star": {
+   "frames": 400,
+   "on_road": 0.8025,
+   "track_share": 0.361524760723114,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.009345794392523364,
+   "ahead_offroad": 0.02531645569620253,
+   "sky_low": 0.00017943137208931148
+  },
+  "dry-sand": {
+   "frames": 400,
+   "on_road": 0.92,
+   "track_share": 0.47842368483543396,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.03125,
+   "sky_low": 0.0
+  },
+  "emule-track": {
+   "frames": 400,
+   "on_road": 0.9175,
+   "track_share": 0.4848790764808655,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0027247956403269754,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0
+  },
+  "ernu--circuit": {
+   "frames": 400,
+   "on_road": 0.855,
+   "track_share": 0.44295042753219604,
+   "empty_on_road": 0.011695906432748537,
+   "ahead_missing": 0.014619883040935672,
+   "ahead_offroad": 0.017241379310344827,
+   "sky_low": 0.0
+  },
+  "espie": {
+   "frames": 400,
+   "on_road": 0.78,
+   "track_share": 0.3802192807197571,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.019230769230769232,
+   "ahead_offroad": 0.03409090909090909,
+   "sky_low": 0.0
+  },
+  "evergreen-forest": {
+   "frames": 400,
+   "on_road": 0.915,
+   "track_share": 0.4925685524940491,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.08823529411764706,
+   "sky_low": 0.0
+  },
+  "extreme-dimension": {
+   "frames": 400,
+   "on_road": 0.9,
+   "track_share": 0.40310248732566833,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.06111111111111111,
+   "ahead_offroad": 0.075,
+   "sky_low": 0.02220279723405838
+  },
+  "final-gloom": {
+   "frames": 400,
+   "on_road": 0.8875,
+   "track_share": 0.4435942471027374,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0028169014084507044,
+   "ahead_offroad": 0.022222222222222223,
+   "sky_low": 0.0005293585127219558
+  },
+  "flat-track": {
+   "frames": 400,
+   "on_road": 0.7975,
+   "track_share": 0.38149094581604004,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.012539184952978056,
+   "ahead_offroad": 0.037037037037037035,
+   "sky_low": 0.0
+  },
+  "foggy-mound": {
+   "frames": 400,
+   "on_road": 0.885,
+   "track_share": 0.4416942298412323,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.025423728813559324,
+   "ahead_offroad": 0.06521739130434782,
+   "sky_low": 8.293837163364515e-05
+  },
+  "forest-road": {
+   "frames": 400,
+   "on_road": 0.9475,
+   "track_share": 0.48116087913513184,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.002638522427440633,
+   "ahead_offroad": 0.047619047619047616,
+   "sky_low": 0.0
+  },
+  "fort-magma-old-stk-0-8-1": {
+   "frames": 400,
+   "on_road": 0.75,
+   "track_share": 0.3773881494998932,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.15,
+   "sky_low": 0.0
+  },
+  "forza-moderna": {
+   "frames": 400,
+   "on_road": 0.92,
+   "track_share": 0.38861000537872314,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.002717391304347826,
+   "ahead_offroad": 0.0,
+   "sky_low": 2.092716022161767e-05
+  },
+  "forza": {
+   "frames": 400,
+   "on_road": 0.8525,
+   "track_share": 0.37603864073753357,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.002932551319648094,
+   "ahead_offroad": 0.05084745762711865,
+   "sky_low": 2.6100842660525814e-05
+  },
+  "four-paths": {
+   "frames": 400,
+   "on_road": 0.9025,
+   "track_share": 0.44327107071876526,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.002770083102493075,
+   "ahead_offroad": 0.1282051282051282,
+   "sky_low": 4.950140282744542e-05
+  },
+  "frozen-drive": {
+   "frames": 400,
+   "on_road": 0.8925,
+   "track_share": 0.4576902687549591,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.028011204481792718,
+   "ahead_offroad": 0.09302325581395349,
+   "sky_low": 0.0
+  },
+  "frozen-valley": {
+   "frames": 400,
+   "on_road": 0.905,
+   "track_share": 0.44011321663856506,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.011049723756906077,
+   "ahead_offroad": 0.05263157894736842,
+   "sky_low": 0.0
+  },
+  "garguree": {
+   "frames": 400,
+   "on_road": 0.81,
+   "track_share": 0.3971604108810425,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.006172839506172839,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0
+  },
+  "gown-s-bow--classic-remix-": {
+   "frames": 400,
+   "on_road": 1.0,
+   "track_share": 0.43954288959503174,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.06646576523780823
+  },
+  "gown-s-bow": {
+   "frames": 400,
+   "on_road": 1.0,
+   "track_share": 0.4722537100315094,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.04147592931985855
+  },
+  "green-valley": {
+   "frames": 400,
+   "on_road": 0.815,
+   "track_share": 0.3536202907562256,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.006134969325153374,
+   "ahead_offroad": 0.02702702702702703,
+   "sky_low": 0.00031692159245721996
+  },
+  "grubby-tricks": {
+   "frames": 400,
+   "on_road": 0.9175,
+   "track_share": 0.46012839674949646,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.010899182561307902,
+   "ahead_offroad": 0.21212121212121213,
+   "sky_low": 0.0
+  },
+  "happy-birthday": {
+   "frames": 400,
+   "on_road": 0.8575,
+   "track_share": 0.5031805634498596,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.07017543859649122,
+   "sky_low": 0.0
+  },
+  "hardcore-fort-magma": {
+   "frames": 400,
+   "on_road": 0.84,
+   "track_share": 0.3196626901626587,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.046875,
+   "sky_low": 0.0
+  },
+  "high-mountain-race-track": {
+   "frames": 400,
+   "on_road": 0.925,
+   "track_share": 0.38678479194641113,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.005405405405405406,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0
+  },
+  "hill-valley": {
+   "frames": 400,
+   "on_road": 0.8375,
+   "track_share": 0.437836617231369,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.005970149253731343,
+   "ahead_offroad": 0.06153846153846154,
+   "sky_low": 0.0
+  },
+  "hillside": {
+   "frames": 400,
+   "on_road": 0.825,
+   "track_share": 0.3862467110157013,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.02857142857142857,
+   "sky_low": 0.0
+  },
+  "holiday4way1": {
+   "frames": 400,
+   "on_road": 1.0,
+   "track_share": 0.5251011848449707,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.02,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.00832664780318737
+  },
+  "icy-racing-maze": {
+   "frames": 400,
+   "on_road": 0.9175,
+   "track_share": 0.39884522557258606,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.04632152588555858,
+   "ahead_offroad": 0.36363636363636365,
+   "sky_low": 0.0
+  },
+  "imminent-cold-effects": {
+   "frames": 400,
+   "on_road": 0.775,
+   "track_share": 0.4208790063858032,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.00967741935483871,
+   "ahead_offroad": 0.12222222222222222,
+   "sky_low": 0.0
+  },
+  "in-a-cave": {
+   "frames": 400,
+   "on_road": 0.8225,
+   "track_share": 0.3601057529449463,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.00303951367781155,
+   "ahead_offroad": 0.0,
+   "sky_low": 5.582913581747562e-05
+  },
+  "in-a-pit-ii_1": {
+   "frames": 400,
+   "on_road": 0.8425,
+   "track_share": 0.3578735589981079,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.008902077151335312,
+   "ahead_offroad": 0.047619047619047616,
+   "sky_low": 0.0
+  },
+  "industry": {
+   "frames": 400,
+   "on_road": 0.9,
+   "track_share": 0.40740111470222473,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.075,
+   "sky_low": 0.0
+  },
+  "jungle-trance": {
+   "frames": 400,
+   "on_road": 1.0,
+   "track_share": 0.5123625993728638,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0
+  },
+  "kart-track": {
+   "frames": 400,
+   "on_road": 0.8775,
+   "track_share": 0.4330158233642578,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.014245014245014245,
+   "ahead_offroad": 0.16326530612244897,
+   "sky_low": 0.0
+  },
+  "karwada": {
+   "frames": 400,
+   "on_road": 0.8925,
+   "track_share": 0.41885966062545776,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0056022408963585435,
+   "ahead_offroad": 0.046511627906976744,
+   "sky_low": 1.943977622431703e-06
+  },
+  "knock-knock-phantom": {
+   "frames": 400,
+   "on_road": 0.9175,
+   "track_share": 0.44043418765068054,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.010899182561307902,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0007664145086891949
+  },
+  "kota-lava": {
+   "frames": 400,
+   "on_road": 0.8525,
+   "track_share": 0.517417311668396,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.3728813559322034,
+   "sky_low": 0.0
+  },
+  "kristi-s-park": {
+   "frames": 400,
+   "on_road": 0.8275,
+   "track_share": 0.41100478172302246,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.0,
+   "sky_low": 1.6140056686708704e-05
+  },
+  "lake-ikeal": {
+   "frames": 400,
+   "on_road": 0.875,
+   "track_share": 0.44798269867897034,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.008571428571428572,
+   "ahead_offroad": 0.04,
+   "sky_low": 1.288515392161571e-07
+  },
+  "le-mans--lm-track-edit-": {
+   "frames": 400,
+   "on_road": 0.8725,
+   "track_share": 0.4545776844024658,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.47058823529411764,
+   "sky_low": 0.0
+  },
+  "le-tour-de-l-antarctique": {
+   "frames": 400,
+   "on_road": 0.9375,
+   "track_share": 0.49064576625823975,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.032,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0069772545248270035
+  },
+  "leaf-clouds": {
+   "frames": 400,
+   "on_road": 0.7875,
+   "track_share": 0.40273866057395935,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0031746031746031746,
+   "ahead_offroad": 0.03529411764705882,
+   "sky_low": 0.00018904200987890363
+  },
+  "ledneon-town": {
+   "frames": 400,
+   "on_road": 0.875,
+   "track_share": 0.40178626775741577,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.002857142857142857,
+   "ahead_offroad": 0.02,
+   "sky_low": 0.0
+  },
+  "ljubljana": {
+   "frames": 400,
+   "on_road": 0.8575,
+   "track_share": 0.42267856001853943,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0058309037900874635,
+   "ahead_offroad": 0.03508771929824561,
+   "sky_low": 0.0
+  },
+  "llsp01_1": {
+   "frames": 400,
+   "on_road": 0.9525,
+   "track_share": 0.5419621467590332,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.5789473684210527,
+   "sky_low": 0.00034831371158361435
+  },
+  "llsp02": {
+   "frames": 400,
+   "on_road": 0.99,
+   "track_share": 0.5519412159919739,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.005050505050505051,
+   "ahead_offroad": 0.5,
+   "sky_low": 0.001904817996546626
+  },
+  "llsp03": {
+   "frames": 400,
+   "on_road": 0.9575,
+   "track_share": 0.4698185622692108,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.002543807029724121
+  },
+  "llsp04": {
+   "frames": 400,
+   "on_road": 0.96,
+   "track_share": 0.4904334247112274,
+   "empty_on_road": 0.010416666666666666,
+   "ahead_missing": 0.033854166666666664,
+   "ahead_offroad": 0.0625,
+   "sky_low": 0.027963845059275627
+  },
+  "llsp05": {
+   "frames": 400,
+   "on_road": 0.8075,
+   "track_share": 0.421174556016922,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.009287925696594427,
+   "ahead_offroad": 0.03896103896103896,
+   "sky_low": 0.016652964055538177
+  },
+  "llsp06": {
+   "frames": 400,
+   "on_road": 0.7725,
+   "track_share": 0.47061440348625183,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.4175824175824176,
+   "sky_low": 0.0
+  },
+  "lost-chasm": {
+   "frames": 400,
+   "on_road": 0.935,
+   "track_share": 0.49057236313819885,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.0,
+   "sky_low": 1.288515392161571e-07
+  },
+  "macabre-dunes": {
+   "frames": 400,
+   "on_road": 0.865,
+   "track_share": 0.37200161814689636,
+   "empty_on_road": 0.04046242774566474,
+   "ahead_missing": 0.1936416184971098,
+   "ahead_offroad": 0.05555555555555555,
+   "sky_low": 0.0
+  },
+  "magic-cross": {
+   "frames": 400,
+   "on_road": 0.7275,
+   "track_share": 0.2881634533405304,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.01718213058419244,
+   "ahead_offroad": 0.01834862385321101,
+   "sky_low": 0.0010111876763403416
+  },
+  "maple-overpass---short": {
+   "frames": 400,
+   "on_road": 0.905,
+   "track_share": 0.47848331928253174,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.008287292817679558,
+   "ahead_offroad": 0.02631578947368421,
+   "sky_low": 0.0
+  },
+  "maple-overpass": {
+   "frames": 400,
+   "on_road": 0.95,
+   "track_share": 0.5066366791725159,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.05,
+   "sky_low": 0.0
+  },
+  "marine-remains": {
+   "frames": 400,
+   "on_road": 0.95,
+   "track_share": 0.4286502003669739,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.05,
+   "sky_low": 0.0
+  },
+  "mars-park": {
+   "frames": 400,
+   "on_road": 1.0,
+   "track_share": 0.5029890537261963,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0
+  },
+  "mesa-canyon": {
+   "frames": 400,
+   "on_road": 0.8725,
+   "track_share": 0.43148529529571533,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.0196078431372549,
+   "sky_low": 0.0
+  },
+  "messy-pond": {
+   "frames": 400,
+   "on_road": 0.8175,
+   "track_share": 0.4332057535648346,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.01529051987767584,
+   "ahead_offroad": 0.0547945205479452,
+   "sky_low": 2.694398062885739e-05
+  },
+  "metal-island": {
+   "frames": 400,
+   "on_road": 0.99,
+   "track_share": 0.5671049952507019,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 1.0,
+   "sky_low": 0.0
+  },
+  "migrants": {
+   "frames": 400,
+   "on_road": 0.86,
+   "track_share": 0.3969517946243286,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.03571428571428571,
+   "sky_low": 1.5574230474157957e-06
+  },
+  "minigolf": {
+   "frames": 400,
+   "on_road": 0.7325,
+   "track_share": 0.28503888845443726,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.034129692832764506,
+   "ahead_offroad": 0.018691588785046728,
+   "sky_low": 0.0
+  },
+  "mod-circuit": {
+   "frames": 400,
+   "on_road": 0.8475,
+   "track_share": 0.4333197772502899,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0029498525073746312,
+   "ahead_offroad": 0.01639344262295082,
+   "sky_low": 0.0
+  },
+  "months": {
+   "frames": 400,
+   "on_road": 0.85,
+   "track_share": 0.3915511965751648,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.016666666666666666,
+   "sky_low": 0.0
+  },
+  "moria-s-race-city": {
+   "frames": 400,
+   "on_road": 0.9275,
+   "track_share": 0.4037061333656311,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.016172506738544475,
+   "ahead_offroad": 0.2413793103448276,
+   "sky_low": 0.000505899079144001
+  },
+  "moria-s-race-home": {
+   "frames": 400,
+   "on_road": 0.8825,
+   "track_share": 0.38056302070617676,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.1702127659574468,
+   "sky_low": 0.0003787479654420167
+  },
+  "mount-lago": {
+   "frames": 400,
+   "on_road": 0.925,
+   "track_share": 0.4344704747200012,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.002702702702702703,
+   "ahead_offroad": 0.06666666666666667,
+   "sky_low": 0.0
+  },
+  "mystery-island_1": {
+   "frames": 400,
+   "on_road": 0.7675,
+   "track_share": 0.40903282165527344,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.009771986970684038,
+   "ahead_offroad": 0.043010752688172046,
+   "sky_low": 0.0
+  },
+  "narrow-woods": {
+   "frames": 400,
+   "on_road": 0.8925,
+   "track_share": 0.46126219630241394,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0028011204481792717,
+   "ahead_offroad": 0.023255813953488372,
+   "sky_low": 0.0
+  },
+  "nasty-void": {
+   "frames": 400,
+   "on_road": 0.8575,
+   "track_share": 0.4305696189403534,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.017543859649122806,
+   "sky_low": 0.13111776113510132
+  },
+  "nature-rock_2": {
+   "frames": 400,
+   "on_road": 0.9125,
+   "track_share": 0.5003466606140137,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.05714285714285714,
+   "sky_low": 0.0
+  },
+  "night-megapolis": {
+   "frames": 400,
+   "on_road": 0.9375,
+   "track_share": 0.46276095509529114,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.12,
+   "sky_low": 0.0
+  },
+  "nitro-island-": {
+   "frames": 400,
+   "on_road": 0.88,
+   "track_share": 0.441829651594162,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.002840909090909091,
+   "ahead_offroad": 0.25,
+   "sky_low": 8.947059541242197e-05
+  },
+  "northern-village": {
+   "frames": 400,
+   "on_road": 0.8875,
+   "track_share": 0.4986618757247925,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.02535211267605634,
+   "ahead_offroad": 0.06666666666666667,
+   "sky_low": 0.002112647285684943
+  },
+  "old-crescent-crossing": {
+   "frames": 400,
+   "on_road": 0.775,
+   "track_share": 0.35322779417037964,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.016129032258064516,
+   "ahead_offroad": 0.03333333333333333,
+   "sky_low": 9.43557097343728e-05
+  },
+  "old-england3": {
+   "frames": 400,
+   "on_road": 0.8325,
+   "track_share": 0.38045212626457214,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.05970149253731343,
+   "sky_low": 0.0016871653497219086
+  },
+  "old-fort-magma_1": {
+   "frames": 400,
+   "on_road": 0.865,
+   "track_share": 0.4596792459487915,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.002890173410404624,
+   "ahead_offroad": 0.3888888888888889,
+   "sky_low": 0.0
+  },
+  "old-green-hill": {
+   "frames": 400,
+   "on_road": 0.7625,
+   "track_share": 0.3274630010128021,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.009836065573770493,
+   "ahead_offroad": 0.010526315789473684,
+   "sky_low": 0.00015480670845136046
+  },
+  "old-math-class": {
+   "frames": 400,
+   "on_road": 0.8575,
+   "track_share": 0.4112716019153595,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0029154518950437317,
+   "ahead_offroad": 0.03508771929824561,
+   "sky_low": 0.0004502744704950601
+  },
+  "old-mine--edit-": {
+   "frames": 400,
+   "on_road": 0.7725,
+   "track_share": 0.344003826379776,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.03296703296703297,
+   "sky_low": 0.0012643109075725079
+  },
+  "old-minigolf-mischief": {
+   "frames": 400,
+   "on_road": 0.735,
+   "track_share": 0.37843087315559387,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.013605442176870748,
+   "ahead_offroad": 0.33962264150943394,
+   "sky_low": 0.000793604995124042
+  },
+  "old-rome": {
+   "frames": 400,
+   "on_road": 1.0,
+   "track_share": 0.5551462769508362,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0
+  },
+  "old-star-track": {
+   "frames": 400,
+   "on_road": 0.9,
+   "track_share": 0.0038169450126588345,
+   "empty_on_road": 0.9611111111111111,
+   "ahead_missing": 0.9888888888888889,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.9858087301254272
+  },
+  "old-traditional-shifting-sands": {
+   "frames": 400,
+   "on_road": 0.95,
+   "track_share": 0.5176330804824829,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.1,
+   "sky_low": 0.0
+  },
+  "old-xr591": {
+   "frames": 400,
+   "on_road": 0.8,
+   "track_share": 0.3870644271373749,
+   "empty_on_road": 0.00625,
+   "ahead_missing": 0.05625,
+   "ahead_offroad": 0.025,
+   "sky_low": 1.3445378499454819e-07
+  },
+  "oliver-up-class": {
+   "frames": 400,
+   "on_road": 0.805,
+   "track_share": 0.4383905529975891,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.003105590062111801,
+   "ahead_offroad": 0.28205128205128205,
+   "sky_low": 0.0
+  },
+  "olivermath": {
+   "frames": 400,
+   "on_road": 0.995,
+   "track_share": 0.4892089068889618,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0
+  },
+  "on-an-iceberg": {
+   "frames": 400,
+   "on_road": 0.9,
+   "track_share": 0.4604487717151642,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.025,
+   "sky_low": 0.0
+  },
+  "on-the-beach-x": {
+   "frames": 400,
+   "on_road": 0.85,
+   "track_share": 0.38199424743652344,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.03333333333333333,
+   "sky_low": 0.0
+  },
+  "on-the-beach_2": {
+   "frames": 400,
+   "on_road": 0.84,
+   "track_share": 0.3532809913158417,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.026785714285714284,
+   "ahead_offroad": 0.046875,
+   "sky_low": 0.0036126109771430492
+  },
+  "on-the-beach_3": {
+   "frames": 400,
+   "on_road": 0.83,
+   "track_share": 0.3702622354030609,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.006024096385542169,
+   "ahead_offroad": 0.04411764705882353,
+   "sky_low": 0.0
+  },
+  "origami-animosity": {
+   "frames": 400,
+   "on_road": 0.91,
+   "track_share": 0.3747405707836151,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0
+  },
+  "original-shifting-sands": {
+   "frames": 400,
+   "on_road": 0.8575,
+   "track_share": 0.43377935886383057,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.052478134110787174,
+   "ahead_offroad": 0.14035087719298245,
+   "sky_low": 0.0
+  },
+  "palm-coast": {
+   "frames": 400,
+   "on_road": 0.9525,
+   "track_share": 0.4648956060409546,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0026246719160104987,
+   "ahead_offroad": 0.05263157894736842,
+   "sky_low": 0.0
+  },
+  "palm-mountain": {
+   "frames": 400,
+   "on_road": 0.8075,
+   "track_share": 0.38175705075263977,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.009287925696594427,
+   "ahead_offroad": 0.03896103896103896,
+   "sky_low": 0.0
+  },
+  "palm-valley": {
+   "frames": 400,
+   "on_road": 0.8475,
+   "track_share": 0.45072898268699646,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.04918032786885246,
+   "sky_low": 0.0006415490643121302
+  },
+  "paper-arena": {
+   "frames": 400,
+   "on_road": 0.905,
+   "track_share": 0.4452129304409027,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.008287292817679558,
+   "ahead_offroad": 0.05263157894736842,
+   "sky_low": 0.0
+  },
+  "parking-drift": {
+   "frames": 400,
+   "on_road": 0.95,
+   "track_share": 0.4996607303619385,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.002631578947368421,
+   "ahead_offroad": 0.2,
+   "sky_low": 0.00026305043138563633
+  },
+  "party-in-forest": {
+   "frames": 400,
+   "on_road": 0.8375,
+   "track_share": 0.4388379752635956,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.008955223880597015,
+   "ahead_offroad": 0.07692307692307693,
+   "sky_low": 0.0
+  },
+  "party-in-the-lake_1": {
+   "frames": 400,
+   "on_road": 0.885,
+   "track_share": 0.47718071937561035,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.011299435028248588,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0
+  },
+  "party-night-forest": {
+   "frames": 400,
+   "on_road": 0.95,
+   "track_share": 0.5352003574371338,
+   "empty_on_road": 0.002631578947368421,
+   "ahead_missing": 0.007894736842105263,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0019377029966562986
+  },
+  "phantom-forest-1": {
+   "frames": 400,
+   "on_road": 0.9175,
+   "track_share": 0.4392507076263428,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.030303030303030304,
+   "sky_low": 0.0
+  },
+  "pinabashi-park": {
+   "frames": 400,
+   "on_road": 0.85,
+   "track_share": 0.4011254906654358,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0058823529411764705,
+   "ahead_offroad": 0.016666666666666666,
+   "sky_low": 0.0
+  },
+  "pipe-track-space-race": {
+   "frames": 400,
+   "on_road": 0.92,
+   "track_share": 0.5203132629394531,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.029891304347826088,
+   "ahead_offroad": 0.0625,
+   "sky_low": 0.0016913081053644419
+  },
+  "pipe-track": {
+   "frames": 400,
+   "on_road": 0.855,
+   "track_share": 0.4693792462348938,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0
+  },
+  "prenzlau-road": {
+   "frames": 400,
+   "on_road": 0.9375,
+   "track_share": 0.4087843596935272,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.04,
+   "sky_low": 0.0
+  },
+  "pyramid-clock": {
+   "frames": 400,
+   "on_road": 1.0,
+   "track_share": 0.5272724628448486,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0
+  },
+  "quattreo": {
+   "frames": 400,
+   "on_road": 0.7475,
+   "track_share": 0.3863721489906311,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.006688963210702341,
+   "ahead_offroad": 0.0297029702970297,
+   "sky_low": 0.0
+  },
+  "race-the-halls": {
+   "frames": 400,
+   "on_road": 0.82,
+   "track_share": 0.41919955611228943,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.027777777777777776,
+   "sky_low": 0.0
+  },
+  "racer_1": {
+   "frames": 400,
+   "on_road": 1.0,
+   "track_share": 0.5245126485824585,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0
+  },
+  "racetrack-remake": {
+   "frames": 400,
+   "on_road": 0.9325,
+   "track_share": 0.49848511815071106,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.037037037037037035,
+   "sky_low": 0.0
+  },
+  "racetrack": {
+   "frames": 400,
+   "on_road": 0.8175,
+   "track_share": 0.3915020823478699,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0030581039755351682,
+   "ahead_offroad": 0.0136986301369863,
+   "sky_low": 0.001931008417159319
+  },
+  "rainy-swamp": {
+   "frames": 400,
+   "on_road": 0.92,
+   "track_share": 0.4875301718711853,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.005434782608695652,
+   "ahead_offroad": 0.0625,
+   "sky_low": 0.0
+  },
+  "rally-fantasy": {
+   "frames": 400,
+   "on_road": 1.0,
+   "track_share": 0.5604023337364197,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.02,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.004559781402349472
+  },
+  "red-bovine-ring": {
+   "frames": 400,
+   "on_road": 0.8275,
+   "track_share": 0.39159953594207764,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0030211480362537764,
+   "ahead_offroad": 0.028985507246376812,
+   "sky_low": 1.9492996216285974e-05
+  },
+  "rhomboor": {
+   "frames": 400,
+   "on_road": 0.815,
+   "track_share": 0.4222450256347656,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.009202453987730062,
+   "ahead_offroad": 0.02702702702702703,
+   "sky_low": 0.19269756972789764
+  },
+  "ribble-raceway": {
+   "frames": 400,
+   "on_road": 0.875,
+   "track_share": 0.4152545928955078,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.005714285714285714,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0072529856115579605
+  },
+  "roadraces-starry-night": {
+   "frames": 400,
+   "on_road": 0.96,
+   "track_share": 0.53554368019104,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.026041666666666668,
+   "ahead_offroad": 0.0625,
+   "sky_low": 0.006369902286678553
+  },
+  "roadraces": {
+   "frames": 400,
+   "on_road": 0.9,
+   "track_share": 0.49049264192581177,
+   "empty_on_road": 0.005555555555555556,
+   "ahead_missing": 0.05555555555555555,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.030600491911172867
+  },
+  "rock-stadium-moon": {
+   "frames": 400,
+   "on_road": 0.895,
+   "track_share": 0.41797828674316406,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.061452513966480445,
+   "ahead_offroad": 0.023809523809523808,
+   "sky_low": 0.0017262997571378946
+  },
+  "rt1-ernu-circuit": {
+   "frames": 400,
+   "on_road": 0.855,
+   "track_share": 0.4217582046985626,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.017241379310344827,
+   "sky_low": 0.0
+  },
+  "rt1": {
+   "frames": 400,
+   "on_road": 0.8375,
+   "track_share": 0.39030471444129944,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.005970149253731343,
+   "ahead_offroad": 0.03076923076923077,
+   "sky_low": 0.0
+  },
+  "rt3-pit-time": {
+   "frames": 400,
+   "on_road": 0.9725,
+   "track_share": 0.45212066173553467,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.09090909090909091,
+   "sky_low": 0.0
+  },
+  "rt5-lime-windland": {
+   "frames": 400,
+   "on_road": 0.81,
+   "track_share": 0.38632598519325256,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0030864197530864196,
+   "ahead_offroad": 0.10526315789473684,
+   "sky_low": 0.0
+  },
+  "rt7-new-racetrack_1": {
+   "frames": 400,
+   "on_road": 0.785,
+   "track_share": 0.4040614366531372,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.011627906976744186,
+   "sky_low": 0.0
+  },
+  "rt8-waterfall-gardens": {
+   "frames": 400,
+   "on_road": 0.9325,
+   "track_share": 0.45930492877960205,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.3333333333333333,
+   "sky_low": 9.498599865764845e-06
+  },
+  "rt9-country-city": {
+   "frames": 400,
+   "on_road": 0.885,
+   "track_share": 0.4698004424571991,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.08695652173913043,
+   "sky_low": 0.0
+  },
+  "rv-cardboard-castle": {
+   "frames": 400,
+   "on_road": 0.9275,
+   "track_share": 0.5369880795478821,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.013477088948787063,
+   "ahead_offroad": 0.06896551724137931,
+   "sky_low": 0.0017321400810033083
+  },
+  "rv-crystal-caves": {
+   "frames": 400,
+   "on_road": 0.79,
+   "track_share": 0.3038890063762665,
+   "empty_on_road": 0.04746835443037975,
+   "ahead_missing": 0.10759493670886076,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0003683893592096865
+  },
+  "rv-game-room-1": {
+   "frames": 400,
+   "on_road": 0.7525,
+   "track_share": 0.3262229263782501,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.016611295681063124,
+   "ahead_offroad": 0.020202020202020204,
+   "sky_low": 0.0007311232038773596
+  },
+  "rv-office-1": {
+   "frames": 400,
+   "on_road": 0.7625,
+   "track_share": 0.3572297692298889,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.003278688524590164,
+   "ahead_offroad": 0.06315789473684211,
+   "sky_low": 0.00033611763501539826
+  },
+  "rv-school-s-out-2": {
+   "frames": 400,
+   "on_road": 0.6625,
+   "track_share": 0.3004923164844513,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.01509433962264151,
+   "ahead_offroad": 0.007407407407407408,
+   "sky_low": 0.0008127227192744613
+  },
+  "rv-splat-": {
+   "frames": 400,
+   "on_road": 0.7775,
+   "track_share": 0.33290204405784607,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.01607717041800643,
+   "ahead_offroad": 0.011235955056179775,
+   "sky_low": 0.00028685154393315315
+  },
+  "sand-playground": {
+   "frames": 400,
+   "on_road": 0.965,
+   "track_share": 0.5529798269271851,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0025906735751295338,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0
+  },
+  "sand-road-way": {
+   "frames": 400,
+   "on_road": 0.7375,
+   "track_share": 0.24604518711566925,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.030508474576271188,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.0
+  },
+  "sao-paulo": {
+   "frames": 400,
+   "on_road": 0.7925,
+   "track_share": 0.3803628981113434,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0031545741324921135,
+   "ahead_offroad": 0.03614457831325301,
+   "sky_low": 2.5966389785025967e-06
+  },
+  "scary-swamp": {
+   "frames": 400,
+   "on_road": 0.8325,
+   "track_share": 0.36700162291526794,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.04477611940298507,
+   "sky_low": 0.0
+  },
+  "scary-trees": {
+   "frames": 400,
+   "on_road": 0.8925,
+   "track_share": 0.485757440328598,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0056022408963585435,
+   "ahead_offroad": 0.046511627906976744,
+   "sky_low": 0.00623255455866456
+  },
+  "scrupt": {
+   "frames": 400,
+   "on_road": 0.99,
+   "track_share": 0.5530864596366882,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.04040404040404041,
+   "ahead_offroad": 1.0,
+   "sky_low": 0.005316644441336393
+  },
+  "sea-race": {
+   "frames": 400,
+   "on_road": 0.8875,
+   "track_share": 0.4019163250923157,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.005633802816901409,
+   "ahead_offroad": 0.2,
+   "sky_low": 0.00536520779132843
+  },
+  "sewer": {
+   "frames": 400,
+   "on_road": 0.94,
+   "track_share": 0.42522183060646057,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.4166666666666667,
+   "sky_low": 0.0008214230765588582
+  },
+  "shifting-sands--timewarp-": {
+   "frames": 400,
+   "on_road": 0.85,
+   "track_share": 0.41331717371940613,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.011764705882352941,
+   "ahead_offroad": 0.03333333333333333,
+   "sky_low": 0.0035865739919245243
+  },
+  "shipayi-park": {
+   "frames": 400,
+   "on_road": 0.9275,
+   "track_share": 0.4588046967983246,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.005390835579514825,
+   "ahead_offroad": 0.034482758620689655,
+   "sky_low": 0.0
+  },
+  "shrooms-mine": {
+   "frames": 400,
+   "on_road": 0.935,
+   "track_share": 0.4846482574939728,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0427807486631016,
+   "ahead_offroad": 0.038461538461538464,
+   "sky_low": 0.00019553220772650093
+  },
+  "sky-city": {
+   "frames": 400,
+   "on_road": 0.96,
+   "track_share": 0.5536023378372192,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.03664446622133255
+  },
+  "sooth-cavern": {
+   "frames": 400,
+   "on_road": 0.82,
+   "track_share": 0.3894580006599426,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.003048780487804878,
+   "ahead_offroad": 0.027777777777777776,
+   "sky_low": 0.0
+  },
+  "space-race": {
+   "frames": 400,
+   "on_road": 1.0,
+   "track_share": 0.5088647603988647,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.0,
+   "sky_low": 0.006183263845741749
+  },
+  "stk-hungaroring_1": {
+   "frames": 400,
+   "on_road": 0.8575,
+   "track_share": 0.3863634467124939,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.017543859649122806,
+   "sky_low": 1.288515392161571e-07
+  },
+  "stk-imola": {
+   "frames": 400,
+   "on_road": 0.835,
+   "track_share": 0.41897788643836975,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.045454545454545456,
+   "sky_low": 0.0
+  },
+  "sunshine-raceway": {
+   "frames": 400,
+   "on_road": 0.9,
+   "track_share": 0.4644903242588043,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.025,
+   "sky_low": 0.0
+  },
+  "sweet-mountain": {
+   "frames": 400,
+   "on_road": 0.85,
+   "track_share": 0.45892247557640076,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.3333333333333333,
+   "sky_low": 0.0006959887687116861
+  },
+  "syncopia---race-track": {
+   "frames": 400,
+   "on_road": 0.94,
+   "track_share": 0.486104816198349,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.041666666666666664,
+   "sky_low": 0.0
+  },
+  "termashein-dragester": {
+   "frames": 400,
+   "on_road": 0.85,
+   "track_share": 0.4061312973499298,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0,
+   "ahead_offroad": 0.05,
+   "sky_low": 0.0
+  },
+  "the-farm": {
+   "frames": 400,
+   "on_road": 0.8525,
+   "track_share": 0.42182692885398865,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.011730205278592375,
+   "ahead_offroad": 0.03389830508474576,
+   "sky_low": 0.0
+  },
+  "the-island": {
+   "frames": 400,
+   "on_road": 0.8425,
+   "track_share": 0.3412008583545685,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.008902077151335312,
+   "ahead_offroad": 0.015873015873015872,
+   "sky_low": 0.0007694705855101347
+  },
+  "the-parking": {
+   "frames": 400,
+   "on_road": 0.765,
+   "track_share": 0.325240820646286,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.0032679738562091504,
+   "ahead_offroad": 0.031914893617021274,
+   "sky_low": 0.0
+  },
+  "tux-s-christmas": {
+   "frames": 400,
+   "on_road": 0.9425,
+   "track_share": 0.5378426313400269,
+   "empty_on_road": 0.0,
+   "ahead_missing": 0.007957559681697613,
+   "ahead_offroad": 0.08695652173913043,
+   "sky_low": 0.03691204637289047
+  }
+ }
+}

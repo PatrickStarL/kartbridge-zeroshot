@@ -1,0 +1,1014 @@
+{
+ "a-e-a-arena": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "a-race-in-the-sky": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.028871391076115485
+ },
+ "a-tunnel_1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.10294117647058823
+ },
+ "abandoned-city": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.005865102639296188
+ },
+ "alpine-2_1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "altura-geohatia": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.049342105263157895
+ },
+ "ampfing": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.012195121951219513
+ },
+ "aquadromo": {
+  "empty_on_road": 0.9510086455331412,
+  "ahead_missing": 0.9827089337175793
+ },
+ "ardennen-spa": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0027624309392265192
+ },
+ "around-the-box_2": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0044444444444444444
+ },
+ "around-the-forest-lake": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.04815864022662889
+ },
+ "art-museum": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.006514657980456026
+ },
+ "at-the-top-of-the-volcano_1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.009554140127388535
+ },
+ "autodromo-lombaro": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.008595988538681949
+ },
+ "autumn-road": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "autumn-road-2": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.008771929824561403
+ },
+ "bbr-01": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0213903743315508
+ },
+ "bbr-04": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.011111111111111112
+ },
+ "bbr-04-rock-stadium": {
+  "empty_on_road": 0.008310249307479225,
+  "ahead_missing": 0.0110803324099723
+ },
+ "beam-runner_1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "bebelious-circuit-2": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.005917159763313609
+ },
+ "blackhill-mansion": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "bouncy-plungers": {
+  "empty_on_road": 0.06461538461538462,
+  "ahead_missing": 0.09846153846153846
+ },
+ "bridge-on-the-sea": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "brondehach": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0030303030303030303
+ },
+ "calm-luminous-lagoon": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.005277044854881266
+ },
+ "calm-village": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "candela_city": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.006756756756756757
+ },
+ "canyon-42": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "car-park": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.020689655172413793
+ },
+ "casino-city": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "centre-vandoeuvre": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.013468013468013467
+ },
+ "chemisay": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.008310249307479225
+ },
+ "china": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "christoph---s-living-room": {
+  "empty_on_road": 0.21470588235294116,
+  "ahead_missing": 0.6911764705882353
+ },
+ "circuit-board": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.016233766233766232
+ },
+ "clash-o-8": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "classic-race_1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.02214022140221402
+ },
+ "classic-tollway_1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "classic-volcano": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.01171875
+ },
+ "color-dream": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0027397260273972603
+ },
+ "corkscrew": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0034482758620689655
+ },
+ "coyote-canyon_1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "crickets-were-here": {
+  "empty_on_road": 0.07457627118644068,
+  "ahead_missing": 0.23728813559322035
+ },
+ "cross-race": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "cyberpark-x": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "cyberpark-x-2": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "cz45-dustyrally": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "cz45-hillside": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "cz45-skhaiway": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "dale-tunnel": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "dirt-1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.008746355685131196
+ },
+ "dirt-6": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.011461318051575931
+ },
+ "dirt-mixed-2": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.014367816091954023
+ },
+ "dirty-stunts": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.032
+ },
+ "double-8-track": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "down-by-the-river": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.030405405405405407
+ },
+ "druid-star": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.009345794392523364
+ },
+ "dry-sand": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "emule-track": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0027247956403269754
+ },
+ "ernu--circuit": {
+  "empty_on_road": 0.011695906432748537,
+  "ahead_missing": 0.014619883040935672
+ },
+ "espie": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.019230769230769232
+ },
+ "evergreen-forest": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "extreme-dimension": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.06111111111111111
+ },
+ "final-gloom": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0028169014084507044
+ },
+ "flat-track": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.012539184952978056
+ },
+ "foggy-mound": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.025423728813559324
+ },
+ "forest-road": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.002638522427440633
+ },
+ "fort-magma-old-stk-0-8-1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "forza": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.002932551319648094
+ },
+ "forza-moderna": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.002717391304347826
+ },
+ "four-paths": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.002770083102493075
+ },
+ "frozen-drive": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.028011204481792718
+ },
+ "frozen-valley": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.011049723756906077
+ },
+ "garguree": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.006172839506172839
+ },
+ "gown-s-bow": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "gown-s-bow--classic-remix-": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "green-valley": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.006134969325153374
+ },
+ "grubby-tricks": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.010899182561307902
+ },
+ "happy-birthday": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "hardcore-fort-magma": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "high-mountain-race-track": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.005405405405405406
+ },
+ "hill-valley": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.005970149253731343
+ },
+ "hillside": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "holiday4way1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.02
+ },
+ "icy-racing-maze": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.04632152588555858
+ },
+ "imminent-cold-effects": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.00967741935483871
+ },
+ "in-a-cave": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.00303951367781155
+ },
+ "in-a-pit-ii_1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.008902077151335312
+ },
+ "industry": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "jungle-trance": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "kart-track": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.014245014245014245
+ },
+ "karwada": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0056022408963585435
+ },
+ "knock-knock-phantom": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.010899182561307902
+ },
+ "kota-lava": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "kristi-s-park": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "lake-ikeal": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.008571428571428572
+ },
+ "le-mans--lm-track-edit-": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "le-tour-de-l-antarctique": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.032
+ },
+ "leaf-clouds": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0031746031746031746
+ },
+ "ledneon-town": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.002857142857142857
+ },
+ "ljubljana": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0058309037900874635
+ },
+ "llsp01_1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "llsp02": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.005050505050505051
+ },
+ "llsp03": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "llsp04": {
+  "empty_on_road": 0.010416666666666666,
+  "ahead_missing": 0.033854166666666664
+ },
+ "llsp05": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.009287925696594427
+ },
+ "llsp06": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "lost-chasm": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "macabre-dunes": {
+  "empty_on_road": 0.04046242774566474,
+  "ahead_missing": 0.1936416184971098
+ },
+ "magic-cross": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.01718213058419244
+ },
+ "maple-overpass": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "maple-overpass---short": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.008287292817679558
+ },
+ "marine-remains": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "mars-park": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "mesa-canyon": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "messy-pond": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.01529051987767584
+ },
+ "metal-island": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "migrants": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "minigolf": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.034129692832764506
+ },
+ "mod-circuit": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0029498525073746312
+ },
+ "months": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "moria-s-race-city": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.016172506738544475
+ },
+ "moria-s-race-home": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "mount-lago": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.002702702702702703
+ },
+ "mystery-island_1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.009771986970684038
+ },
+ "narrow-woods": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0028011204481792717
+ },
+ "nasty-void": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "nature-rock_2": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "night-megapolis": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "nitro-island-": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.002840909090909091
+ },
+ "northern-village": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.02535211267605634
+ },
+ "old-crescent-crossing": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.016129032258064516
+ },
+ "old-england3": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "old-fort-magma_1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.002890173410404624
+ },
+ "old-green-hill": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.009836065573770493
+ },
+ "old-math-class": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0029154518950437317
+ },
+ "old-mine--edit-": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "old-minigolf-mischief": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.013605442176870748
+ },
+ "old-rome": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "old-star-track": {
+  "empty_on_road": 0.9611111111111111,
+  "ahead_missing": 0.9888888888888889
+ },
+ "old-traditional-shifting-sands": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "old-xr591": {
+  "empty_on_road": 0.00625,
+  "ahead_missing": 0.05625
+ },
+ "oliver-up-class": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.003105590062111801
+ },
+ "olivermath": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "on-an-iceberg": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "on-the-beach-x": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "on-the-beach_2": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.026785714285714284
+ },
+ "on-the-beach_3": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.006024096385542169
+ },
+ "origami-animosity": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "original-shifting-sands": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.052478134110787174
+ },
+ "palm-coast": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0026246719160104987
+ },
+ "palm-mountain": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.009287925696594427
+ },
+ "palm-valley": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "paper-arena": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.008287292817679558
+ },
+ "parking-drift": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.002631578947368421
+ },
+ "party-in-forest": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.008955223880597015
+ },
+ "party-in-the-lake_1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.011299435028248588
+ },
+ "party-night-forest": {
+  "empty_on_road": 0.002631578947368421,
+  "ahead_missing": 0.007894736842105263
+ },
+ "phantom-forest-1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "pinabashi-park": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0058823529411764705
+ },
+ "pipe-track": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "pipe-track-space-race": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.029891304347826088
+ },
+ "prenzlau-road": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "pyramid-clock": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "quattreo": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.006688963210702341
+ },
+ "race-the-halls": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "racer_1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "racetrack": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0030581039755351682
+ },
+ "racetrack-remake": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "rainy-swamp": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.005434782608695652
+ },
+ "rally-fantasy": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.02
+ },
+ "red-bovine-ring": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0030211480362537764
+ },
+ "rhomboor": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.009202453987730062
+ },
+ "ribble-raceway": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.005714285714285714
+ },
+ "roadraces": {
+  "empty_on_road": 0.005555555555555556,
+  "ahead_missing": 0.05555555555555555
+ },
+ "roadraces-starry-night": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.026041666666666668
+ },
+ "rock-stadium-moon": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.061452513966480445
+ },
+ "rocky-polygon": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0125
+ },
+ "rt1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.005970149253731343
+ },
+ "rt1-ernu-circuit": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "rt3-pit-time": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "rt5-lime-windland": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0030864197530864196
+ },
+ "rt7-new-racetrack_1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "rt7-retro": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "rt8-waterfall-gardens": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "rt9-country-city": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "rv-cardboard-castle": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.013477088948787063
+ },
+ "rv-crystal-caves": {
+  "empty_on_road": 0.04746835443037975,
+  "ahead_missing": 0.10759493670886076
+ },
+ "rv-game-room-1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.016611295681063124
+ },
+ "rv-home-2": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.011299435028248588
+ },
+ "rv-office-1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.003278688524590164
+ },
+ "rv-school-s-out-2": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.01509433962264151
+ },
+ "rv-splat-": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.01607717041800643
+ },
+ "sand-playground": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0025906735751295338
+ },
+ "sand-road-way": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.030508474576271188
+ },
+ "sandstorm-swirl": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "sao-paulo": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0031545741324921135
+ },
+ "scary-swamp": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "scary-trees": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0056022408963585435
+ },
+ "scrupt": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.04040404040404041
+ },
+ "sea-race": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.005633802816901409
+ },
+ "sector-5---mini": {
+  "empty_on_road": 0.2577903682719547,
+  "ahead_missing": 0.35410764872521244
+ },
+ "sewer": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "shifting-sands--timewarp-": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.011764705882352941
+ },
+ "shipayi-park": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.005390835579514825
+ },
+ "shrooms-mine": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0427807486631016
+ },
+ "sky-city": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "skyline": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.02564102564102564
+ },
+ "sooth-cavern": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.003048780487804878
+ },
+ "space-race": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "standoor-elevin": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "stk-hungaroring_1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "stk-imola": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "strandvoort": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "sunshine-raceway": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "swamp-danger": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.03303303303303303
+ },
+ "sweet-cake": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "sweet-mountain": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "syncopia---race-track": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "tall-8": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "termashein-dragester": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "thanato-1-aware-": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "the-dark-chaos": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "the-farm": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.011730205278592375
+ },
+ "the-island": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.008902077151335312
+ },
+ "the-old-mine": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0031645569620253164
+ },
+ "the-parking": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0032679738562091504
+ },
+ "the-ring-of-sand": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "the-rock": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.006042296072507553
+ },
+ "the-savanna-of-africa": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "tux-island": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "tux-racer": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.01694915254237288
+ },
+ "tux-s-christmas": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.007957559681697613
+ },
+ "tux-stadium": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.011940298507462687
+ },
+ "tux-tollway": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.009146341463414634
+ },
+ "tuxis-wooden-road": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "twisted-library-3": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.028985507246376812
+ },
+ "usc19": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "usc31": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.00964630225080386
+ },
+ "usc74": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.005970149253731343
+ },
+ "valles-marineris": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.005390835579514825
+ },
+ "velstoo": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "villimounrock": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.005390835579514825
+ },
+ "volcan-island": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "volcano-remake": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.07329842931937172
+ },
+ "wet-pipes": {
+  "empty_on_road": 0.23249299719887956,
+  "ahead_missing": 0.25210084033613445
+ },
+ "what-a-great-game": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.00303951367781155
+ },
+ "whip-cliff": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "wide-view-mugello": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "xr591": {
+  "empty_on_road": 0.013089005235602094,
+  "ahead_missing": 0.02356020942408377
+ },
+ "yes-i-m-serious": {
+  "empty_on_road": 0.03581267217630854,
+  "ahead_missing": 0.209366391184573
+ },
+ "zenith-race_1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.008746355685131196
+ }
+}

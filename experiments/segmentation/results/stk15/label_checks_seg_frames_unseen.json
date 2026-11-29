@@ -1,0 +1,122 @@
+{
+ "abyss": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.4393530997304582
+ },
+ "around-the-abandoned-house_1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.02666666666666667
+ },
+ "baseball-field": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.002638522427440633
+ },
+ "battery-jumpscare": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0025575447570332483
+ },
+ "bebelious-circuit-1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.003105590062111801
+ },
+ "charmey": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.002932551319648094
+ },
+ "cyberpark-x-3": {
+  "empty_on_road": 0.021917808219178082,
+  "ahead_missing": 0.038356164383561646
+ },
+ "dangerous-mini-plateau": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.013333333333333334
+ },
+ "dani-s-race-karting": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "grand-coastia--not-complete--": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "hacienda": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.006060606060606061
+ },
+ "inuksuk--alpine-": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.005797101449275362
+ },
+ "jungle-cave": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0027247956403269754
+ },
+ "jungle_1": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "lacer-trac": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.022857142857142857
+ },
+ "lighthouse": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0028011204481792717
+ },
+ "metal-island-2": {
+  "empty_on_road": 0.002506265664160401,
+  "ahead_missing": 0.02506265664160401
+ },
+ "monandgo": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.003003003003003003
+ },
+ "motorsport-land": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "night-by-the-sea": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.003076923076923077
+ },
+ "roving-city": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0026666666666666666
+ },
+ "rt2-sunset-speedway": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.002890173410404624
+ },
+ "salzfelden": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.013513513513513514
+ },
+ "scotland": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.002652519893899204
+ },
+ "snowtuxpeak": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.006024096385542169
+ },
+ "stadium-v": {
+  "empty_on_road": 0.009345794392523364,
+  "ahead_missing": 0.43613707165109034
+ },
+ "supertux-raceway": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0
+ },
+ "usc70": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.00554016620498615
+ },
+ "what-a-mesh": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.0033444816053511705
+ },
+ "zengarden": {
+  "empty_on_road": 0.0,
+  "ahead_missing": 0.020356234096692113
+ }
+}
