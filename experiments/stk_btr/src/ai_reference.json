@@ -1,0 +1,96 @@
+{
+ "abyss": {
+  "length": 1262.0,
+  "ai_time": 156.3,
+  "ai_jumps": 0
+ },
+ "candela_city": {
+  "length": 1087.7,
+  "ai_time": 133.2,
+  "ai_jumps": 5
+ },
+ "cocoa_temple": {
+  "length": 1448.1,
+  "ai_time": 147.3,
+  "ai_jumps": 12
+ },
+ "cornfield_crossing": {
+  "length": 1263.8,
+  "ai_time": 162.6,
+  "ai_jumps": 6
+ },
+ "fortmagma": {
+  "length": 1086.1,
+  "ai_time": 128.5,
+  "ai_jumps": 4
+ },
+ "gran_paradiso_island": {
+  "length": 1430.8,
+  "ai_time": 166.6,
+  "ai_jumps": 0
+ },
+ "hacienda": {
+  "length": 1166.5,
+  "ai_time": 140.8,
+  "ai_jumps": 0
+ },
+ "lighthouse": {
+  "length": 879.9,
+  "ai_time": 103.0
+ },
+ "minigolf": {
+  "length": 750.9,
+  "ai_time": 110.6,
+  "ai_jumps": 1
+ },
+ "olivermath": {
+  "length": 496.1,
+  "ai_time": 58.2,
+  "ai_jumps": 0
+ },
+ "ravenbridge_mansion": {
+  "length": 1487.5,
+  "ai_time": 182.8,
+  "ai_jumps": 9
+ },
+ "sandtrack": {
+  "length": 1199.7,
+  "ai_time": 141.5,
+  "ai_jumps": 3
+ },
+ "scotland": {
+  "length": 1328.7,
+  "ai_time": 141.0,
+  "ai_jumps": 0
+ },
+ "snowmountain": {
+  "length": 1147.0,
+  "ai_time": 131.0,
+  "ai_jumps": 0
+ },
+ "snowtuxpeak": {
+  "length": 992.6,
+  "ai_time": 120.8,
+  "ai_jumps": 2
+ },
+ "stk_enterprise": {
+  "length": 1468.3,
+  "ai_time": 168.4,
+  "ai_jumps": 0
+ },
+ "volcano_island": {
+  "length": 2066.9,
+  "ai_time": 252.6,
+  "ai_jumps": 1
+ },
+ "xr591": {
+  "length": 1241.1,
+  "ai_time": 166.3,
+  "ai_jumps": 2
+ },
+ "zengarden": {
+  "length": 710.4,
+  "ai_time": 90.7,
+  "ai_jumps": 0
+ }
+}

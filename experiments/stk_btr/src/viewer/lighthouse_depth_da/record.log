@@ -1,0 +1,9 @@
+..:: Antarctica Rendering Engine 2.0 ::..
+libEGL warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+libEGL warning: failed to open /dev/dri/card0: Permission denied
+
+xFormers not available
+xFormers not available
+ep 0: {'ep': 0, 'start': 0, 'end': 1759, 'ret': 35.0, 'laps': 3.001, 'finished': True, 'stuck': False, 'race_time': 117.3}
+ep 1: {'ep': 1, 'start': 1759, 'end': 3530, 'ret': 35.0, 'laps': 3.001, 'finished': True, 'stuck': False, 'race_time': 118.1}
+wrote /path/to/stk_btr/src/viewer/lighthouse_depth_da/rollout.mp4 (31.4 MB) and telemetry.json (3530 frames)

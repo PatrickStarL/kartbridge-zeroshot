@@ -1,0 +1,817 @@
+<title>KartBridge Replay</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,700;1,900&family=Geist+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: race-broadcast replay. The onboard video is the hero (left, ~3/4 width) with broadcast graphics floating
+   on it in liquid glass (timing tower, track map, onboard telemetry, race-control banner), scaled to the video via
+   container units. A narrow telemetry rail sits right; classification + training sit below.
+   Single dark look by choice (broadcast graphics live on carbon). */
+:root {
+  color-scheme: dark;
+  --carbon: #07080b;
+  --ink: #f6f6f8;
+  --ink-2: rgba(246, 246, 248, 0.68);
+  --ink-3: rgba(246, 246, 248, 0.42);
+  --hair: rgba(255, 255, 255, 0.08);
+  --red: #e8002d;
+  --green: #22d36b;
+  --yellow: #ffd60a;
+  --purple: #a855f7;
+  --cyan: #3fd0ff;
+  --f-disp: "Titillium Web", "Helvetica Neue", Arial, sans-serif;
+  --f-num: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --r: 14px;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--carbon); color: var(--ink); }
+body { font: 400 13px/1.4 var(--f-disp); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+#ambient { position: fixed; inset: -15%; width: 130%; height: 130%; z-index: 0; pointer-events: none;
+  filter: blur(90px) saturate(1.6); opacity: 0.5; }
+.veil { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(120% 90% at 40% 10%, transparent 0%, rgba(7, 8, 11, 0.55) 55%, rgba(7, 8, 11, 0.92) 100%); }
+
+.shell { position: relative; z-index: 1; max-width: 1440px; margin: 0 auto; display: grid; gap: 12px;
+  padding-block: 14px 28px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* ---------- liquid glass ---------- */
+.glass {
+  position: relative; border-radius: var(--r); isolation: isolate;
+  background: linear-gradient(155deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.03) 42%, rgba(255,255,255,.015) 70%, rgba(255,255,255,.055) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(185%) contrast(1.04);
+  backdrop-filter: blur(20px) saturate(185%) contrast(1.04);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.16),
+    inset 0 -10px 18px -12px rgba(255, 255, 255, 0.07),
+    0 12px 34px -12px rgba(0, 0, 0, 0.75);
+}
+.glass::after {  /* refraction rim: bright top-left edge fading to a faint lower-right catch light */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.12) 22%, rgba(255,255,255,0) 48%, rgba(255,255,255,.06) 72%, rgba(255,255,255,.34));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.glass.tint {  /* on-video variant: smoked, so white type holds over bright sky */
+  background: linear-gradient(155deg, rgba(20,22,28,.55) 0%, rgba(12,13,17,.42) 50%, rgba(20,22,28,.5) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
+}
+
+.lbl { font: 700 0.72em/1 var(--f-disp); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
+
+/* ---------- header ---------- */
+.top { display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 14px; border-radius: 12px; flex-wrap: wrap; }
+.mark { display: flex; align-items: center; gap: 10px; flex: none; }
+.mark .slash { width: 22px; height: 18px; background: var(--red); clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%); }
+.mark b { font: italic 900 17px/1 var(--f-disp); letter-spacing: 0.02em; text-transform: uppercase; }
+.mark span { font: 600 12px/1 var(--f-disp); letter-spacing: 0.22em; color: var(--ink-3); text-transform: uppercase; }
+.meta { flex: 1; min-width: 0; font: 600 11px/1 var(--f-num); color: var(--ink-3); letter-spacing: 0.04em; }
+.seg { display: inline-flex; padding: 2px; gap: 2px; border-radius: 9px; background: rgba(0,0,0,.35); box-shadow: inset 0 0 0 1px var(--hair); }
+.seg button { font: 700 11.5px/1 var(--f-disp); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2);
+  background: none; border: 0; border-radius: 7px; padding: 7px 11px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.seg button[aria-pressed="true"] { color: var(--ink); background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.07)); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
+.seg button:focus-visible, .play:focus-visible, .row:focus-visible, .scrub:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.flag { width: 4px; height: 12px; border-radius: 1px; background: var(--red); }
+.flag.ok { background: var(--green); }
+
+/* ---------- main grid ---------- */
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 292px; gap: 12px; align-items: start; }
+@media (max-width: 1020px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.col { display: grid; gap: 10px; min-width: 0; }
+
+/* ---------- stage ---------- */
+.stage { position: relative; container-type: inline-size; aspect-ratio: 560 / 300; max-width: 100%;
+  border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 26px 70px -24px rgba(0,0,0,.85); }
+.stage video { position: absolute; inset: 0 auto 0 0; width: 200%; height: 100%; object-fit: fill; }
+.ov { position: absolute; z-index: 2; pointer-events: none; font-size: clamp(8px, 1.32cqw, 15px); }
+
+/* lap chip (compact timing) */
+.lapchip { top: 2.6%; left: 1.6%; width: 11.5em; padding: 0.55em 0.75em 0.6em; border-radius: 0.7em; display: grid; gap: 0.45em; }
+.lapchip .r1 { display: flex; justify-content: space-between; align-items: baseline; }
+.lapchip .lapv { font: italic 900 1.35em/1 var(--f-disp); letter-spacing: 0.02em; }
+.lapchip .lapv small { font-size: 0.6em; color: var(--ink-3); }
+.lapchip .tm { font: 600 0.95em/1 var(--f-num); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.sectors { display: grid; grid-template-columns: repeat(10, 1fr); gap: 0.18em; }
+.sectors i { height: 0.42em; border-radius: 0.1em; background: rgba(255,255,255,.14); }
+.sectors i.done { background: var(--green); }
+.sectors i.now { background: var(--yellow); animation: blink 0.9s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0.35; } }
+
+/* track map */
+.map { top: 2.6%; right: 1.6%; width: 17em; padding: 0.6em 0.7em 0.5em; border-radius: 0.8em; }
+.map svg { display: block; width: 100%; height: auto; overflow: visible; }
+.map .lbl { display: flex; justify-content: space-between; font-size: 0.68em; }
+
+/* race control */
+.rc { top: 3.2%; left: 50%; transform: translate(-50%, -160%); display: flex; align-items: stretch; border-radius: 0.6em; overflow: hidden;
+  transition: transform 0.35s cubic-bezier(.2,.9,.3,1.2); max-width: 46%; }
+.rc.show { transform: translate(-50%, 0); }
+.rc .blk { width: 0.5em; background: var(--green); flex: none; }
+.rc.bad .blk { background: var(--yellow); }
+.rc .tx { padding: 0.5em 0.9em; display: grid; gap: 0.15em; }
+.rc .tx .lbl { font-size: 0.66em; color: var(--ink-2); }
+.rc .tx b { font: 700 1.02em/1.1 var(--f-disp); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+
+/* onboard telemetry */
+.onb { bottom: 3%; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: auto auto auto auto; align-items: center;
+  gap: 1.1em; padding: 0.7em 1.1em; border-radius: 0.9em; }
+.spd { display: grid; justify-items: end; min-width: 5.4em; }
+.spd .v { font: italic 900 2.6em/0.9 var(--f-disp); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.spd .lbl { font-size: 0.66em; }
+.pedals { display: grid; gap: 0.35em; width: 7.5em; }
+.ped { display: grid; grid-template-columns: 2.4em 1fr; align-items: center; gap: 0.5em; }
+.ped .lbl { font-size: 0.64em; }
+.ped .bar { height: 0.5em; border-radius: 0.25em; background: rgba(255,255,255,.12); overflow: hidden; }
+.ped .bar i { display: block; height: 100%; border-radius: inherit; }
+.steer { display: grid; justify-items: center; gap: 0.3em; width: 9.5em; }
+.steer .trk { position: relative; width: 100%; height: 0.5em; border-radius: 0.25em; background: rgba(255,255,255,.12); }
+.steer .trk b { position: absolute; top: -0.1em; bottom: -0.1em; width: 1px; background: rgba(255,255,255,.35); }
+.steer .knob { position: absolute; top: 50%; width: 1em; height: 1em; margin: -0.5em 0 0 -0.5em; border-radius: 50%;
+  background: var(--cyan); box-shadow: 0 0 0 2px #fff, 0 0 12px rgba(63,208,255,.7); transition: left 0.12s ease-out; }
+.steer .row2 { display: flex; justify-content: space-between; width: 100%; }
+.steer .row2 .lbl { font-size: 0.64em; }
+.steer .row2 .v { font: 600 0.78em/1 var(--f-num); }
+.drs { display: grid; gap: 0.3em; }
+.drs span { font: 900 0.72em/1 var(--f-disp); letter-spacing: 0.14em; padding: 0.45em 0.7em; border-radius: 0.3em; text-align: center;
+  color: var(--ink-3); background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px var(--hair); transition: all 0.15s; }
+.drs span.on { color: #04140a; background: var(--green); box-shadow: 0 0 14px rgba(34,211,107,.6); }
+.drs span.on.item { background: #ffb020; color: #1b1000; box-shadow: 0 0 14px rgba(255,176,32,.6); }
+
+.onboard-tag { bottom: 3%; left: 1.6%; padding: 0.45em 0.7em; border-radius: 0.5em; display: flex; gap: 0.5em; align-items: center; }
+.onboard-tag i { width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--red); box-shadow: 0 0 8px var(--red); }
+.onboard-tag b { font: 700 0.78em/1 var(--f-disp); letter-spacing: 0.14em; }
+
+@container (max-width: 560px) {
+  .map, .onboard-tag { display: none; }
+  .ov { font-size: clamp(8px, 2cqw, 12px); }
+  .onb { grid-template-columns: auto auto auto; gap: 0.8em; }
+  .onb .pedals { display: none; }
+  .rc { max-width: 80%; }
+}
+
+/* ---------- transport ---------- */
+.transport { display: flex; align-items: center; gap: 12px; padding: 6px 10px 6px 6px; border-radius: 12px; }
+.play { width: 34px; height: 34px; border-radius: 9px; flex: none; cursor: pointer; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(180deg, #ff2a52, var(--red)); border: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 4px 14px rgba(232,0,45,.4); }
+.play svg { width: 14px; height: 14px; }
+.time { font: 500 12px var(--f-num); color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scrub { flex: 1; min-width: 0; height: 30px; cursor: pointer; touch-action: none; border-radius: 6px; }
+.scrub canvas { width: 100%; height: 100%; display: block; }
+@media (max-width: 560px) { .transport { flex-wrap: wrap; } .scrub { order: 3; flex-basis: 100%; } }
+.keys { font: 11px var(--f-num); color: var(--ink-3); display: flex; gap: 14px; flex-wrap: wrap; padding-left: 4px; }
+.keys kbd { font: inherit; padding: 1px 5px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--hair); color: var(--ink-2); }
+
+/* ---------- rail ---------- */
+.card { padding: 12px 12px 11px; min-width: 0; }
+.card .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.card .hd h2 { margin: 0; font: 700 12px/1 var(--f-disp); letter-spacing: 0.14em; text-transform: uppercase; }
+.card .hd span { font: 500 11px var(--f-num); color: var(--ink-3); white-space: nowrap; }
+.card .cap { margin: 8px 0 0; font-size: 11.5px; color: var(--ink-2); line-height: 1.45; }
+.netview { width: 100%; aspect-ratio: 560 / 300; border-radius: 8px; display: block; background: #000; image-rendering: pixelated; box-shadow: 0 0 0 1px var(--hair); }
+.explain { margin: 0 0 10px; font-size: 12px; color: var(--ink-2); line-height: 1.45; }
+.rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.rank li { display: grid; grid-template-columns: 14px minmax(0, 1fr) 54px; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px;
+  background: rgba(0,0,0,.24); box-shadow: inset 0 0 0 1px var(--hair); }
+.rank li.top { background: rgba(232,0,45,.16); box-shadow: inset 0 0 0 1px rgba(232,0,45,.45); }
+.rank .k { font: 700 11px/1 var(--f-num); color: var(--ink-3); }
+.rank .mv { display: grid; gap: 4px; min-width: 0; }
+.rank .mv b { font: 600 12px/1.1 var(--f-disp); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rank .mv b em { font-style: normal; font-size: 9.5px; font-weight: 700; letter-spacing: .12em; color: #fff; background: var(--red); padding: 2px 5px; border-radius: 3px; margin-left: 6px; vertical-align: 1px; }
+.rank .bar { height: 4px; border-radius: 2px; background: rgba(255,255,255,.1); overflow: hidden; }
+.rank .bar i { display: block; height: 100%; border-radius: inherit; background: var(--ink-2); transition: width .1s; }
+.rank li.top .bar i { background: var(--red); }
+.rank .sc { font: 500 11px/1 var(--f-num); color: var(--ink-2); text-align: right; font-variant-numeric: tabular-nums; }
+.verdict { margin-top: 8px; display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--ink-2); }
+.verdict .pill { font: 700 10px/1 var(--f-disp); letter-spacing: .12em; padding: 4px 7px; border-radius: 4px; text-transform: uppercase; flex: none; }
+.verdict .pill.lo { color: #1b1300; background: var(--yellow); }
+.verdict .pill.hi { color: #04140a; background: var(--green); }
+
+/* ---------- lower ---------- */
+.lower { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) minmax(0, 1.1fr); gap: 12px; }
+@media (max-width: 1200px) { .lower { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .lower .evals { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .lower { grid-template-columns: minmax(0, 1fr); } }
+.cls { width: 100%; border-collapse: separate; border-spacing: 0 3px; font-size: 12.5px; }
+.cls th { font: 700 10.5px/1 var(--f-disp); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); text-align: left; padding: 2px 8px 4px; }
+.cls th.n, .cls td.n { text-align: right; }
+.row { cursor: pointer; }
+.row td { padding: 7px 8px; background: rgba(0,0,0,.28); }
+.row td:first-child { border-radius: 7px 0 0 7px; }
+.row td:last-child { border-radius: 0 7px 7px 0; }
+.row:hover td { background: rgba(255,255,255,.06); }
+.row[aria-current="true"] td { background: rgba(232,0,45,.14); }
+.row[aria-current="true"] td:first-child { box-shadow: inset 3px 0 0 var(--red); }
+.cls .num { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+.st { display: inline-flex; align-items: center; gap: 5px; font: 700 10.5px/1 var(--f-disp); letter-spacing: 0.12em; padding: 4px 7px; border-radius: 4px; }
+.st.out { color: #ffcfd6; background: rgba(232,0,45,.22); }
+.st.fin { color: #c9f7da; background: rgba(34,211,107,.2); }
+.st svg { width: 10px; height: 10px; }
+.trainwrap { position: relative; }
+.trainwrap svg, .evalwrap svg { width: 100%; height: 150px; display: block; overflow: visible; }
+.evalwrap { position: relative; }
+.tip { position: absolute; z-index: 5; pointer-events: none; padding: 6px 9px; border-radius: 8px; font-size: 11.5px; white-space: nowrap;
+  background: rgba(14,15,19,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 8px 24px rgba(0,0,0,.5); }
+.tip .num { font-family: var(--f-num); }
+
+/* ---------- generalization view ---------- */
+.gen { display: grid; gap: 12px; }
+.gsec { display: grid; grid-template-columns: minmax(0, 1fr) 292px; gap: 12px; align-items: stretch; }
+@media (max-width: 1020px) { .gsec { grid-template-columns: minmax(0, 1fr); } }
+.ghero { padding: 16px 16px 14px; display: grid; gap: 14px; }
+.ghero .q { font: 700 11px/1 var(--f-disp); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.ghero h1 { margin: 6px 0 0; font: italic 900 22px/1.15 var(--f-disp); letter-spacing: .01em; }
+.ghero h1 em { font-style: inherit; color: var(--red); }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tile { border-radius: 10px; padding: 10px 12px; background: rgba(0,0,0,.28); box-shadow: inset 0 0 0 1px var(--hair); display: grid; gap: 4px; }
+.tile .v { font: italic 900 26px/1 var(--f-disp); font-variant-numeric: tabular-nums; }
+.tile .v small { font: 700 11px var(--f-disp); font-style: normal; letter-spacing: .1em; color: var(--ink-3); margin-left: 4px; text-transform: uppercase; }
+.tile .k { font: 500 11.5px/1.35 var(--f-disp); color: var(--ink-2); }
+.tile.good { box-shadow: inset 3px 0 0 var(--green), inset 0 0 0 1px var(--hair); }
+.tile.bad { box-shadow: inset 3px 0 0 var(--red), inset 0 0 0 1px var(--hair); }
+@media (max-width: 640px) { .tiles { grid-template-columns: minmax(0, 1fr); } .ghero h1 { font-size: 18px; } }
+.secno { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 8px; border-radius: 5px; background: var(--red); color: #fff; font: italic 900 11px/1 var(--f-disp); letter-spacing: 0; vertical-align: -4px; }
+.next { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
+.next b { color: var(--ink); }
+.mx { display: grid; grid-template-columns: 7.5em repeat(3, minmax(0, 1fr)); gap: 6px; }
+.mx .ch, .mx .rh { font: 700 11px/1.2 var(--f-disp); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.mx .ch { padding: 2px 4px 6px; display: grid; gap: 3px; }
+.mx .ch small, .mx .rh small { font: 500 10.5px var(--f-num); letter-spacing: 0; text-transform: none; color: var(--ink-3); }
+.mx .rh { display: grid; align-content: center; gap: 3px; padding-right: 4px; }
+.mx .corner { font: 600 10.5px/1.3 var(--f-disp); color: var(--ink-3); align-self: end; padding-bottom: 6px; }
+.cell { position: relative; border-radius: 10px; padding: 12px 12px 10px; min-height: 112px; display: grid; gap: 6px; align-content: start;
+  background: rgba(0,0,0,.3); box-shadow: inset 0 0 0 1px var(--hair); }
+.cell.own { background: rgba(34,211,107,.13); box-shadow: inset 0 0 0 1px rgba(34,211,107,.45); }
+.cell.off { background: rgba(232,0,45,.10); box-shadow: inset 0 0 0 1px rgba(232,0,45,.32); }
+.cell .big { font: italic 900 26px/1 var(--f-disp); font-variant-numeric: tabular-nums; }
+.cell .big small { font: 700 11px var(--f-disp); font-style: normal; letter-spacing: .1em; color: var(--ink-3); margin-left: 4px; text-transform: uppercase; }
+.cell .sub { font: 500 11px/1.35 var(--f-num); color: var(--ink-2); }
+.cell .lapbar { height: 5px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; }
+.cell .lapbar i { display: block; height: 100%; border-radius: inherit; background: var(--green); }
+.cell.off .lapbar i { background: var(--red); }
+.cell .dots { display: flex; gap: 3px; }
+.cell .dots i { flex: 1; height: 14px; border-radius: 2px; background: rgba(255,255,255,.08); position: relative; overflow: hidden; }
+.cell .dots i b { position: absolute; left: 0; right: 0; bottom: 0; background: var(--ink-2); }
+.watch { justify-self: start; margin-top: 2px; font: 700 10.5px/1 var(--f-disp); letter-spacing: .12em; text-transform: uppercase; color: var(--ink);
+  background: rgba(255,255,255,.08); border: 0; border-radius: 6px; padding: 6px 9px; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16);
+  display: inline-flex; gap: 6px; align-items: center; }
+.watch:hover { background: rgba(255,255,255,.16); }
+.watch:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.watch svg { width: 9px; height: 9px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 11.5px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; }
+.take { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
+.take b { color: var(--ink); font-weight: 700; }
+@media (max-width: 640px) { .mx { grid-template-columns: 5.2em repeat(3, minmax(0, 1fr)); gap: 4px; } .cell { padding: 8px; min-height: 96px; } .cell .big { font-size: 20px; } .cell .dots { display: none; } }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } #ambient { display: none; } }
+</style>
+
+<canvas id="ambient" width="40" height="22" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<div class="shell">
+  <header class="top glass">
+    <div class="mark"><div class="slash"></div><b>KartBridge</b><span>Replay</span></div>
+    <div class="seg" id="viewSeg" role="tablist" aria-label="View">
+      <button role="tab" data-view="replay" aria-pressed="true">Replay</button><button role="tab" data-view="gen" aria-pressed="false">Generalization</button>
+    </div>
+    <div class="seg" id="trackSeg" role="group" aria-label="Track"></div>
+    <div class="meta" id="meta">Loading…</div>
+    <div class="seg" id="epSeg" role="group" aria-label="Episode"></div>
+  </header>
+
+  <div class="gen" id="viewGen" hidden>
+    <section class="card glass ghero" aria-label="Summary">
+      <div>
+        <div class="q">Does a policy trained on one track drive a track it has never seen?</div>
+        <h1>No. Every policy masters its own track and <em>fails within seconds</em> on the others, with grayscale or depth input.</h1>
+      </div>
+      <div class="tiles" id="tiles"></div>
+    </section>
+
+    <div class="gsec">
+      <div class="card glass">
+        <div class="hd"><h2><span class="secno">1</span>Across tracks · grayscale</h2><span id="genSum">—</span></div>
+        <p class="explain">One grayscale policy per track. Each drives every track: 10 races, no exploration, solo, 3 laps. A race ends early after 11.7 s without reaching the next tenth of a lap.</p>
+        <div class="mx" id="mx"></div>
+        <div class="legend">
+          <span><i style="background:rgba(34,211,107,.45)"></i>Trained on this track</span>
+          <span><i style="background:rgba(232,0,45,.4)"></i>Never seen this track</span>
+          <span><i style="background:var(--ink-2)"></i>Small bars: laps reached in each of the 10 races</span>
+        </div>
+      </div>
+      <div class="card glass">
+        <div class="hd"><h2>Reading it</h2></div>
+        <ol class="take" id="take1"></ol>
+      </div>
+    </div>
+
+    <div class="gsec">
+      <div class="card glass">
+        <div class="hd"><h2><span class="secno">2</span>Across inputs · lighthouse policy</h2><span id="depSum">—</span></div>
+        <p class="explain">Same test, all three trained on lighthouse only. Only the picture changes: grayscale frames, the game's exact depth buffer, or depth that Depth Anything V2-Small estimates from RGB (the version that can also run on Mario Kart Wii).</p>
+        <div class="mx" id="mxDepth"></div>
+      </div>
+      <div class="card glass">
+        <div class="hd"><h2>Reading it</h2></div>
+        <ol class="take" id="take2"></ol>
+      </div>
+    </div>
+
+    <section class="card glass" aria-label="Next step">
+      <div class="hd"><h2>Next step</h2></div>
+      <ol class="next">
+        <li>Train <b>one depth policy on several tracks at once</b>, so it cannot memorise a single layout.</li>
+        <li>Hold one track out and rerun this test on it.</li>
+        <li>If it transfers inside SuperTuxKart, run the same policy on Mario Kart Wii through Depth Anything.</li>
+      </ol>
+    </section>
+  </div>
+
+  <div id="viewReplay">
+  <div class="main">
+    <div class="col">
+      <section class="stage" aria-label="Onboard game view">
+        <video id="vid" muted playsinline autoplay loop preload="auto"></video>
+
+        <div class="ov lapchip glass tint">
+          <div class="r1"><span class="lapv" id="lapV">LAP 1<small>/3</small></span><span class="tm" id="rt">0:00.0</span></div>
+          <div class="sectors" id="sectors" title="10 checkpoints per lap"></div>
+        </div>
+
+        <div class="ov map glass tint">
+          <svg id="mapSvg" aria-hidden="true"></svg>
+          <div class="lbl"><span>Track</span><span id="mapPct">0%</span></div>
+        </div>
+
+        <div class="ov rc glass tint" id="rc" aria-live="polite">
+          <div class="blk"></div>
+          <div class="tx"><span class="lbl">Race control</span><b id="rcTxt">—</b></div>
+        </div>
+
+        <div class="ov onboard-tag glass tint"><i></i><b id="tag">ONBOARD</b></div>
+
+        <div class="ov onb glass tint">
+          <div class="spd"><span class="v" id="spd">0.0</span><span class="lbl" id="spdSub">m/s</span></div>
+          <div class="pedals">
+            <div class="ped"><span class="lbl">Thr</span><span class="bar"><i style="width:100%;background:var(--green)"></i></span></div>
+            <div class="ped"><span class="lbl">Brk</span><span class="bar"><i style="width:0%;background:var(--red)"></i></span></div>
+          </div>
+          <div class="steer">
+            <div class="trk" id="strk"><b style="left:0%"></b><b style="left:30%"></b><b style="left:50%"></b><b style="left:70%"></b><b style="left:100%"></b><span class="knob" id="knob" style="left:50%"></span></div>
+            <div class="row2"><span class="lbl">Steer</span><span class="v" id="stv">0.0</span></div>
+          </div>
+          <div class="drs"><span id="cDrift">Drift</span><span id="cItem" class="item">Item</span></div>
+        </div>
+      </section>
+
+      <div class="transport glass">
+        <button class="play" id="play" aria-label="Pause">
+          <svg id="icoPause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          <svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor" hidden><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>
+        </button>
+        <span class="time" id="time">0:00.0 / 0:00.0</span>
+        <div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas id="scrubC"></canvas></div>
+        <div class="seg" id="rate" role="group" aria-label="Playback speed">
+          <button data-r="0.25">¼×</button><button data-r="0.5">½×</button><button data-r="1" aria-pressed="true">1×</button><button data-r="2">2×</button>
+        </div>
+      </div>
+      <div class="keys"><span><kbd>Space</kbd> play / pause</span><span><kbd>←</kbd> <kbd>→</kbd> one decision (1/15 s)</span><span><kbd>1</kbd>–<kbd>3</kbd> episode</span></div>
+    </div>
+
+    <aside class="col">
+      <div class="card glass">
+        <div class="hd"><h2>Network input</h2><span id="netF">—</span></div>
+        <canvas class="netview" id="net" width="280" height="150"></canvas>
+        <p class="cap" id="netCap">Newest of 4 stacked frames the agent sees: 140 × 75 grayscale, no HUD.</p>
+      </div>
+      <div class="card glass">
+        <div class="hd"><h2>Agent's choice</h2><span>top 5 of 20</span></div>
+        <p class="explain">Every 1/15 s the network gives each of its 20 moves a score (5 steering positions × drift on/off × item on/off) and plays the highest. Longer bar = higher score.</p>
+        <ol class="rank" id="rank"></ol>
+        <div class="verdict"><span class="pill lo" id="vPill">Unsure</span><span id="vTxt">—</span></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="lower">
+    <div class="card glass">
+      <div class="hd"><h2>Classification</h2><span id="clsSum">—</span></div>
+      <table class="cls">
+        <thead><tr><th>Run</th><th class="n">Laps</th><th class="n">Time</th><th class="n">Pts</th><th>Status</th></tr></thead>
+        <tbody id="clsBody"></tbody>
+      </table>
+      <p class="cap" id="clsNote"></p>
+    </div>
+    <div class="card glass">
+      <div class="hd"><h2>Training</h2><span id="trainSum">—</span></div>
+      <div class="trainwrap" id="trainWrap"><svg id="trainSvg" role="img" aria-label="Mean laps per episode across training steps"></svg><div class="tip" id="ttip" hidden></div></div>
+      <p class="cap">Mean laps per training episode (exploration on). Shaded: random warm-up before learning starts at 200k steps.</p>
+    </div>
+    <div class="card glass evals">
+      <div class="hd"><h2>Checkpoint evals</h2><span id="evalSum">—</span></div>
+      <div class="evalwrap" id="evalWrap"><svg id="evalSvg" role="img" aria-label="Finish rate and race time of each checkpoint"></svg><div class="tip" id="etip" hidden></div></div>
+      <p class="cap">10 races per checkpoint, exploration off. Top strip: races finished out of 10. Line: mean race time of finished races; dashed: STK's built-in AI.</p>
+    </div>
+  </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const NS = "http://www.w3.org/2000/svg";
+  const vid = $("vid"), net = $("net"), nctx = net.getContext("2d"), amb = $("ambient"), actx = amb.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SNAME = ["Hard left", "Left", "Straight", "Right", "Hard right"];
+  const COMBO = ["plain", "item", "drift", "drift + item"];
+  let M = null, F = [], fps = 15, cur = -1, lastEv = -2;
+
+  const fmtT = (s) => { const m = Math.floor(s / 60); return `${m}:${(s - m * 60).toFixed(1).padStart(4, "0")}`; };
+  const fmtK = (v) => v >= 1e6 ? `${+(v / 1e6).toFixed(2)}M` : `${Math.round(v / 1e3)}k`;
+  const sgn = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
+  const aName = (a) => `${SNAME[Math.floor(a / 4)]} · ${COMBO[a % 4]}`;
+  const mk = (parent, tag, attrs = {}, style = {}) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    Object.assign(e.style, style);
+    parent.appendChild(e); return e;
+  };
+
+  // ---------- sectors (10 checkpoints per lap) ----------
+  const sectors = $("sectors"); for (let i = 0; i < 10; i++) sectors.appendChild(document.createElement("i"));
+
+  // ---------- agent's choice: top-5 ranking of the 20 move scores ----------
+  const rankEl = $("rank");
+  for (let k = 0; k < 5; k++) {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="k">${k + 1}</span><span class="mv"><b></b><span class="bar"><i></i></span></span><span class="sc"></span>`;
+    rankEl.appendChild(li);
+  }
+  function drawRank(f) {
+    const order = f.q.map((v, a) => [v, a]).sort((x, y) => y[0] - x[0]);
+    const mn = order.at(-1)[0], rng = (order[0][0] - mn) || 1;
+    [...rankEl.children].forEach((li, k) => {
+      const [v, a] = order[k];
+      li.className = a === f.a ? "top" : "";
+      li.querySelector("b").innerHTML = aName(a) + (a === f.a ? "<em>PLAYED</em>" : "");
+      li.querySelector(".bar i").style.width = `${Math.max(3, (v - mn) / rng * 100)}%`;
+      li.querySelector(".sc").textContent = v.toFixed(3);
+    });
+    // how decided is it? margin between best and 2nd-best, relative to the spread of all 20 scores
+    const margin = order[0][0] - order[1][0], rel = margin / rng;
+    const sure = rel > 0.25;
+    $("vPill").className = `pill ${sure ? "hi" : "lo"}`;
+    $("vPill").textContent = sure ? "Decided" : "Unsure";
+    $("vTxt").textContent = `Best beats 2nd by ${margin.toFixed(3)} (${Math.round(rel * 100)}% of the score range).`;
+  }
+
+  // ---------- track map ----------
+  let mapDot = null, mapProj = null;
+  function buildMap() {
+    const svg = $("mapSvg"), P = M.track_path; svg.innerHTML = "";
+    const xs = P.map((p) => p[0]), zs = P.map((p) => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
+    const W = 200, pad = 8, s = (W - 2 * pad) / Math.max(x1 - x0, z1 - z0);
+    const H = Math.round((z1 - z0) * s + 2 * pad);
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const ox = (W - (x1 - x0) * s) / 2;
+    mapProj = (x, z) => [ox + (x - x0) * s, H - pad - (z - z0) * s];   // z up = north
+    const d = "M" + P.map((p) => mapProj(p[0], p[1]).map((v) => v.toFixed(1)).join(",")).join(" L") + " Z";
+    mk(svg, "path", { d }, { fill: "none", stroke: "rgba(255,255,255,.18)", strokeWidth: 7, strokeLinejoin: "round" });
+    mk(svg, "path", { d }, { fill: "none", stroke: "rgba(255,255,255,.85)", strokeWidth: 2, strokeLinejoin: "round" });
+    // start / finish line: perpendicular tick at the first node
+    const a = mapProj(...P[0]), b = mapProj(...P[1]), dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+    const nx = -dy / L * 7, ny = dx / L * 7;
+    mk(svg, "line", { x1: a[0] - nx, y1: a[1] - ny, x2: a[0] + nx, y2: a[1] + ny }, { stroke: "var(--red)", strokeWidth: 3, strokeLinecap: "round" });
+    mapDot = mk(svg, "circle", { r: 5.5 }, { fill: "var(--cyan)", stroke: "#fff", strokeWidth: 2, filter: "drop-shadow(0 0 4px rgba(63,208,255,.9))" });
+  }
+
+  // ---------- scrubber ----------
+  const scrub = $("scrub"), sc = $("scrubC"), sx = sc.getContext("2d");
+  function sizeScrub() { const r = scrub.getBoundingClientRect(), d = devicePixelRatio || 1; sc.width = Math.max(1, r.width * d); sc.height = Math.max(1, r.height * d); drawScrub(); }
+  function rr(x, y, w, h, r) { sx.beginPath(); sx.roundRect ? sx.roundRect(x, y, w, h, r) : sx.rect(x, y, w, h); }
+  function drawScrub() {  // one run per bar: the scrubber spans only the run being played
+    if (!M || cur < 0) return;
+    const ep = M.episodes[F[cur].ep], n = ep.end - ep.start;
+    const d = devicePixelRatio || 1, W = sc.width, H = sc.height, pad = 8 * d, X = (i) => pad + (i - ep.start) / n * (W - 2 * pad);
+    const y = H / 2, th = 4 * d;
+    sx.clearRect(0, 0, W, H);
+    sx.fillStyle = "rgba(255,255,255,.14)"; rr(pad, y - th / 2, W - 2 * pad, th, th / 2); sx.fill();
+    sx.fillStyle = "#e8002d"; rr(pad, y - th / 2, Math.max(th, X(cur + 1) - pad), th, th / 2); sx.fill();
+    for (let i = ep.start; i < ep.end; i++) {
+      const r = F[i].r; if (!r) continue;
+      sx.fillStyle = r > 0 ? "#22d36b" : "#ffd60a"; rr(X(i + 0.5) - 1.5 * d, y - 7 * d, 3 * d, 14 * d, 1.5 * d); sx.fill();
+    }
+    const px = X(cur + 0.5);
+    sx.fillStyle = "#fff"; sx.shadowColor = "rgba(0,0,0,.6)"; sx.shadowBlur = 6 * d;
+    sx.beginPath(); sx.arc(px, y, 6.5 * d, 0, Math.PI * 2); sx.fill(); sx.shadowBlur = 0;
+  }
+  const seekEv = (e) => {
+    const r = scrub.getBoundingClientRect(), ep = M.episodes[F[Math.max(cur, 0)].ep], pad = 8;
+    const p = Math.min(1, Math.max(0, (e.clientX - r.left - pad) / (r.width - 2 * pad)));
+    seek(ep.start + Math.min(ep.end - ep.start - 1, Math.floor(p * (ep.end - ep.start))));
+  };
+  let drag = false;
+  scrub.addEventListener("pointerdown", (e) => { drag = true; scrub.setPointerCapture(e.pointerId); seekEv(e); });
+  scrub.addEventListener("pointermove", (e) => drag && seekEv(e));
+  scrub.addEventListener("pointerup", () => (drag = false));
+  function seek(i) { i = Math.max(0, Math.min(F.length - 1, i)); vid.currentTime = (i + 0.5) / fps; render(i); }
+  function step(k) { vid.pause(); seek((cur < 0 ? 0 : cur) + k); }
+
+  // ---------- per-frame render ----------
+  const knob = $("knob"), rc = $("rc"), secEls = [...sectors.children];
+  function render(i) {
+    if (!M || i === cur) return;
+    cur = i;
+    const f = F[i], ep = M.episodes[f.ep], laps = Math.max(0, f.laps);
+    const lap = Math.min(M.laps, Math.floor(laps) + 1), inLap = laps - Math.floor(laps);
+    $("lapV").innerHTML = `LAP ${lap}<small>/${M.laps}</small>`;
+    $("rt").textContent = fmtT(f.t);
+    const ck = Math.floor(inLap * 10 + 1e-6);
+    secEls.forEach((el, k) => { el.className = k < ck ? "done" : k === ck ? "now" : ""; });
+    $("spd").textContent = f.speed.toFixed(1);
+    $("spdSub").textContent = `m/s · ${Math.round(f.speed * 3.6)} km/h`;
+    knob.style.left = `${(f.steer + 1) * 50}%`;
+    $("stv").textContent = sgn(f.steer);
+    $("cDrift").classList.toggle("on", !!f.drift);
+    $("cItem").classList.toggle("on", !!f.fire);
+    if (mapDot && f.xz) { const p = mapProj(f.xz[0], f.xz[1]); mapDot.setAttribute("cx", p[0]); mapDot.setAttribute("cy", p[1]); }
+    $("mapPct").textContent = `${(inLap * 100).toFixed(0)}% of lap`;
+    $("netF").textContent = `${i - ep.start + 1} / ${ep.end - ep.start}`;
+    drawRank(f);
+    // race-control banner: the latest reward event within ~1.5 s
+    let ev = -1;
+    for (let k = i; k >= Math.max(ep.start, i - 22); k--) if (F[k].r) { ev = k; break; }
+    if (ev >= 0 && ev !== lastEv) {
+      const r = F[ev].r, n = Math.round(Math.max(0, F[ev].laps) * 10);
+      rc.classList.toggle("bad", r < 0);
+      $("rcTxt").textContent = r > 0 ? (r > 1 ? `Chequered flag · +${r}` : `Checkpoint ${n} · +1`) : "No progress for 11.7 s · run ends · −1";
+    }
+    rc.classList.toggle("show", ev >= 0); lastEv = ev;
+    document.querySelectorAll("#epSeg button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.ep === f.ep)));
+    document.querySelectorAll(".row").forEach((r) => r.setAttribute("aria-current", String(+r.dataset.ep === f.ep)));
+    $("time").textContent = `Run ${f.ep + 1} · ${fmtT((i - ep.start) / fps)} / ${fmtT((ep.end - ep.start) / fps)}`;
+    scrub.setAttribute("aria-valuenow", Math.round(100 * (i - ep.start) / (ep.end - ep.start)));
+    drawScrub();
+  }
+
+  // ---------- video → canvases ----------
+  let at = 0;
+  function tick() {
+    if (M) render(Math.min(F.length - 1, Math.max(0, Math.floor(vid.currentTime * fps + 1e-3))));
+    if (vid.readyState >= 2) {
+      const w = vid.videoWidth, h = vid.videoHeight;
+      nctx.imageSmoothingEnabled = false; nctx.drawImage(vid, w / 2, 0, w / 2, h, 0, 0, net.width, net.height);
+      if (!reduce && at++ % 5 === 0) actx.drawImage(vid, 0, 0, w / 2, h, 0, 0, amb.width, amb.height);
+    }
+  }
+  if ("requestVideoFrameCallback" in HTMLVideoElement.prototype) {
+    const loop = () => { tick(); vid.requestVideoFrameCallback(loop); }; vid.requestVideoFrameCallback(loop);
+    vid.addEventListener("seeked", tick);
+  } else { const loop = () => { tick(); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+
+  // ---------- transport ----------
+  const syncPlay = () => { const p = !vid.paused; $("icoPause").hidden = !p; $("icoPlay").hidden = p; $("play").setAttribute("aria-label", p ? "Pause" : "Play"); };
+  $("play").addEventListener("click", () => (vid.paused ? vid.play() : vid.pause()));
+  vid.addEventListener("play", syncPlay); vid.addEventListener("pause", syncPlay);
+  vid.play().catch(() => {}).finally(syncPlay);
+  $("rate").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    vid.playbackRate = +b.dataset.r;
+    $("rate").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  });
+  addEventListener("keydown", (e) => {
+    if (e.code === "Space" && !(e.target.closest && e.target.closest("button"))) { vid.paused ? vid.play() : vid.pause(); e.preventDefault(); }
+    else if (e.key === "ArrowRight") { step(1); e.preventDefault(); }
+    else if (e.key === "ArrowLeft") { step(-1); e.preventDefault(); }
+    else if (M && /^[1-9]$/.test(e.key) && M.episodes[+e.key - 1]) seek(M.episodes[+e.key - 1].start);
+  });
+  addEventListener("resize", () => { sizeScrub(); drawTrain(); drawEvals(); });
+
+  // ---------- training chart ----------
+  function drawTrain() {
+    if (!M) return;
+    const svg = $("trainSvg"), tip = $("ttip"), wrap = $("trainWrap");
+    const W = Math.max(260, svg.getBoundingClientRect().width), H = 150, P = { l: 30, r: 10, t: 8, b: 20 };
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = "";
+    const c = M.train_curve, xm = M.train_steps, ym = Math.max(0.3, Math.ceil(Math.max(...c.map((d) => d[1])) * 12) / 10);
+    const X = (v) => P.l + v / xm * (W - P.l - P.r), Y = (v) => H - P.b - v / ym * (H - P.t - P.b);
+    const mono = { fill: "var(--ink-3)", fontFamily: "var(--f-num)" };
+    mk(svg, "defs").innerHTML = `<linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd0ff" stop-opacity=".32"/><stop offset="1" stop-color="#3fd0ff" stop-opacity="0"/></linearGradient>`;
+    if (xm > 200000) mk(svg, "rect", { x: P.l, y: P.t, width: X(200000) - P.l, height: H - P.t - P.b }, { fill: "rgba(255,255,255,.04)" });
+    [0, ym / 2, ym].forEach((v) => {
+      mk(svg, "line", { x1: P.l, x2: W - P.r, y1: Y(v), y2: Y(v) }, { stroke: "rgba(255,255,255,.07)" });
+      mk(svg, "text", { x: P.l - 6, y: Y(v) + 3, "text-anchor": "end", "font-size": 9.5 }, mono).textContent = v.toFixed(2);
+    });
+    [0, 0.5, 1].forEach((p) => mk(svg, "text", { x: X(p * xm), y: H - 5, "text-anchor": ["start", "middle", "end"][p * 2], "font-size": 9.5 }, mono).textContent = fmtK(p * xm));
+    const pts = c.map((d) => [X(d[0]), Y(d[1])]);
+    mk(svg, "path", { d: `M${pts[0][0]},${Y(0)} L` + pts.map((p) => p.join(",")).join(" L") + ` L${pts.at(-1)[0]},${Y(0)} Z` }, { fill: "url(#tg)" });
+    mk(svg, "path", { d: "M" + pts.map((p) => p.join(",")).join(" L") }, { fill: "none", stroke: "var(--cyan)", strokeWidth: 2, strokeLinejoin: "round" });
+    if (M.ckpt_steps && M.ckpt_steps <= xm) {
+      mk(svg, "line", { x1: X(M.ckpt_steps), x2: X(M.ckpt_steps), y1: P.t, y2: H - P.b }, { stroke: "var(--red)", strokeWidth: 1.5, strokeDasharray: "3 3" });
+      mk(svg, "text", { x: X(M.ckpt_steps) + 4, y: P.t + 9, "font-size": 9.5 }, { fill: "var(--ink)", fontFamily: "var(--f-disp)", fontWeight: 700, letterSpacing: ".08em" }).textContent = "THIS CHECKPOINT";
+    }
+    mk(svg, "circle", { cx: pts.at(-1)[0], cy: pts.at(-1)[1], r: 4 }, { fill: "var(--cyan)", stroke: "var(--carbon)", strokeWidth: 2 });
+    const cross = mk(svg, "line", { y1: P.t, y2: H - P.b }, { stroke: "rgba(255,255,255,.35)", visibility: "hidden" });
+    const dot = mk(svg, "circle", { r: 4 }, { fill: "#fff", stroke: "var(--carbon)", strokeWidth: 2, visibility: "hidden" });
+    const hit = mk(svg, "rect", { x: P.l, y: 0, width: W - P.l - P.r, height: H }, { fill: "transparent" });
+    hit.addEventListener("pointermove", (e) => {
+      const r = svg.getBoundingClientRect(), s = (e.clientX - r.left) * W / r.width;
+      let k = 0; pts.forEach((p, j) => { if (Math.abs(p[0] - s) < Math.abs(pts[k][0] - s)) k = j; });
+      const p = pts[k], d = c[k];
+      [cross, dot].forEach((el) => (el.style.visibility = "visible"));
+      cross.setAttribute("x1", p[0]); cross.setAttribute("x2", p[0]); dot.setAttribute("cx", p[0]); dot.setAttribute("cy", p[1]);
+      tip.innerHTML = `<span class="num">≤ ${fmtK(d[0])} steps</span><br>mean <b class="num">${d[1].toFixed(2)}</b> laps · best <span class="num">${d[2].toFixed(2)}</span>`;
+      tip.hidden = false;
+      const wr = wrap.getBoundingClientRect(), px = p[0] * r.width / W + r.left - wr.left;
+      tip.style.left = Math.max(0, Math.min(wr.width - tip.offsetWidth, px + 10)) + "px";
+      tip.style.top = (p[1] * r.height / H + r.top - wr.top - tip.offsetHeight - 8) + "px";
+    });
+    hit.addEventListener("pointerleave", () => { tip.hidden = true; [cross, dot].forEach((el) => (el.style.visibility = "hidden")); });
+  }
+
+  // ---------- checkpoint evals: finish strip + race-time line (two encodings, one x axis, no second y scale) ----------
+  function drawEvals() {
+    if (!M || !M.evals || !M.evals.length) return;
+    const svg = $("evalSvg"), tip = $("etip"), wrap = $("evalWrap"), E = M.evals;
+    const W = Math.max(260, svg.getBoundingClientRect().width), H = 150, P = { l: 30, r: 10, t: 4, b: 20 }, strip = 14, gap = 12;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = "";
+    const xm = E.at(-1)[0], X = (v) => P.l + v / xm * (W - P.l - P.r);
+    const times = E.filter((e) => e[3]).map((e) => e[3]);
+    const ylo = Math.floor(Math.min(...times, M.ai_race_time - 2) / 10) * 10, yhi = Math.ceil(Math.max(...times) / 10) * 10;
+    const top = P.t + strip + gap, Y = (v) => H - P.b - (v - ylo) / (yhi - ylo) * (H - P.b - top);
+    const mono = { fill: "var(--ink-3)", fontFamily: "var(--f-num)" };
+    const cw = (W - P.l - P.r) / E.length;
+    E.forEach((e) => {  // finish-rate strip
+      const c = e[1] >= 1 ? "var(--green)" : e[1] > 0 ? "var(--yellow)" : "rgba(255,255,255,.14)";
+      mk(svg, "rect", { x: X(e[0]) - cw + 1, y: P.t, width: Math.max(1, cw - 2), height: strip, rx: 2 }, { fill: c, opacity: e[1] > 0 && e[1] < 1 ? 0.55 + 0.45 * e[1] : 1 });
+    });
+    mk(svg, "text", { x: P.l - 6, y: P.t + 10.5, "text-anchor": "end", "font-size": 9 }, { fill: "var(--ink-3)", fontFamily: "var(--f-disp)", fontWeight: 700, letterSpacing: ".08em" }).textContent = "FIN";
+    [ylo, (ylo + yhi) / 2, yhi].forEach((v) => {
+      mk(svg, "line", { x1: P.l, x2: W - P.r, y1: Y(v), y2: Y(v) }, { stroke: "rgba(255,255,255,.07)" });
+      mk(svg, "text", { x: P.l - 6, y: Y(v) + 3, "text-anchor": "end", "font-size": 9.5 }, mono).textContent = `${Math.round(v)}s`;
+    });
+    [0, 0.5, 1].forEach((p) => mk(svg, "text", { x: X(p * xm), y: H - 5, "text-anchor": ["start", "middle", "end"][p * 2], "font-size": 9.5 }, mono).textContent = fmtK(p * xm));
+    const ai = M.ai_race_time;
+    if (ai >= ylo && ai <= yhi) {
+      mk(svg, "line", { x1: P.l, x2: W - P.r, y1: Y(ai), y2: Y(ai) }, { stroke: "rgba(255,255,255,.55)", strokeDasharray: "4 3" });
+      mk(svg, "text", { x: W - P.r, y: Y(ai) - 4, "text-anchor": "end", "font-size": 9.5 }, { fill: "var(--ink-2)", fontFamily: "var(--f-disp)", fontWeight: 600 }).textContent = `built-in AI ≈ ${Math.round(ai)} s`;
+    }
+    const pts = E.filter((e) => e[3]).map((e) => [X(e[0]), Y(e[3]), e]);
+    mk(svg, "path", { d: "M" + pts.map((p) => `${p[0]},${p[1]}`).join(" L") }, { fill: "none", stroke: "var(--cyan)", strokeWidth: 2, strokeLinejoin: "round" });
+    pts.forEach((p) => mk(svg, "circle", { cx: p[0], cy: p[1], r: p[2][1] >= 1 ? 3 : 2.2 }, { fill: p[2][1] >= 1 ? "var(--cyan)" : "var(--carbon)", stroke: "var(--cyan)", strokeWidth: 1.5 }));
+    const best = pts.filter((p) => p[2][1] >= 1).reduce((a, b) => (b[2][3] < a[2][3] ? b : a), pts[0]);
+    if (best) {
+      mk(svg, "circle", { cx: best[0], cy: best[1], r: 5 }, { fill: "none", stroke: "#fff", strokeWidth: 1.5 });
+      mk(svg, "text", { x: best[0], y: best[1] + 15, "text-anchor": "middle", "font-size": 9.5 }, { fill: "var(--ink)", fontFamily: "var(--f-num)" }).textContent = `best ${best[2][3].toFixed(1)}s`;
+    }
+    if (M.ckpt_steps) mk(svg, "line", { x1: X(M.ckpt_steps), x2: X(M.ckpt_steps), y1: P.t, y2: H - P.b }, { stroke: "var(--red)", strokeWidth: 1.5, strokeDasharray: "3 3" });
+    const cross = mk(svg, "line", { y1: P.t, y2: H - P.b }, { stroke: "rgba(255,255,255,.35)", visibility: "hidden" });
+    const hit = mk(svg, "rect", { x: P.l, y: 0, width: W - P.l - P.r, height: H }, { fill: "transparent" });
+    hit.addEventListener("pointermove", (ev) => {
+      const r = svg.getBoundingClientRect(), sxp = (ev.clientX - r.left) * W / r.width;
+      let k = 0; E.forEach((e, j) => { if (Math.abs(X(e[0]) - cw / 2 - sxp) < Math.abs(X(E[k][0]) - cw / 2 - sxp)) k = j; });
+      const e = E[k], px = X(e[0]);
+      cross.setAttribute("x1", px); cross.setAttribute("x2", px); cross.style.visibility = "visible";
+      tip.innerHTML = `<b class="num">${fmtK(e[0])} steps</b><br><span class="num">${Math.round(e[1] * 10)}/10 finished · ${e[2].toFixed(2)} laps${e[3] ? ` · ${e[3].toFixed(1)} s` : ""}</span>`;
+      tip.hidden = false;
+      const wr = wrap.getBoundingClientRect(), x = px * r.width / W + r.left - wr.left;
+      tip.style.left = Math.max(0, Math.min(wr.width - tip.offsetWidth, x + 10)) + "px";
+      tip.style.top = (Y(e[3] || yhi) * r.height / H + r.top - wr.top - tip.offsetHeight - 8) + "px";
+    });
+    hit.addEventListener("pointerleave", () => { tip.hidden = true; cross.style.visibility = "hidden"; });
+    const first = E.find((e) => e[1] > 0), streak = (() => { let n = 0; for (let j = E.length - 1; j >= 0 && E[j][1] >= 1; j--) n++; return n; })();
+    $("evalSum").textContent = `first finish ${first ? fmtK(first[0]) : "—"} · ${streak} perfect in a row`;
+  }
+
+  // ---------- load ----------
+  // one folder per track: video + telemetry recorded by record_rollout.py
+  const TRACKS = [["lighthouse", ""], ["zengarden", "zengarden/"], ["hacienda", "hacienda/"], ["lighthouse-depth", "lighthouse_depth_gt/", "lighthouse · exact depth"], ["lighthouse-da", "lighthouse_depth_da/", "lighthouse · Depth Anything"]];
+  const tseg = $("trackSeg");
+  TRACKS.forEach(([name, dir, label]) => {
+    const b = document.createElement("button");
+    b.dataset.track = name; b.textContent = label || name;
+    b.addEventListener("click", () => load(name, dir)); tseg.appendChild(b);
+  });
+  function load(name, dir) {
+    tseg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.track === name)));
+    if (TRACKS.some((t) => t[0] === name)) try { localStorage.setItem("kb-track", name); } catch (e) {}
+    $("meta").textContent = "Loading…";
+    fetch(dir + "telemetry.json").then((r) => r.json()).then((m) => {
+    $("epSeg").innerHTML = ""; $("clsBody").innerHTML = "";
+    cur = -1; lastEv = -2;
+    vid.src = dir + "rollout.mp4"; vid.play().catch(() => {});
+    M = m; F = m.frames; fps = m.fps;
+    $("netCap").textContent = {
+      gray: "Newest of 4 stacked frames the agent sees: 140 × 75 grayscale, no HUD.",
+      depth_gt: "Newest of 4 stacked frames the agent sees: 140 × 75 depth from the game's own depth buffer (bright = near). No colour or texture.",
+      depth_da: "Newest of 4 stacked frames the agent sees: 140 × 75 depth estimated by Depth Anything V2-Small from the RGB frame (bright = near).",
+    }[m.obs] || "";
+    const ck = m.ckpt_steps ? fmtK(m.ckpt_steps) : (m.label || m.model);
+    $("tag").textContent = `ONBOARD · BTR · ${ck.toUpperCase()}`;
+    $("meta").textContent = m.train_track && m.train_track !== m.track ? `${m.train_track} policy (${ck}) driving ${m.track}` : `${ck} steps`;
+    const seg = $("epSeg"), body = $("clsBody");
+    m.episodes.forEach((e, k) => {
+      const b = document.createElement("button");
+      b.dataset.ep = k; b.setAttribute("aria-pressed", String(k === 0));
+      b.innerHTML = `<span class="flag ${e.finished ? "ok" : ""}"></span>Run ${k + 1}`;
+      b.addEventListener("click", () => seek(e.start)); seg.appendChild(b);
+      const tr = document.createElement("tr");
+      tr.className = "row"; tr.dataset.ep = k; tr.tabIndex = 0;
+      const st = e.finished
+        ? `<span class="st fin"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 5.2l2 1.9L8 3"/></svg>FIN</span>`
+        : `<span class="st out"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 2.5l5 5M7.5 2.5l-5 5"/></svg>OUT</span>`;
+      tr.innerHTML = `<td><b>Run ${k + 1}</b></td><td class="n num">${e.laps.toFixed(2)}/${m.laps}</td><td class="n num">${fmtT(e.race_time)}</td><td class="n num">${e.ret > 0 ? "+" : ""}${e.ret.toFixed(0)}</td><td>${st}</td>`;
+      tr.addEventListener("click", () => seek(e.start));
+      tr.addEventListener("keydown", (ev) => { if (ev.key === "Enter") seek(e.start); });
+      body.appendChild(tr);
+    });
+    const fin = m.episodes.filter((e) => e.finished).length, ml = m.episodes.reduce((s, e) => s + e.laps, 0) / m.episodes.length;
+    $("clsSum").textContent = `${fin}/${m.episodes.length} finished · ${ml.toFixed(2)} laps avg`;
+    $("clsNote").textContent = `OUT: 11.7 s without reaching the next tenth of a lap (Wii-RL's stuck rule). Pts: episode return. Reference: STK's built-in AI finishes 3 laps in about ${Math.round(m.ai_race_time)} s.`;
+    $("trainSum").textContent = `${m.train_episodes.toLocaleString()} episodes · ${fmtK(m.train_steps)} steps`;
+    buildMap(); sizeScrub(); drawTrain(); drawEvals(); render(0);
+  }).catch(() => { $("meta").textContent = "Could not load telemetry.json"; });
+  }
+  // ---------- views ----------
+  const vseg = $("viewSeg");
+  function showView(v) {
+    vseg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === v)));
+    $("viewReplay").hidden = v !== "replay"; $("viewGen").hidden = v !== "gen";
+    tseg.hidden = $("epSeg").hidden = $("meta").hidden = v !== "replay";
+    if (v === "gen") { vid.pause(); buildGen(); } else { sizeScrub(); drawTrain(); drawEvals(); }
+  }
+  vseg.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) showView(b.dataset.view); });
+
+  // ---------- generalization matrix ----------
+  let G = null;
+  function buildGen() {
+    if (G) return;
+    fetch("cross/cross.json").then((r) => r.json()).then((g) => {
+      G = g; const mx = $("mx"), T = g.tracks, cell = (p, t) => g.cells.find((c) => c.policy === p && c.track === t);
+      const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+      mx.appendChild(el("div", "corner", "Trained on ↓<br>Driven on →"));
+      T.forEach((t) => mx.appendChild(el("div", "ch", `${t}<small>${Math.round(g.length[t])} m · AI ${Math.round(g.ai[t])} s</small>`)));
+      T.forEach((p) => {
+        mx.appendChild(el("div", "rh", `${p}<small>${fmtK(g.ckpt[p])} steps</small>`));
+        T.forEach((t) => mx.appendChild(mkCell(g, cell(p, t), p === t, p, t, p)));
+      });
+      function mkCell(g, c, own, p, t, key) {
+          const d = el("div", `cell ${own ? "own" : "off"}`);
+          d.appendChild(el("div", "big", `${c.laps.toFixed(2)}<small>/ 3 laps</small>`));
+          const lb = el("div", "lapbar"); lb.appendChild(el("i")).style.width = `${Math.max(1, c.laps / 3 * 100)}%`; d.appendChild(lb);
+          const fin = Math.round(c.finish * g.episodes);
+          d.appendChild(el("div", "sub", own ? `${fin}/${g.episodes} finished · ${c.race_time.toFixed(1)} s` : `${fin}/${g.episodes} finished · stuck after ${Math.round(c.laps / 3 * 1000) / 10}% of the race`));
+          if (c.ep_laps && !own) {
+            const dots = el("div", "dots"); const mxl = Math.max(0.2, ...c.ep_laps);
+            c.ep_laps.forEach((v) => { const i = el("i"); i.appendChild(el("b")).style.height = `${Math.max(6, v / mxl * 100)}%`; i.title = `${v.toFixed(2)} laps`; dots.appendChild(i); });
+            dots.title = `laps per race, scaled to the best race (${mxl.toFixed(2)})`; d.appendChild(dots);
+          }
+          const w = el("button", "watch", `<svg viewBox="0 0 10 10" fill="currentColor"><path d="M2 1.2v7.6L8.6 5z"/></svg>Watch`);
+          w.setAttribute("aria-label", `Watch the ${p} policy drive ${t}`);
+          w.addEventListener("click", () => { showView("replay"); const k = TRACKS.find((x) => x[1] === c.replay); load(k ? k[0] : `${key}→${t}`, c.replay); });
+          d.appendChild(w); return d;
+      }
+      if (g.inputs) {
+        const md = $("mxDepth");
+        md.appendChild(el("div", "corner", "Input ↓<br>Driven on →"));
+        T.forEach((t) => md.appendChild(el("div", "ch", `${t}<small>${t === "lighthouse" ? "trained here" : "never seen"}</small>`)));
+        g.inputs.forEach((inp) => {
+          md.appendChild(el("div", "rh", `${inp.label}<small>${fmtK(inp.ckpt)} steps</small>`));
+          T.forEach((t) => md.appendChild(mkCell(g, inp.cells.find((c) => c.track === t), t === "lighthouse", inp.label, t, `lighthouse (${inp.label})`)));
+        });
+        const offs = g.inputs.flatMap((i) => i.cells.filter((c) => c.track !== "lighthouse"));
+        $("depSum").textContent = `own track 3/3 · other tracks ${offs.filter((c) => c.finish > 0).length}/6 with any finish`;
+      }
+      const off = g.cells.filter((c) => c.policy !== c.track), best = off.reduce((a, b) => (b.laps > a.laps ? b : a));
+      const ownN = g.cells.filter((c) => c.policy === c.track && c.finish >= 1).length;
+      $("genSum").textContent = `own track ${ownN}/3 · other tracks ${off.filter((c) => c.finish > 0).length}/6 with any finish`;
+      $("take1").innerHTML = [
+        `<li><b>Own track: 10/10 finishes</b> for every policy, within 1–8 s of STK's built-in AI.</li>`,
+        `<li><b>Unseen track: 0 finishes</b> in all six pairings. The best (${best.policy} → ${best.track}) averages ${best.laps.toFixed(2)} laps, ${Math.round(best.laps / 3 * 100)}% of the race.</li>`,
+        `<li>The policy learned <b>this track's look and layout</b>, not general driving.</li>`,
+      ].join("");
+      const dOff = (g.inputs || []).slice(1).flatMap((i) => i.cells.filter((c) => c.track !== "lighthouse"));
+      const allOff = off.concat(dOff), bestAll = allOff.reduce((a, b) => (b.laps > a.laps ? b : a));
+      const own = (g.inputs || []).map((i) => i.cells.find((c) => c.track === "lighthouse"));
+      const t = (k) => own.find((c, j) => g.inputs[j].key === k);
+      $("tiles").innerHTML = [
+        `<div class="tile good"><div class="v">${ownN + own.length - 1}/${ownN + own.length - 1}<small>policies</small></div><div class="k">finish all 10 races on the track they were trained on</div></div>`,
+        `<div class="tile bad"><div class="v">0/${allOff.length}<small>pairings</small></div><div class="k">finish even one race on a track they never saw</div></div>`,
+        `<div class="tile bad"><div class="v">${bestAll.laps.toFixed(2)}<small>/ 3 laps</small></div><div class="k">best result on an unseen track (${Math.round(bestAll.laps / 3 * 100)}% of the race)</div></div>`,
+      ].join("");
+      if (g.inputs) $("take2").innerHTML = [
+        `<li><b>All three drive lighthouse well:</b> grayscale ${t("gray").race_time.toFixed(1)} s, exact depth ${t("depth_gt").race_time.toFixed(1)} s, Depth Anything ${t("depth_da").race_time.toFixed(1)} s.</li>`,
+        `<li><b>Depth alone does not transfer.</b> On zengarden and hacienda every input gets stuck in the first 12–20 s, at most ${Math.max(...dOff.map((c) => c.laps)).toFixed(2)} laps.</li>`,
+        `<li>Depth Anything costs only ~5 s against exact depth and runs in real time, so it works as the bridge to Mario Kart Wii.</li>`,
+      ].join("");
+    }).catch(() => { $("genSum").textContent = "Could not load cross/cross.json"; });
+  }
+
+  let saved = null; try { saved = localStorage.getItem("kb-track"); } catch (e) {}
+  load(...(TRACKS.find((t) => t[0] === saved) || TRACKS[0]));
+})();
+</script>

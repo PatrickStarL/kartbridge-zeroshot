@@ -1,0 +1,350 @@
+{
+ "tracks": [
+  "lighthouse",
+  "zengarden",
+  "hacienda"
+ ],
+ "ai": {
+  "lighthouse": 103.0,
+  "zengarden": 90.7,
+  "hacienda": 140.8
+ },
+ "length": {
+  "lighthouse": 879.9,
+  "zengarden": 710.4,
+  "hacienda": 1166.5
+ },
+ "ckpt": {
+  "lighthouse": 4250000,
+  "zengarden": 3000000,
+  "hacienda": 3000000
+ },
+ "episodes": 10,
+ "cells": [
+  {
+   "policy": "lighthouse",
+   "track": "lighthouse",
+   "finish": 1.0,
+   "laps": 3.0,
+   "race_time": 111.4,
+   "ep_laps": null,
+   "replay": "",
+   "source": "checkpoint eval"
+  },
+  {
+   "policy": "lighthouse",
+   "track": "zengarden",
+   "finish": 0.0,
+   "laps": 0.04,
+   "race_time": null,
+   "ep_laps": [
+    0,
+    0.03,
+    0.01,
+    0.01,
+    0.01,
+    0.06,
+    0.01,
+    0.27,
+    0.01,
+    0
+   ],
+   "replay": "cross/lighthouse_on_zengarden/",
+   "source": "cross-track eval"
+  },
+  {
+   "policy": "lighthouse",
+   "track": "hacienda",
+   "finish": 0.0,
+   "laps": 0.07,
+   "race_time": null,
+   "ep_laps": [
+    0.08,
+    0.08,
+    0.08,
+    0.05,
+    0.07,
+    0.08,
+    0.06,
+    0.06,
+    0.05,
+    0.08
+   ],
+   "replay": "cross/lighthouse_on_hacienda/",
+   "source": "cross-track eval"
+  },
+  {
+   "policy": "zengarden",
+   "track": "lighthouse",
+   "finish": 0.0,
+   "laps": 0.01,
+   "race_time": null,
+   "ep_laps": [
+    0.03,
+    0,
+    0,
+    0.03,
+    0.03,
+    0,
+    0,
+    0.02,
+    0,
+    0.03
+   ],
+   "replay": "cross/zengarden_on_lighthouse/",
+   "source": "cross-track eval"
+  },
+  {
+   "policy": "zengarden",
+   "track": "zengarden",
+   "finish": 1.0,
+   "laps": 3.0,
+   "race_time": 92.2,
+   "ep_laps": null,
+   "replay": "zengarden/",
+   "source": "checkpoint eval"
+  },
+  {
+   "policy": "zengarden",
+   "track": "hacienda",
+   "finish": 0.0,
+   "laps": 0.04,
+   "race_time": null,
+   "ep_laps": [
+    0.07,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04
+   ],
+   "replay": "cross/zengarden_on_hacienda/",
+   "source": "cross-track eval"
+  },
+  {
+   "policy": "hacienda",
+   "track": "lighthouse",
+   "finish": 0.0,
+   "laps": 0.09,
+   "race_time": null,
+   "ep_laps": [
+    0.06,
+    0.03,
+    0.16,
+    0.05,
+    0.16,
+    0.06,
+    0.06,
+    0.06,
+    0.08,
+    0.16
+   ],
+   "replay": "cross/hacienda_on_lighthouse/",
+   "source": "cross-track eval"
+  },
+  {
+   "policy": "hacienda",
+   "track": "zengarden",
+   "finish": 0.0,
+   "laps": 0.15,
+   "race_time": null,
+   "ep_laps": [
+    0.35,
+    0.11,
+    0.11,
+    0.13,
+    0.11,
+    0.11,
+    0.18,
+    0.11,
+    0.1,
+    0.15
+   ],
+   "replay": "cross/hacienda_on_zengarden/",
+   "source": "cross-track eval"
+  },
+  {
+   "policy": "hacienda",
+   "track": "hacienda",
+   "finish": 1.0,
+   "laps": 3.0,
+   "race_time": 147.5,
+   "ep_laps": [
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0
+   ],
+   "replay": "hacienda/",
+   "source": "cross-track eval"
+  }
+ ],
+ "inputs": [
+  {
+   "key": "gray",
+   "label": "grayscale",
+   "ckpt": 4250000,
+   "cells": [
+    {
+     "track": "lighthouse",
+     "finish": 1.0,
+     "laps": 3.0,
+     "race_time": 111.4,
+     "ep_laps": null,
+     "replay": ""
+    },
+    {
+     "track": "zengarden",
+     "finish": 0.0,
+     "laps": 0.04,
+     "race_time": null,
+     "ep_laps": [
+      0,
+      0.03,
+      0.01,
+      0.01,
+      0.01,
+      0.06,
+      0.01,
+      0.27,
+      0.01,
+      0
+     ],
+     "replay": "cross/lighthouse_on_zengarden/"
+    },
+    {
+     "track": "hacienda",
+     "finish": 0.0,
+     "laps": 0.07,
+     "race_time": null,
+     "ep_laps": [
+      0.08,
+      0.08,
+      0.08,
+      0.05,
+      0.07,
+      0.08,
+      0.06,
+      0.06,
+      0.05,
+      0.08
+     ],
+     "replay": "cross/lighthouse_on_hacienda/"
+    }
+   ]
+  },
+  {
+   "key": "depth_gt",
+   "label": "exact depth",
+   "ckpt": 3250000,
+   "cells": [
+    {
+     "track": "lighthouse",
+     "finish": 1.0,
+     "laps": 3.0,
+     "race_time": 112.4,
+     "ep_laps": null,
+     "replay": "lighthouse_depth_gt/"
+    },
+    {
+     "track": "zengarden",
+     "finish": 0.0,
+     "laps": 0.04,
+     "race_time": null,
+     "ep_laps": [
+      0.04,
+      0.04,
+      0.04,
+      0.04,
+      0.04,
+      0.04,
+      0.04,
+      0.04,
+      0.03,
+      0.09
+     ],
+     "replay": "cross/lighthouse_depth_gt_on_zengarden/"
+    },
+    {
+     "track": "hacienda",
+     "finish": 0.0,
+     "laps": 0.02,
+     "race_time": null,
+     "ep_laps": [
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.03,
+      0.02,
+      0.02,
+      0.02,
+      0.02
+     ],
+     "replay": "cross/lighthouse_depth_gt_on_hacienda/"
+    }
+   ]
+  },
+  {
+   "key": "depth_da",
+   "label": "Depth Anything",
+   "ckpt": 4250000,
+   "cells": [
+    {
+     "track": "lighthouse",
+     "finish": 1.0,
+     "laps": 3.0,
+     "race_time": 116.9,
+     "ep_laps": null,
+     "replay": "lighthouse_depth_da/"
+    },
+    {
+     "track": "zengarden",
+     "finish": 0.0,
+     "laps": 0.12,
+     "race_time": null,
+     "ep_laps": [
+      0.15,
+      0.04,
+      0.09,
+      0.16,
+      0.04,
+      0.16,
+      0.11,
+      0.09,
+      0.16,
+      0.15
+     ],
+     "replay": "cross/lighthouse_depth_da_on_zengarden/"
+    },
+    {
+     "track": "hacienda",
+     "finish": 0.0,
+     "laps": 0.02,
+     "race_time": null,
+     "ep_laps": [
+      0.04,
+      0.01,
+      0.0,
+      0.0,
+      0.04,
+      0.12,
+      0.0,
+      0.0
+     ],
+     "replay": "cross/lighthouse_depth_da_on_hacienda/"
+    }
+   ]
+  }
+ ]
+}

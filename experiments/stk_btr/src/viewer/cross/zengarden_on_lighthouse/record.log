@@ -1,0 +1,7 @@
+..:: Antarctica Rendering Engine 2.0 ::..
+libEGL warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+libEGL warning: failed to open /dev/dri/card0: Permission denied
+
+ep 0: {'ep': 0, 'start': 0, 'end': 176, 'ret': -1.0, 'laps': -0.0, 'finished': False, 'stuck': True, 'race_time': 11.8}
+ep 1: {'ep': 1, 'start': 176, 'end': 352, 'ret': -1.0, 'laps': -0.0, 'finished': False, 'stuck': True, 'race_time': 11.8}
+wrote /path/to/stk_btr/src/viewer/cross/zengarden_on_lighthouse/rollout.mp4 (2.5 MB) and telemetry.json (352 frames)

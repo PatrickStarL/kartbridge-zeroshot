@@ -1,0 +1,7 @@
+..:: Antarctica Rendering Engine 2.0 ::..
+libEGL warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+libEGL warning: failed to open /dev/dri/card0: Permission denied
+
+ep 0: {'ep': 0, 'start': 0, 'end': 347, 'ret': 0.0, 'laps': 0.16, 'finished': False, 'stuck': True, 'race_time': 23.2}
+ep 1: {'ep': 1, 'start': 347, 'end': 523, 'ret': -1.0, 'laps': 0.089, 'finished': False, 'stuck': True, 'race_time': 11.8}
+wrote /path/to/stk_btr/src/viewer/cross/hacienda_on_lighthouse/rollout.mp4 (3.7 MB) and telemetry.json (523 frames)

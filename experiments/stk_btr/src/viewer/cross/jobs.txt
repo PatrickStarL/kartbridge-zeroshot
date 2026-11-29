@@ -1,0 +1,6 @@
+lighthouse zengarden /path/to/stk_btr/runs/BTR_STK_lighthouse_gray_k1_s0/model_17M.model
+lighthouse hacienda /path/to/stk_btr/runs/BTR_STK_lighthouse_gray_k1_s0/model_17M.model
+zengarden lighthouse /path/to/stk_btr/runs/BTR_STK_zengarden_gray_k1_s0/model_12M.model
+zengarden hacienda /path/to/stk_btr/runs/BTR_STK_zengarden_gray_k1_s0/model_12M.model
+hacienda lighthouse /path/to/stk_btr/runs/BTR_STK_hacienda_gray_k1_s0/model_12M.model
+hacienda zengarden /path/to/stk_btr/runs/BTR_STK_hacienda_gray_k1_s0/model_12M.model
