@@ -68,7 +68,7 @@ A log holds one kind of frames of one track: `<root>/<kind>/<track>.npz`, with `
 - **Labels that are not finite.** About one frame in 80,000 on the add-on tracks has a road label that is not finite. Every learner here leaves such rows out; new code that trains on labels must do the same.
 - **Bananas.** The tracks keep their bananas. A kart that drives over one gets a bomb, an anvil or a parachute, which shows in the frames and changes how it drives. The logs mark those frames (`attachment`); the contract keeps them.
 
-**The dataset is a recipe, not a file.** Rendering is not pixel-reproducible between runs, so two collections by the same commands are not the same frames. The contract fixes the commands, the seeds and the rules a collection must pass: `python -m stk_algo.data.check --kind <kind>` fails when a track lacks its log, or when a log has another number of frames, another frame size, or karts, delays or opponents outside its kind. Beside that it reports coverage (frames on the road, the share in each quarter of the lap, refused starts, labels that are not finite, frames with an attachment), for which the contract sets no limit. Compare two methods on one collection; if they were trained on two collections, say so.
+**The dataset is one released collection, v1.** Rendering is not pixel-reproducible between runs, so two collections by the same commands are not the same frames. Every method therefore trains on the release `v1` of `dataset.json`: the six kinds collected on 2026-11-28 on the owner's cloud machine, one archive per kind with its size and SHA-256 pinned, unpacked by `tools/setup/unpack_dataset.py` (USAGE.md section 4). The contract main method and its ablations were trained on exactly these frames. Collecting again is for new kinds or a new version of the release, not for a method's own copy. A collection, released or new, must pass the same rules: `python -m stk_algo.data.check --kind <kind>` fails when a track lacks its log, or when a log has another number of frames, another frame size, or karts, delays or opponents outside its kind. Beside that it reports coverage (frames on the road, the share in each quarter of the lap, refused starts, labels that are not finite, frames with an attachment), for which the contract sets no limit. Compare two methods on one collection; a result trained on another collection says so.
 
 ### 3.2 Augmentations
 
@@ -101,7 +101,7 @@ Each track has 20 fixed starts: 4 places on the lap times 5 short perturbations 
 - **Settings.** Every policy is evaluated with tux, no delay, no opponents, 0.1 s decisions and these limits, whatever it was trained with (`evaluation.json`, `driving`).
 - **References.** Random steering and driving straight take over from the same physical states; the evaluation checks that they do.
 
-Rendering is not pixel-reproducible between runs: short episodes reproduce exactly, long ones diverge. On a training track the same policy completed 16, 20 and 19 of 20 starts in three runs. Never read a difference of one or two starts on one track.
+Rendering is not pixel-reproducible between runs: short episodes reproduce exactly, long ones diverge. On a training track the same policy completed 16, 20 and 19 of 20 starts in three runs. Never read a difference of one or two starts on one track. Another machine moves a track's score further (RUN_LOG, 2026-12-01): compare methods evaluated on one machine, and read the 30 tracks together.
 
 ### 4.2 The measures
 

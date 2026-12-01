@@ -1,0 +1,175 @@
+{
+ "copied_from": "qilin/contract-runs, cloud machine: runs/eval/contract_2seeds/battery-jumpscare.json",
+ "track": "battery-jumpscare",
+ "panel": "validation",
+ "offroad_seconds": null,
+ "teacher": "btr_geometry_teacher_seed831_600k.pt",
+ "road_model": [
+  "runs/road_models/contract/seed831.pt",
+  "runs/road_models/contract/seed832.pt"
+ ],
+ "speed": "odometry odometry_pose253_seed831.pt",
+ "mirror": true,
+ "episodes": [
+  {
+   "control": "policy",
+   "condition_id": "start00",
+   "completed": true,
+   "highest_progress": 1.0008323127591754,
+   "end_reason": "completed",
+   "steps": 1056
+  },
+  {
+   "control": "policy",
+   "condition_id": "start01",
+   "completed": true,
+   "highest_progress": 1.0004149233594681,
+   "end_reason": "completed",
+   "steps": 1068
+  },
+  {
+   "control": "policy",
+   "condition_id": "start02",
+   "completed": true,
+   "highest_progress": 1.0001007303421263,
+   "end_reason": "completed",
+   "steps": 1070
+  },
+  {
+   "control": "policy",
+   "condition_id": "start03",
+   "completed": true,
+   "highest_progress": 1.000325416885217,
+   "end_reason": "completed",
+   "steps": 1066
+  },
+  {
+   "control": "policy",
+   "condition_id": "start04",
+   "completed": true,
+   "highest_progress": 1.0002079766841592,
+   "end_reason": "completed",
+   "steps": 1056
+  },
+  {
+   "control": "policy",
+   "condition_id": "start05",
+   "completed": true,
+   "highest_progress": 1.0001512849854215,
+   "end_reason": "completed",
+   "steps": 1066
+  },
+  {
+   "control": "policy",
+   "condition_id": "start06",
+   "completed": true,
+   "highest_progress": 1.0007593957802656,
+   "end_reason": "completed",
+   "steps": 1065
+  },
+  {
+   "control": "policy",
+   "condition_id": "start07",
+   "completed": true,
+   "highest_progress": 1.0003708043745025,
+   "end_reason": "completed",
+   "steps": 1065
+  },
+  {
+   "control": "policy",
+   "condition_id": "start08",
+   "completed": true,
+   "highest_progress": 1.000462996042981,
+   "end_reason": "completed",
+   "steps": 1066
+  },
+  {
+   "control": "policy",
+   "condition_id": "start09",
+   "completed": true,
+   "highest_progress": 1.0003691475525327,
+   "end_reason": "completed",
+   "steps": 1053
+  },
+  {
+   "control": "policy",
+   "condition_id": "start10",
+   "completed": true,
+   "highest_progress": 1.0008190794590535,
+   "end_reason": "completed",
+   "steps": 1063
+  },
+  {
+   "control": "policy",
+   "condition_id": "start11",
+   "completed": true,
+   "highest_progress": 1.000331021603288,
+   "end_reason": "completed",
+   "steps": 1056
+  },
+  {
+   "control": "policy",
+   "condition_id": "start12",
+   "completed": true,
+   "highest_progress": 1.000574783916139,
+   "end_reason": "completed",
+   "steps": 1054
+  },
+  {
+   "control": "policy",
+   "condition_id": "start13",
+   "completed": true,
+   "highest_progress": 1.0004596062233175,
+   "end_reason": "completed",
+   "steps": 1052
+  },
+  {
+   "control": "policy",
+   "condition_id": "start14",
+   "completed": true,
+   "highest_progress": 1.0002491707891736,
+   "end_reason": "completed",
+   "steps": 1080
+  },
+  {
+   "control": "policy",
+   "condition_id": "start15",
+   "completed": true,
+   "highest_progress": 1.0008345812186359,
+   "end_reason": "completed",
+   "steps": 1067
+  },
+  {
+   "control": "policy",
+   "condition_id": "start16",
+   "completed": true,
+   "highest_progress": 1.0007991595075498,
+   "end_reason": "completed",
+   "steps": 1054
+  },
+  {
+   "control": "policy",
+   "condition_id": "start17",
+   "completed": true,
+   "highest_progress": 1.0004976559968393,
+   "end_reason": "completed",
+   "steps": 1051
+  },
+  {
+   "control": "policy",
+   "condition_id": "start18",
+   "completed": true,
+   "highest_progress": 1.0008238785295869,
+   "end_reason": "completed",
+   "steps": 1063
+  },
+  {
+   "control": "policy",
+   "condition_id": "start19",
+   "completed": true,
+   "highest_progress": 1.0001395539241131,
+   "end_reason": "completed",
+   "steps": 1053
+  }
+ ]
+}

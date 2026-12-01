@@ -1,0 +1,17 @@
+# Ablation of the encoder: the contract's main method (configs/road_contract.yaml) with BTR's convolutional trunk
+# trained from scratch instead of the frozen DINOv2, at the frames' own size and for the baseline's 16 epochs.
+# Same kinds of frames and augmentations as the main method. Two seeds (831, 832), compared with the main method's
+# seeds 831 and 832.
+road_model:
+  data:
+    - {kind: rule, split: train}
+    - {kind: own, split: train}
+    - {kind: scatter, split: train}
+    - {kind: karts, split: train}
+    - {kind: traffic, split: train}
+    - {kind: own_traffic, split: train}
+  heldout: unseen_builtin
+  augment: [mirror, shift_zoom, color_mix, vehicle, console_hud]
+  encoder: impala
+  epochs: 16
+  frames_on_disk: true

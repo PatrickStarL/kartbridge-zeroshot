@@ -3,7 +3,7 @@
 `policy` runs stk_algo.eval.evaluate on a checkpoint, `pipeline` runs stk_algo.eval.pipeline; the arguments after
 `--` go to that module. The split's panel, the off-road limit and the game data come from
 configs/contract/evaluation.json. A track whose report exists is skipped, so a stopped run is started again with
-the same command; a track that fails (add-on tracks can crash the simulator) is listed in failed.txt.
+the same command; a track that fails in this run (add-on tracks can crash the simulator) is listed in failed.txt.
 
 uv run python -m stk_algo.eval.unseen pipeline --output runs/eval/baseline -- \
     --teacher checkpoints/btr_geometry_teacher_seed831_600k.pt --road-model checkpoints/road_rgb253_combined_seed83{1,2,3,4}.pt \
@@ -45,6 +45,8 @@ def main():
     panel = stk['final_test']['panel'] if args.split == stk['final_test']['tracks'] else stk['panel']
     limit = stk['offroad_seconds'][args.offroad_seconds]
     args.output.mkdir(parents=True, exist_ok=True)
+    # failed.txt names the tracks this run could not score; a track scored since then has its report.
+    (args.output / 'failed.txt').unlink(missing_ok=True)
     for track in tracks(args.split):
         report = args.output / f'{track}.json'
         if report.exists():

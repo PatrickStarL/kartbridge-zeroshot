@@ -2,7 +2,7 @@
 
 This guide sets up Mario Kart Wii from a clone and scores methods trained in STK on it, zero-shot: nothing of the game is used before the test. It is written for a teammate who has the repository and the game image and nothing else. The numbers are in [RESULTS.md](RESULTS.md) section 4. Section 6 separates what we checked from what we chose, so that a wrong choice can be found and changed.
 
-Calibrating to the game, adapting to it, the oracle on the CPU karts' route and the failure analysis are on the exploration branch `qilin/algo-generalization` (record 4.35), not here.
+Calibrating to the game, adapting to it and the failure analysis are on the exploration branch `qilin/algo-generalization` (record 4.35), not here. The oracle on the CPU karts' route is here, as a diagnostic (section 5).
 
 ## 1. What runs where
 
@@ -18,11 +18,12 @@ The emulator waits while the driver decides, so a slow model costs time and not 
 
 | File | What it does |
 |---|---|
-| `tools/mkw/drive.py` | Drives a set of savestates with a controller and writes one report: `pipeline`, `policy` (BTR on pixels), `minimap_graph` (section 5), `straight` or `random` |
+| `tools/mkw/drive.py` | Drives a set of savestates with a controller and writes one report: `pipeline`, `policy` (BTR on pixels), `minimap_graph` (section 5), `straight`, `random`, or `oracle` (privileged, a diagnostic) |
+| `tools/mkw/route.py` | The CPU karts' mean path per track from traced VS races: the oracle's road |
 | `tools/mkw/dolphin_script.py` | The side inside Dolphin. Python standard library only; `drive.py` copies it into the Dolphin folder |
 | `tools/mkw/states.py` | Walks the menus and saves one savestate per track at its countdown: time trials, and VS races against the CPU karts |
 | `tools/mkw/minimap.py` | The minimap planner, a controller written for this game (section 5) |
-| `tools/mkw/report.py` | Reads the reports: a table per track, two reports compared with intervals, the four measures of a race |
+| `tools/mkw/report.py` | Reads the reports: `summary`, every method's scores with intervals as RESULTS.md reports them; a table per track; two reports compared; a race's measures |
 | `tools/mkw/chain.sh` | Every score as a named stage that skips what is done |
 
 ## 2. What you need
@@ -83,6 +84,9 @@ MKW_MODELS=contract MKW_ROOT=... bash tools/mkw/chain.sh zero_shot races     # a
 | `luigi` | Wii-RL's eight starts of Luigi Circuit among eleven CPU karts | `luigi_<models>.json` | 25 min |
 | `races` | The main score: one three-lap time trial per track under the game's rules (`race_rescue_`), the same with STK's strict rule (`race_`), and one VS race per track, run on until every CPU kart finishes (`vs_`) | `race_*.json`, `vs_*.json` | 2.5 h |
 | `cpu_times` | VS races again where not every CPU kart finished while ours was followed | `vs_cpu_times.json` | 20 min |
+| `policy` | `zero_shot` for any BTR on pixels: `MKW_CHECKPOINT=<policy.pt> MKW_NAME=<name>` | `tracks_<name>.json` (and `_more_`) | 45 min |
+| `routes`, `oracle` | The route from the traces `vs` writes, then the teacher on it with the speed in memory (game unit 0.0025 m, section 6.2): a diagnostic | `$MKW_ROOT/routes/`, `oracle.json` | 1.5 h |
+| `summary` | `report.py summary` on every method that has reports, against `$MKW_MODELS` | `summary.json`, `summary.txt` | seconds |
 
 `MKW_MODELS` picks the road models: `final` (the default, the final four of record 4.34), `varied` (record 4.29), `dinov2` (record 4.21), `baseline`, or `contract` (the contract's main method, from `runs/road_models/contract/` once trained). The pipeline always uses the teacher and the odometry trained with the camera shift.
 
@@ -91,11 +95,14 @@ Lanes run side by side, one per copy of Dolphin (`cp -r dolphin0 dolphin<n>`, `M
 Reading the reports:
 
 ```bash
+uv run python tools/mkw/report.py summary --runs final oracle btr253 btr3 minimap_graph straight random --base final \
+    --output runs/eval/mkw/summary.json                                  # the scores RESULTS.md section 4 quotes
 uv run python tools/mkw/report.py table                                   # one row per track, every report
 uv run python tools/mkw/report.py race --report runs/eval/mkw/race_rescue_final.json --vs runs/eval/mkw/vs_*.json --tracks
-uv run python tools/mkw/report.py compare --other runs/eval/mkw/tracks_btr253.json --base runs/eval/mkw/tracks_final.json
-uv run python tools/mkw/report.py compare --other runs/eval/mkw/tracks_btr253.json --base runs/eval/mkw/tracks_final.json --group harder
+uv run python tools/mkw/report.py compare --other runs/eval/mkw/tracks{,_more}_btr253.json --base runs/eval/mkw/tracks{,_more}_final.json
 ```
+
+`summary` finds a method's two halves (`tracks_<name>.json`, `tracks_more_<name>.json`) and its race (`race_rescue_<name>.json`) by name, or takes `name=path[,path]`. Per method it gives the starts that finish a lap and the mean progress on the 32 tracks, the easier 16 and the harder 16, each with its 95% interval; how the other starts ended; the race's four measures; and each method minus the base, with how many times as many starts the base finishes. It refuses a method that lacks a track. `compare` scores only the tracks both sides have: give both halves of each.
 
 A single run outside the chain:
 
@@ -130,7 +137,7 @@ One race per track is one trial, so read the 32 tracks together, not one track.
 
 **The comparison protocol** is STK's, carried over: one lap from the grid, five starts per track that differ in their first decisions, a start ended by 5 s without progress. `report.py compare` gives the starts that finish a lap and the mean progress, with 95% intervals from redrawing the 32 tracks (the contract's interval). It is there to set a Mario Kart Wii number beside the STK table, and it has three weaknesses here: the five starts share one grid and are close to one trial; a fall ends a start only because the rescue takes longer than 5 s; and one lap cannot be timed against the CPU karts' three.
 
-**Zero-shot** means that nothing of Mario Kart Wii was used before the test: no frames, labels or measured numbers in training or tuning. Every controller here is zero-shot. A controller written for this game by hand is not transfer and is listed apart as a baseline: the minimap planner reads only the frame, finds our icon on the minimap by OpenCV template matching, thins the pixels that looked like track in enough frames to a centreline (scikit-image), makes it a networkx graph, takes out the nodes just driven over so a route only goes forward, finds the path to a node 90 pixels along the track with A*, and steers at a point on it. Until that map has settled, or when no route is found, it steers at the track on rings around the icon. It stores no map and trains no detector: the minimap already shows the whole track and is always on screen. Calibrated, adapted and diagnostic results, which use something of the game, are not produced here.
+**Zero-shot** means that nothing of Mario Kart Wii was used before the test: no frames, labels or measured numbers in training or tuning. Every controller here is zero-shot. A controller written for this game by hand is not transfer and is listed apart as a baseline: the minimap planner reads only the frame, finds our icon on the minimap by OpenCV template matching, thins the pixels that looked like track in enough frames to a centreline (scikit-image), makes it a networkx graph, takes out the nodes just driven over so a route only goes forward, finds the path to a node 90 pixels along the track with A*, and steers at a point on it. Until that map has settled, or when no route is found, it steers at the track on rings around the icon. It stores no map and trains no detector: the minimap already shows the whole track and is always on screen. Calibrated and adapted results are not produced here. The oracle is a diagnostic: the teacher on the CPU karts' route with the speed in memory, an upper bound for control with this interface, reported beside the others and never as a result (RESULTS.md section 4; record 4.35 explains where it stops).
 
 ## 6. What is checked and what is chosen
 

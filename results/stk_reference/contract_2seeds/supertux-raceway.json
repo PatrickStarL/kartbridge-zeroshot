@@ -1,0 +1,175 @@
+{
+ "copied_from": "qilin/contract-runs, cloud machine: runs/eval/contract_2seeds/supertux-raceway.json",
+ "track": "supertux-raceway",
+ "panel": "validation",
+ "offroad_seconds": null,
+ "teacher": "btr_geometry_teacher_seed831_600k.pt",
+ "road_model": [
+  "runs/road_models/contract/seed831.pt",
+  "runs/road_models/contract/seed832.pt"
+ ],
+ "speed": "odometry odometry_pose253_seed831.pt",
+ "mirror": true,
+ "episodes": [
+  {
+   "control": "policy",
+   "condition_id": "start00",
+   "completed": true,
+   "highest_progress": 1.0008020049277535,
+   "end_reason": "completed",
+   "steps": 771
+  },
+  {
+   "control": "policy",
+   "condition_id": "start01",
+   "completed": true,
+   "highest_progress": 1.0021188263650007,
+   "end_reason": "completed",
+   "steps": 744
+  },
+  {
+   "control": "policy",
+   "condition_id": "start02",
+   "completed": true,
+   "highest_progress": 1.0000922217099677,
+   "end_reason": "completed",
+   "steps": 741
+  },
+  {
+   "control": "policy",
+   "condition_id": "start03",
+   "completed": true,
+   "highest_progress": 1.0017873345315023,
+   "end_reason": "completed",
+   "steps": 770
+  },
+  {
+   "control": "policy",
+   "condition_id": "start04",
+   "completed": true,
+   "highest_progress": 1.0015824195824417,
+   "end_reason": "completed",
+   "steps": 770
+  },
+  {
+   "control": "policy",
+   "condition_id": "start05",
+   "completed": true,
+   "highest_progress": 1.0011001048121166,
+   "end_reason": "completed",
+   "steps": 767
+  },
+  {
+   "control": "policy",
+   "condition_id": "start06",
+   "completed": true,
+   "highest_progress": 1.0005916736409386,
+   "end_reason": "completed",
+   "steps": 781
+  },
+  {
+   "control": "policy",
+   "condition_id": "start07",
+   "completed": true,
+   "highest_progress": 1.0006425088377475,
+   "end_reason": "completed",
+   "steps": 769
+  },
+  {
+   "control": "policy",
+   "condition_id": "start08",
+   "completed": true,
+   "highest_progress": 1.0004832313813288,
+   "end_reason": "completed",
+   "steps": 770
+  },
+  {
+   "control": "policy",
+   "condition_id": "start09",
+   "completed": true,
+   "highest_progress": 1.0006050721672342,
+   "end_reason": "completed",
+   "steps": 770
+  },
+  {
+   "control": "policy",
+   "condition_id": "start10",
+   "completed": true,
+   "highest_progress": 1.0002222175287034,
+   "end_reason": "completed",
+   "steps": 773
+  },
+  {
+   "control": "policy",
+   "condition_id": "start11",
+   "completed": true,
+   "highest_progress": 1.0006759985532232,
+   "end_reason": "completed",
+   "steps": 770
+  },
+  {
+   "control": "policy",
+   "condition_id": "start12",
+   "completed": true,
+   "highest_progress": 1.0011100844041168,
+   "end_reason": "completed",
+   "steps": 771
+  },
+  {
+   "control": "policy",
+   "condition_id": "start13",
+   "completed": true,
+   "highest_progress": 1.000983280223248,
+   "end_reason": "completed",
+   "steps": 770
+  },
+  {
+   "control": "policy",
+   "condition_id": "start14",
+   "completed": true,
+   "highest_progress": 1.0006387466899698,
+   "end_reason": "completed",
+   "steps": 769
+  },
+  {
+   "control": "policy",
+   "condition_id": "start15",
+   "completed": true,
+   "highest_progress": 1.000675285725223,
+   "end_reason": "completed",
+   "steps": 764
+  },
+  {
+   "control": "policy",
+   "condition_id": "start16",
+   "completed": true,
+   "highest_progress": 1.0017519728174915,
+   "end_reason": "completed",
+   "steps": 742
+  },
+  {
+   "control": "policy",
+   "condition_id": "start17",
+   "completed": true,
+   "highest_progress": 1.000222930356706,
+   "end_reason": "completed",
+   "steps": 766
+  },
+  {
+   "control": "policy",
+   "condition_id": "start18",
+   "completed": true,
+   "highest_progress": 1.0013757580397746,
+   "end_reason": "completed",
+   "steps": 745
+  },
+  {
+   "control": "policy",
+   "condition_id": "start19",
+   "completed": true,
+   "highest_progress": 1.0006745464961868,
+   "end_reason": "completed",
+   "steps": 764
+  }
+ ]
+}

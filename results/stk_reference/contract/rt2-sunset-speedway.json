@@ -1,0 +1,177 @@
+{
+ "copied_from": "qilin/contract-runs, cloud machine: runs/eval/contract/rt2-sunset-speedway.json",
+ "track": "rt2-sunset-speedway",
+ "panel": "validation",
+ "offroad_seconds": null,
+ "teacher": "btr_geometry_teacher_seed831_600k.pt",
+ "road_model": [
+  "runs/road_models/contract/seed831.pt",
+  "runs/road_models/contract/seed832.pt",
+  "runs/road_models/contract/seed833.pt",
+  "runs/road_models/contract/seed834.pt"
+ ],
+ "speed": "odometry odometry_pose253_seed831.pt",
+ "mirror": true,
+ "episodes": [
+  {
+   "control": "policy",
+   "condition_id": "start00",
+   "completed": true,
+   "highest_progress": 1.0011338610024867,
+   "end_reason": "completed",
+   "steps": 753
+  },
+  {
+   "control": "policy",
+   "condition_id": "start01",
+   "completed": true,
+   "highest_progress": 1.0003387458924988,
+   "end_reason": "completed",
+   "steps": 763
+  },
+  {
+   "control": "policy",
+   "condition_id": "start02",
+   "completed": true,
+   "highest_progress": 1.0007934533369385,
+   "end_reason": "completed",
+   "steps": 759
+  },
+  {
+   "control": "policy",
+   "condition_id": "start03",
+   "completed": true,
+   "highest_progress": 1.0005093963045395,
+   "end_reason": "completed",
+   "steps": 739
+  },
+  {
+   "control": "policy",
+   "condition_id": "start04",
+   "completed": true,
+   "highest_progress": 1.0004948244566672,
+   "end_reason": "completed",
+   "steps": 776
+  },
+  {
+   "control": "policy",
+   "condition_id": "start05",
+   "completed": true,
+   "highest_progress": 1.0003529174203114,
+   "end_reason": "completed",
+   "steps": 773
+  },
+  {
+   "control": "policy",
+   "condition_id": "start06",
+   "completed": true,
+   "highest_progress": 1.000550897336886,
+   "end_reason": "completed",
+   "steps": 761
+  },
+  {
+   "control": "policy",
+   "condition_id": "start07",
+   "completed": true,
+   "highest_progress": 1.0007974359778897,
+   "end_reason": "completed",
+   "steps": 753
+  },
+  {
+   "control": "policy",
+   "condition_id": "start08",
+   "completed": true,
+   "highest_progress": 1.0002474242873582,
+   "end_reason": "completed",
+   "steps": 761
+  },
+  {
+   "control": "policy",
+   "condition_id": "start09",
+   "completed": true,
+   "highest_progress": 1.0009266391289688,
+   "end_reason": "completed",
+   "steps": 770
+  },
+  {
+   "control": "policy",
+   "condition_id": "start10",
+   "completed": true,
+   "highest_progress": 1.001106577164089,
+   "end_reason": "completed",
+   "steps": 766
+  },
+  {
+   "control": "policy",
+   "condition_id": "start11",
+   "completed": true,
+   "highest_progress": 1.0006493306031812,
+   "end_reason": "completed",
+   "steps": 760
+  },
+  {
+   "control": "policy",
+   "condition_id": "start12",
+   "completed": true,
+   "highest_progress": 1.000224574611404,
+   "end_reason": "completed",
+   "steps": 768
+  },
+  {
+   "control": "policy",
+   "condition_id": "start13",
+   "completed": true,
+   "highest_progress": 1.0011881325412788,
+   "end_reason": "completed",
+   "steps": 747
+  },
+  {
+   "control": "policy",
+   "condition_id": "start14",
+   "completed": true,
+   "highest_progress": 1.0006913355445823,
+   "end_reason": "completed",
+   "steps": 761
+  },
+  {
+   "control": "policy",
+   "condition_id": "start15",
+   "completed": true,
+   "highest_progress": 1.0001547097660979,
+   "end_reason": "completed",
+   "steps": 745
+  },
+  {
+   "control": "policy",
+   "condition_id": "start16",
+   "completed": true,
+   "highest_progress": 1.0010465303412321,
+   "end_reason": "completed",
+   "steps": 768
+  },
+  {
+   "control": "policy",
+   "condition_id": "start17",
+   "completed": true,
+   "highest_progress": 1.0001194863453575,
+   "end_reason": "completed",
+   "steps": 746
+  },
+  {
+   "control": "policy",
+   "condition_id": "start18",
+   "completed": true,
+   "highest_progress": 1.0010659639526762,
+   "end_reason": "completed",
+   "steps": 762
+  },
+  {
+   "control": "policy",
+   "condition_id": "start19",
+   "completed": true,
+   "highest_progress": 1.000391303863746,
+   "end_reason": "completed",
+   "steps": 760
+  }
+ ]
+}

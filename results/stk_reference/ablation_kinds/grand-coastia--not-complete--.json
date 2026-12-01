@@ -1,0 +1,175 @@
+{
+ "copied_from": "qilin/contract-runs, cloud machine: runs/eval/ablation_kinds/grand-coastia--not-complete--.json",
+ "track": "grand-coastia--not-complete--",
+ "panel": "validation",
+ "offroad_seconds": null,
+ "teacher": "btr_geometry_teacher_seed831_600k.pt",
+ "road_model": [
+  "runs/road_models/ablation_kinds/seed831.pt",
+  "runs/road_models/ablation_kinds/seed832.pt"
+ ],
+ "speed": "odometry odometry_pose253_seed831.pt",
+ "mirror": true,
+ "episodes": [
+  {
+   "control": "policy",
+   "condition_id": "start00",
+   "completed": false,
+   "highest_progress": 0.3121932131713505,
+   "end_reason": "stalled",
+   "steps": 409
+  },
+  {
+   "control": "policy",
+   "condition_id": "start01",
+   "completed": false,
+   "highest_progress": 0.29277073967274797,
+   "end_reason": "teleport",
+   "steps": 318
+  },
+  {
+   "control": "policy",
+   "condition_id": "start02",
+   "completed": false,
+   "highest_progress": 0.27709759383255694,
+   "end_reason": "stalled",
+   "steps": 331
+  },
+  {
+   "control": "policy",
+   "condition_id": "start03",
+   "completed": false,
+   "highest_progress": 0.28924900084123967,
+   "end_reason": "teleport",
+   "steps": 319
+  },
+  {
+   "control": "policy",
+   "condition_id": "start04",
+   "completed": false,
+   "highest_progress": 0.29661586601433976,
+   "end_reason": "teleport",
+   "steps": 331
+  },
+  {
+   "control": "policy",
+   "condition_id": "start05",
+   "completed": false,
+   "highest_progress": 0.0916984814193885,
+   "end_reason": "teleport",
+   "steps": 129
+  },
+  {
+   "control": "policy",
+   "condition_id": "start06",
+   "completed": false,
+   "highest_progress": 0.003648840172119447,
+   "end_reason": "stalled",
+   "steps": 56
+  },
+  {
+   "control": "policy",
+   "condition_id": "start07",
+   "completed": false,
+   "highest_progress": 0.09138206782106532,
+   "end_reason": "teleport",
+   "steps": 130
+  },
+  {
+   "control": "policy",
+   "condition_id": "start08",
+   "completed": false,
+   "highest_progress": 0.09065089700974018,
+   "end_reason": "teleport",
+   "steps": 121
+  },
+  {
+   "control": "policy",
+   "condition_id": "start09",
+   "completed": false,
+   "highest_progress": 0.0050828917499663165,
+   "end_reason": "stalled",
+   "steps": 57
+  },
+  {
+   "control": "policy",
+   "condition_id": "start10",
+   "completed": false,
+   "highest_progress": 0.8883328614772734,
+   "end_reason": "teleport",
+   "steps": 915
+  },
+  {
+   "control": "policy",
+   "condition_id": "start11",
+   "completed": false,
+   "highest_progress": 0.8928115998137591,
+   "end_reason": "teleport",
+   "steps": 928
+  },
+  {
+   "control": "policy",
+   "condition_id": "start12",
+   "completed": false,
+   "highest_progress": 0.8749629479292617,
+   "end_reason": "stalled",
+   "steps": 935
+  },
+  {
+   "control": "policy",
+   "condition_id": "start13",
+   "completed": false,
+   "highest_progress": 0.8881564697435078,
+   "end_reason": "teleport",
+   "steps": 943
+  },
+  {
+   "control": "policy",
+   "condition_id": "start14",
+   "completed": false,
+   "highest_progress": 0.8920875707997276,
+   "end_reason": "teleport",
+   "steps": 912
+  },
+  {
+   "control": "policy",
+   "condition_id": "start15",
+   "completed": false,
+   "highest_progress": 0.6914347465706587,
+   "end_reason": "teleport",
+   "steps": 705
+  },
+  {
+   "control": "policy",
+   "condition_id": "start16",
+   "completed": false,
+   "highest_progress": 0.6753519733532083,
+   "end_reason": "stalled",
+   "steps": 715
+  },
+  {
+   "control": "policy",
+   "condition_id": "start17",
+   "completed": false,
+   "highest_progress": 0.6898347707888124,
+   "end_reason": "teleport",
+   "steps": 711
+  },
+  {
+   "control": "policy",
+   "condition_id": "start18",
+   "completed": false,
+   "highest_progress": 0.6916350153580617,
+   "end_reason": "teleport",
+   "steps": 714
+  },
+  {
+   "control": "policy",
+   "condition_id": "start19",
+   "completed": false,
+   "highest_progress": 0.691584233981482,
+   "end_reason": "teleport",
+   "steps": 728
+  }
+ ]
+}

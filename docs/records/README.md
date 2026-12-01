@@ -1,6 +1,6 @@
 # Records
 
-One record per study done on this branch, under the contract ([../CONTRACT.md](../CONTRACT.md)). Name a record `<number>-<what it is>.md`, numbered from 1, and list it in [RESULTS.md](../RESULTS.md) section 6 with its one-line conclusion.
+One record per study done on this branch, under the contract ([../CONTRACT.md](../CONTRACT.md)). Name a record `<member>-<what it is>.md` (`qilin-contract-main-method.md`), so that two branches never pick the same name, and list it in [RESULTS.md](../RESULTS.md) section 6 with its one-line conclusion.
 
 A record says:
 

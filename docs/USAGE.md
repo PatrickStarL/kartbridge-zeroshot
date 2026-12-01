@@ -81,7 +81,17 @@ What to expect from the last two commands: the baseline pipeline completes about
 
 ## 4. The contract's dataset
 
-Collect each kind on its splits, then check it. A kind skips the logs that exist, so a collection cut off is started again with the same command. Two collections may run side by side; each simulator process holds about 2.5 GB of RAM and keeps its own game config folder.
+Train on the released collection, v1 (CONTRACT.md section 3.1): six archives, about 14.5 GB, in the Google Drive folder `kartbridge_dataset_v1` that the framework's owner shares with the team. Download the six files into one folder, in the browser one file at a time or with rclone once the folder is shared with you, then check and unpack them. Unpacking needs the `zstd` command (`sudo apt install zstd`) and about 22 GB.
+
+```bash
+rclone copy --drive-shared-with-me gdrive:kartbridge_dataset_v1 ~/kartbridge_dataset_v1 --progress
+uv run python tools/setup/unpack_dataset.py --archives ~/kartbridge_dataset_v1          # checks size and SHA-256 first
+for kind in rule own scatter karts traffic own_traffic; do
+  uv run python -m stk_algo.data.check --kind $kind --output runs/data/contract/$kind.check.json
+done
+```
+
+A new kind, or a new version of the release, is collected as follows. Collect each kind on its splits, then check it. A kind skips the logs that exist, so a collection cut off is started again with the same command. Two collections may run side by side; each simulator process holds about 2.5 GB of RAM and keeps its own game config folder.
 
 ```bash
 for kind in rule own scatter karts traffic own_traffic; do
@@ -103,7 +113,7 @@ Every command writes its checkpoint with the config inside it, and a report besi
 | Road models of a recipe, four seeds | `for seed in 831 832 833 834; do uv run python -m stk_algo.models.road_model --recipe configs/road_contract.yaml --seed $seed --output runs/road_models/contract/seed$seed.pt; done` | On a T4: from scratch on the rule's frames, about 40 minutes a seed (record 4.21); frozen DINOv2 on record 4.34's frames, 8 to 9 hours a seed |
 | The teacher | `EXTRA="--steps 600000" bash tools/run/night_run.sh btr_geometry_teacher 831 runs/teacher/seed831` | About 1.5 hours, no rendering |
 | The odometry | `uv run python -m stk_algo.models.odometry --output runs/odometry/seed831.pt`, and with `--shift` for another game | Not timed here |
-| Pixel BTR under the contract | `bash tools/run/night_run.sh btr_rgb_contract 831 runs/rl/contract_seed831`, and seed 832 | About 17 hours a seed on a T4 for 3M decisions |
+| Pixel BTR under the contract | `bash tools/run/night_run.sh btr_rgb_contract 831 runs/rl/contract_seed831`, and seed 832; the original learner: `btr_rgb_contract_original` | About 17 hours a seed on a T4 for 3M decisions |
 | The student | `MODULE=stk_algo.rl.distill CHECKPOINT=student.pt EXTRA="--teacher checkpoints/btr_geometry_teacher_seed831_600k.pt" bash tools/run/night_run.sh distill_student 831 runs/student/contract_seed831` | Not timed here; the first student was stopped at 856k of 1.5M decisions |
 | The offline testbed | `uv run python -m stk_algo.rl.offline --config configs/offline_local.yaml --seed 831 --output runs/offline/local_seed831` | About 15 minutes on 13 tracks' logs held in memory (record 4.12); not timed on the contract's logs read from disk |
 
@@ -123,6 +133,15 @@ uv run python -m stk_algo.eval.report --base contract --runs contract=runs/eval/
 ```
 
 About two to three hours for a pipeline of scratch-trained road models on a T4, more with DINOv2 road models; a pixel policy is faster. A track that crashes the simulator is listed in the folder's `failed.txt`; run the command again to retry it. The report refuses a folder that lacks a track. Once a method is frozen, score it once on the final test tracks with `--split test`.
+
+To compare with the contract's main method without training it, copy its runs from the Drive folder `kartbridge_dataset_v1/contract_runs` into `runs/`: four road models (`road_models/contract/`, 90 MB each), the evaluations (`eval/contract_2seeds` is seeds 831 and 832, the base of a two-seed ablation) and the offline regret.
+
+```bash
+for part in road_models eval studies; do rclone copy --drive-shared-with-me gdrive:kartbridge_dataset_v1/contract_runs/$part runs/$part --progress; done
+uv run python -m stk_algo.eval.report --base contract_2seeds --runs contract_2seeds=runs/eval/contract_2seeds pixel_seed831=runs/eval/pixel_contract_seed831
+```
+
+Its Mario Kart Wii starts and races are tracked in `results/mkw_reference/` (RESULTS.md section 5).
 
 Offline, before a closed loop:
 

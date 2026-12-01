@@ -8,15 +8,19 @@
 #   references             the same with driving straight and random steering: floors, not baselines.
 #   baselines              the same with BTR on pixels trained in STK only, on 3 and on 253 tracks.
 #   minimap_graph          the same and one race per track with the minimap planner, a baseline written for this game.
+#   policy                 the same with any BTR that reads pixels: MKW_CHECKPOINT, reported as tracks_$MKW_NAME.
 #   luigi                  Wii-RL's eight starts of Luigi Circuit among CPU karts.
 #   races                  the main score: a three-lap time trial per track under the game's rules (race_rescue_*),
 #                          the same with STK's strict rule (race_*), and one VS race per track for the CPU karts' times.
 #   cpu_times              VS races again where not every CPU kart finished while ours was followed.
+#   routes oracle          diagnostic, privileged: the CPU karts' route from the traced VS races, then the teacher on it.
+#   summary                every method with reports, scored as RESULTS.md section 4 reports it (report.py summary).
 # Settings, as environment variables:
 #   MKW_ROOT      the folder with dolphin0/, game/mkw.iso and the savestates (docs/MARIO_KART.md); required
 #   MKW_INSTANCE  which copy of Dolphin, dolphin<n>/, on port 26400 + n (default 0). Two lanes with different
 #                 instances may run the same stages side by side: a job one has claimed is skipped by the other.
 #   MKW_MODELS    the road models that drive: final (default), varied, dinov2, baseline or contract (models() below)
+#   MKW_CHECKPOINT, MKW_NAME   the stage policy: a checkpoint of stk_algo.rl.train and the name of its reports
 #   MKW_OUT       reports (default runs/eval/mkw); MKW_LOG, the one-line-per-job log (default $MKW_OUT/chain.log)
 # The reports are tools/mkw/drive.py's; `uv run python tools/mkw/report.py table` reads them all.
 cd "$(dirname "$0")/../.."
@@ -95,6 +99,10 @@ baselines() {   # what the team started from, zero-shot: BTR reading the frames 
   all_tracks btr3 --controller policy --checkpoint checkpoints/btr_rgb_seed831_1100k.pt             # 3 tracks
   all_tracks btr253 --controller policy --checkpoint checkpoints/btr_rgb_clean253_seed831_3000k.pt  # 253 tracks
 }
+policy() {   # any BTR that reads the frames end to end, trained in STK only
+  local checkpoint=${MKW_CHECKPOINT:?set MKW_CHECKPOINT to the policy}
+  all_tracks ${MKW_NAME:?set MKW_NAME, the name of its reports} --controller policy --checkpoint $checkpoint
+}
 minimap_graph() {   # the minimap as a one-way graph (tools/mkw/minimap.py MinimapPlanner): template matching, A*
   all_tracks minimap_graph --controller minimap_graph
   run race_rescue_minimap_graph --states TimeTrialStates --perturbations 1 --race --stall-seconds 15 --controller minimap_graph
@@ -107,7 +115,30 @@ race_rescue() {   # the main score: the game's own rules. After a fall the game 
       --road-model $(models $base)
   log "race_rescue_$base: $(uv run python tools/mkw/report.py race --report $out/race_rescue_$base.json --vs $out/vs_*.json 2>&1 | tail -1)"
 }
-vs() { run vs_$base --states VSStates --perturbations 1 --race --follow 1500 $pipe --road-model $(models $base); }
+vs() {   # traced, so that routes can build the CPU karts' route from it
+  run vs_$base --states VSStates --perturbations 1 --race --follow 1500 --trace $mkw/traces/vs_$base $pipe \
+      --road-model $(models $base)
+}
+routes() {   # the CPU karts' mean path per track, from the traces of the VS races (tools/mkw/route.py)
+  [ -d $mkw/routes ] && [ $(ls $mkw/routes/*.npz 2>/dev/null | wc -l) -ge 32 ] && return 0
+  local traces=$(ls -d $mkw/traces/vs_* 2>/dev/null | head -1)
+  [ -z "$traces" ] && { log "no traced VS races: run the stage vs first"; return 1; }
+  uv run python tools/mkw/route.py build --traces $traces --output $mkw/routes >> $out/routes.log 2>&1
+  log "routes: $(ls $mkw/routes/*.npz | wc -l) tracks from $traces"
+}
+oracle() {   # diagnostic: the teacher on the CPU karts' route with the speed in memory, an upper bound for control
+  routes || return 1
+  run oracle --states TimeTrialStates --controller oracle --teacher $teacher --routes $mkw/routes
+}
+summary() {   # every method that has reports, as RESULTS.md section 4 reports them
+  local names=""
+  for name in $base final contract varied dinov2 baseline oracle btr253 btr3 minimap_graph straight random ${MKW_NAME:-}; do
+    [ -f $out/tracks_$name.json ] || [ "$name" = oracle -a -f $out/oracle.json ] || continue
+    case " $names " in *" $name "*) ;; *) names="$names $name" ;; esac
+  done
+  uv run python tools/mkw/report.py summary --reports $out --runs $names --base $base --allow-partial \
+      --output $out/summary.json | tee $out/summary.txt
+}
 races() { race; race_rescue; vs; }
 cpu_times() {  # the VS races where not every CPU kart finished while ours was followed (a long track and our kart
                # stalled early): again, our kart standing, followed for 3000 decisions; for report.py race --vs
@@ -122,7 +153,7 @@ print(' '.join(e['savestate'] for e in es if sum(t[-1] is not None for t in e['c
 
 # Sourced by a queue script, this file only defines the stages; run directly, it runs the stages named.
 if [ "${BASH_SOURCE[0]}" = "$0" ]; then
-  [ $# -eq 0 ] && { sed -n '2,21p' "$0"; exit 1; }
+  [ $# -eq 0 ] && { sed -n '2,25p' "$0"; exit 1; }
   for stage in "$@"; do
     log "stage $stage starts (Dolphin $instance, models $base)"
     $stage

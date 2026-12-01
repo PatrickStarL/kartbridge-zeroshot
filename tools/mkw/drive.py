@@ -21,8 +21,9 @@ the race (a decision is 6 or a few 7 frames, so decisions times 0.1 s run a litt
 The controllers read only the frames, as in STK: the pipeline (road models, odometry and teacher, as
 stk_algo.pipeline.reader.Pipeline builds it), BTR on pixels, the minimap planner written for this game
 (tools/mkw/minimap.py), or the references, random steering and driving straight. Frames are shrunk from Dolphin's
-output to the road models' size with the area filter STK's frames go through. Everything here is zero-shot: nothing
-of Mario Kart Wii is used before the test (docs/MARIO_KART.md section 5).
+output to the road models' size with the area filter STK's frames go through. These are zero-shot: nothing of
+Mario Kart Wii is used before the test (docs/MARIO_KART.md section 5). The oracle, the teacher on the CPU karts'
+route read from memory, is a diagnostic upper bound and is reported apart.
 
 Dolphin runs on the Windows host of WSL (Dolphin.exe); its window opens on the desktop while it runs. Setting up
 the folder that --mkw-root names: docs/MARIO_KART.md section 3.
@@ -45,6 +46,7 @@ import cv2
 import numpy as np
 import torch
 
+from stk_algo.env.geometry import POINT_SCALE, SPEED_SCALE
 from stk_algo.eval.evaluate import PERTURBATIONS, STRAIGHT, summarize
 from stk_algo.pipeline.reader import Pipeline
 from stk_algo.rl.learner import PolicyOnly
@@ -175,6 +177,35 @@ def pixel_policy(args):
         source['history'], source['steering']
 
 
+def oracle(args, track):
+    """act(observation, state, frame) of the teacher on the CPU karts' route ahead of our kart with the speed in
+    memory (tools/mkw/route.py). Privileged at test time: a diagnostic upper bound for control, as STK's teacher on
+    the true road is, never a zero-shot result. track() names the track of the savestate being run."""
+    from tools.mkw.route import load_route, road_points
+    saved = torch.load(args.teacher, map_location='cpu', weights_only=True)
+    teacher = PolicyOnly(configure(saved['config']), saved['online'])
+    routes = {}
+
+    def act(observation, state, frame=None):
+        name = track()
+        if name not in routes:
+            routes[name] = load_route(args.routes / f'{name}.npz')
+        points = road_points(routes[name], state, args.scale, args.sign)
+        speed = state['speed'] * 60. * args.scale
+        return teacher.action(np.append(points.ravel() / POINT_SCALE, speed / SPEED_SCALE).astype(np.float32))
+    return act
+
+
+def write_trace(path, trace):
+    """Every kart's race completion and position, and our rotation, after every step of one start
+    (tools/mkw/route.py build reads the CPU karts' paths from it)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(path, race_frame=np.array([s['race_frame'] for s in trace], dtype=np.int32),
+                        completion=np.array([s['karts'] for s in trace], dtype=np.float32),
+                        position=np.array([s['kart_positions'] for s in trace], dtype=np.float32),
+                        rotation=np.array([s['rotation'] for s in trace], dtype=np.float32))
+
+
 def note_laps(state, previous, times, begin):
     """Each kart's time, s from the start of the race, at the end of each lap it has finished; linear in between."""
     now = (state['race_frame'] - begin) / 60.
@@ -186,12 +217,12 @@ def note_laps(state, previous, times, begin):
 
 
 def run_start(dolphin, savestate, perturbation, act, size, history, steering, stall_seconds, horizon, film=None,
-              race=False, follow=0):
+              race=False, follow=0, trace=None):
     """One start: the savestate, the countdown if there is one, the perturbation, then one lap or an end.
 
     With race, the episode goes on to the end of the race (three laps) instead of ending at one lap, and every
     kart's lap times are kept; with follow, the race is then run on for up to this many decisions without our input
-    until every kart has finished, for the CPU karts' times."""
+    until every kart has finished, for the CPU karts' times. With trace, a list, the race state after every step."""
     state = dolphin.load(savestate)
     accelerate = True
     frames = deque(maxlen=history)
@@ -224,6 +255,8 @@ def run_start(dolphin, savestate, perturbation, act, size, history, steering, st
         counts[choice] += 1
         state, frame = dolphin.step(steering[choice], accelerate)
         note_laps(state, previous, times, begin)
+        if trace is not None:
+            trace.append(state)
         decisions += 1
         # A fall: the game carries the kart back, its position jumps. Counted once per fall, with the progress there.
         moved, position = float(np.linalg.norm(np.array(state['position']) - position)), np.array(state['position'])
@@ -258,6 +291,8 @@ def run_start(dolphin, savestate, perturbation, act, size, history, steering, st
             break
         state, frame = dolphin.step(0., accelerate=False)
         note_laps(state, previous, times, begin)
+        if trace is not None:
+            trace.append(state)
     episode = {'savestate': Path(savestate).name, 'perturb_action': action, 'perturb_steps': steps,
                'countdown_decisions': waited, 'start_completion': start, 'steps': decisions,
                'highest_progress': float(min(best - start, 1.)), 'completed': best - start >= 1.,
@@ -280,10 +315,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--mkw-root', type=Path, required=True,
                         help="Folder with Wii-RL's dolphin0/, MarioKartSaveStates/ and game/mkw.iso (RMCP01)")
-    parser.add_argument('--controller', choices=['pipeline', 'policy', 'minimap_graph', 'random', 'straight'],
+    parser.add_argument('--controller', choices=['pipeline', 'policy', 'minimap_graph', 'random', 'straight', 'oracle'],
                         required=True,
                         help='policy: a BTR policy that reads frames end to end (--checkpoint); minimap_graph: the '
-                             'hand-written planner of tools/mkw/minimap.py, a baseline written for this game')
+                             'hand-written planner of tools/mkw/minimap.py, a baseline written for this game; oracle: '
+                             "the teacher on the CPU karts' route (--routes), privileged, a diagnostic")
     parser.add_argument('--checkpoint', type=Path, help='The policy of --controller policy (stk_algo.rl.train)')
     parser.add_argument('--teacher', type=Path, default=Path('checkpoints/btr_geometry_teacher_seed831_600k.pt'))
     parser.add_argument('--road-model', type=Path, nargs='+')
@@ -307,6 +343,10 @@ def main():
     parser.add_argument('--follow', type=int, default=0,
                         help="With --race, on each savestate's first start, run the race on for up to this many "
                              'decisions after our episode, until every CPU kart has finished')
+    parser.add_argument('--routes', type=Path, help='The oracle: the folder of routes of tools/mkw/route.py build')
+    parser.add_argument('--scale', type=float, help='The oracle: metres per game unit (default: route.SCALE)')
+    parser.add_argument('--sign', type=float, help="The oracle: +1 or -1, the side the kart's right is (route.SIGN)")
+    parser.add_argument('--trace', type=Path, help="Write every start's race state, step by step, into this folder")
     parser.add_argument('--port', type=int, default=26400)
     parser.add_argument('--instance', type=int, default=0, help='Which copy of Dolphin, dolphin<instance>/')
     parser.add_argument('--output', type=Path, required=True)
@@ -315,6 +355,16 @@ def main():
         if args.road_model is None:
             parser.error('the pipeline needs --road-model')
         act, width, height, history, steering = pipeline(args)
+    elif args.controller == 'oracle':
+        if args.routes is None:
+            parser.error('the oracle needs --routes')
+        from tools.mkw.route import SCALE, SIGN
+        args.scale = SCALE if args.scale is None else args.scale
+        args.sign = SIGN if args.sign is None else args.sign
+        current = {}
+        act = oracle(args, lambda: current['track'])
+        steering = configure(torch.load(args.teacher, map_location='cpu', weights_only=True)['config'])['source']['steering']
+        width, height, history = 140, 75, 4
     elif args.controller == 'policy':
         if args.checkpoint is None:
             parser.error('--controller policy needs --checkpoint')
@@ -349,9 +399,12 @@ def main():
                 if (savestate.name, perturbation[0]) in done:
                     continue
                 film = [] if args.film_dir else None
+                trace = [] if args.trace else None
                 first = perturbation == PERTURBATIONS[0]
+                if args.controller == 'oracle':
+                    current['track'] = savestate.stem
                 episode = run_start(dolphin, savestate, perturbation, act, (width, height), history, steering,
-                                    args.stall_seconds, args.horizon, film, args.race, args.follow * first)
+                                    args.stall_seconds, args.horizon, film, args.race, args.follow * first, trace)
                 episodes.append({'control': args.controller, **episode})
                 args.output.parent.mkdir(parents=True, exist_ok=True)
                 with partial.open('a') as stream:
@@ -359,6 +412,8 @@ def main():
                 label = savestate.stem if savestate.suffix == '.sav' else savestate.name[-3:]
                 if film:
                     write_film(args.film_dir / f'{args.output.stem}_{label}_{perturbation[0]}.mp4', film)
+                if trace:
+                    write_trace(args.trace / f'{label}_{perturbation[0]}.npz', trace)
                 print(json.dumps({key: episode[key] for key in ('savestate', 'perturb_action', 'start_completion',
                                                                 'steps', 'highest_progress', 'end_reason',
                                                                 'race_progress', 'lap_times') if key in episode}),
@@ -366,10 +421,11 @@ def main():
     finally:
         dolphin.close()
     report = {'game': f'Mario Kart Wii (RMCP01), savestates {args.states}', 'controller': args.controller,
-              'kind_of_result': 'zero-shot', 'checkpoint': args.checkpoint and args.checkpoint.name,
+              'kind_of_result': 'diagnostic' if args.controller == 'oracle' else 'zero-shot', 'checkpoint': args.checkpoint and args.checkpoint.name,
               'teacher': args.teacher.name, 'road_model': [p.name for p in args.road_model or []],
               'mirror': args.mirror, 'speed': f'odometry {args.odometry.name}' if args.odometry else args.speed,
               'stall_seconds': args.stall_seconds, 'race': args.race,
+              'oracle': {'scale': args.scale, 'sign': args.sign} if args.controller == 'oracle' else None,
               'minutes': round((time.time() - began) / 60, 1),
               'summary': {args.controller: summarize(episodes, args.controller)}, 'episodes': episodes}
     args.output.parent.mkdir(parents=True, exist_ok=True)

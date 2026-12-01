@@ -1,0 +1,14 @@
+# Ablation of the kinds of frames: the contract's main method (configs/road_contract.yaml) on the three kinds the
+# baseline used (rule, own, scatter), without the karts, the steering delays and the opponents. Everything else as the
+# main method, all five augmentations included. Two seeds (831, 832), compared with the main method's seeds 831 and 832.
+road_model:
+  data:
+    - {kind: rule, split: train}
+    - {kind: own, split: train}
+    - {kind: scatter, split: train}
+  heldout: unseen_builtin
+  augment: [mirror, shift_zoom, color_mix, vehicle, console_hud]
+  encoder: dinov2_vits14
+  input_scale: 2.0
+  epochs: 8
+  frames_on_disk: true

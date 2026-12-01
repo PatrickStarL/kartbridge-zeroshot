@@ -78,3 +78,12 @@ def test_every_checkpoint_a_collector_drives_with_is_tracked():
     for collector in DATASET['collectors'].values():
         for path in collector['road_models'] + [collector['teacher']] + [collector.get('odometry', collector['teacher'])]:
             assert (ROOT / path).is_file(), path
+
+
+def test_every_kind_of_the_contract_is_released_as_one_pinned_archive():
+    release = DATASET['release']
+    kinds = [kind for kind, spec in DATASET['kinds'].items() if not spec.get('reference_only')]
+    assert sorted(release['archives']) == sorted(kinds)
+    for kind, pin in release['archives'].items():
+        assert pin['file'] == f'contract_{release["version"]}_{kind}.tar.zst'
+        assert pin['bytes'] > 0 and len(pin['sha256']) == 64 and int(pin['sha256'], 16) >= 0, kind

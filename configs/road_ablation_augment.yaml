@@ -1,0 +1,17 @@
+# Ablation of the augmentations: the contract's main method (configs/road_contract.yaml) with mirror and colour mix
+# only, the two that the baseline and record 4.21 used. Everything else as the main method. Two seeds (831, 832),
+# compared with the main method's seeds 831 and 832.
+road_model:
+  data:
+    - {kind: rule, split: train}
+    - {kind: own, split: train}
+    - {kind: scatter, split: train}
+    - {kind: karts, split: train}
+    - {kind: traffic, split: train}
+    - {kind: own_traffic, split: train}
+  heldout: unseen_builtin
+  augment: [mirror, color_mix]
+  encoder: dinov2_vits14
+  input_scale: 2.0
+  epochs: 8
+  frames_on_disk: true
