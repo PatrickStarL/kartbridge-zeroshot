@@ -12,7 +12,6 @@
 | [docs/METHODS.md](docs/METHODS.md) | The methods kept: the pipeline of road models and a teacher, pixel BTR, the student, the offline testbed |
 | [docs/RESULTS.md](docs/RESULTS.md) | What has been measured, with intervals, in the contract or as a reference |
 | [docs/MARIO_KART.md](docs/MARIO_KART.md) | Zero-shot scoring in Mario Kart Wii |
-| [CLAUDE.md](CLAUDE.md) | Instructions for coding agents working in this repository |
 
 ```bash
 uv sync --locked && uv run python tools/setup/fetch_assets.py && uv run pytest
@@ -83,3 +82,7 @@ checkpoint 为 `baseline_rgb/ckpt/policy.pt`（7.8 MB，seed 831、1.1M 步）�
 | 更多留出赛道与种子 | 目前仅 1 条留出赛道、1 个种子 |
 | 分割器 | 在 STK 真值标签上微调小分割模型（如 SegFormer-B0），强外观增强；建议用 BTR 的三条训练赛道生成标签，留出 snowtuxpeak（待确认） |
 | 零样本迁移 | 在 Dolphin 环境接入深度/分割观测，实测 STK 到马里奥赛车 |
+
+## License
+
+The code of this repository is under the MIT licence ([LICENSE](LICENSE)). The code, models, games and data it uses or downloads keep their own licences: [THIRD_PARTY.md](THIRD_PARTY.md).

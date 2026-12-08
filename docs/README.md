@@ -18,7 +18,7 @@ The exploration that led here is on the branch `qilin/algo-generalization`: 39 r
 
 ## How the documents are written
 
-- **Current state** (CONTRACT, USAGE, METHODS, RESULTS, MARIO_KART, the READMEs, CLAUDE.md): edited in place. When something changes, replace the sentence that says it instead of adding one after it.
+- **Current state** (CONTRACT, USAGE, METHODS, RESULTS, MARIO_KART, the READMEs): edited in place. When something changes, replace the sentence that says it instead of adding one after it.
 - **Records** (`records/`): one study, one file, frozen once written; a later study that overturns it adds one status line at its top naming the new record. A record says what was asked, what was done, what came out, the commands, and what limits it.
 - **Log** (RUN_LOG): newest first, one section per day, one or two lines per event.
 - Each number has one home: a measurement in its record (or in RESULTS.md for the results copied from the exploration branch), its one-line conclusion in RESULTS.md. Other places name the record or the section.
@@ -30,7 +30,6 @@ The exploration that led here is on the branch `qilin/algo-generalization`: 39 r
 | Document | Budget, characters |
 |---|---|
 | `README.md` (the framework's section) | 4,000 |
-| `CLAUDE.md` | 16,000 |
 | `docs/README.md` | 7,000 |
 | `docs/README_zh.md` | 4,000 |
 | `docs/CONTRACT.md` | 26,000 |
