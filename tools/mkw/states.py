@@ -104,20 +104,33 @@ def main():
     parser.add_argument('--port', type=int, default=26400)
     parser.add_argument('--tracks', nargs='+', help='Names from COURSES and LOCKED; default: all 32')
     parser.add_argument('--mode', choices=['time_trial', 'vs'], default='time_trial')
+    parser.add_argument('--no-menu-state', action='store_true',
+                        help='Walk the menus from the start for every track, in a Dolphin of its own, instead of '
+                             'saving the course select once: a native Linux build of the fork does not write a '
+                             'savestate asked for in the menus')
     args = parser.parse_args()
     out = args.mkw_root / {'time_trial': 'TimeTrialStates', 'vs': 'VSStates'}[args.mode]
     karts = 1 if args.mode == 'time_trial' else 12
     out.mkdir(exist_ok=True)
-    dolphin = Dolphin(args.mkw_root, args.mkw_root / 'game' / 'mkw.iso', args.port, args.instance)
+    start = lambda: Dolphin(args.mkw_root, args.mkw_root / 'game' / 'mkw.iso', args.port, args.instance)
+    dolphin = start()
     try:
         to_course_select(dolphin, args.mode)
         menu = out / 'course_select.sav'
-        dolphin.save(menu)
+        if not args.no_menu_state:
+            dolphin.save(menu)
         tracks = [(*entry, False) for entry in COURSES] + [(0, 0, 0, course, name, True) for course, name in LOCKED]
+        first = True
         for column, row, place, course, name, locked in tracks:
             if args.tracks and name not in args.tracks:
                 continue
-            dolphin.load(menu)
+            if not args.no_menu_state:
+                dolphin.load(menu)
+            elif not first:
+                dolphin.close()
+                dolphin = start()
+                to_course_select(dolphin, args.mode)
+            first = False
             dolphin.press({}, 1, 30)
             state, frame = to_countdown(dolphin, column, row, place, args.mode, course if locked else None)
             cv2.imwrite(str(out / f'{name}.jpg'), cv2.cvtColor(frame, cv2.COLOR_RGB2BGR))

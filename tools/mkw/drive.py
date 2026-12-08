@@ -26,7 +26,8 @@ Mario Kart Wii is used before the test (docs/MARIO_KART.md section 5). The oracl
 route read from memory, is a diagnostic upper bound and is reported apart.
 
 Dolphin runs on the Windows host of WSL (Dolphin.exe); its window opens on the desktop while it runs. Setting up
-the folder that --mkw-root names: docs/MARIO_KART.md section 3.
+the folder that --mkw-root names: docs/MARIO_KART.md section 3. On plain Linux, a native build of the same fork
+runs instead (dolphin-emu in that folder, its settings in User/ beside it) on the display that DISPLAY names.
 
 uv run python tools/mkw/drive.py --mkw-root $MKW_ROOT --states TimeTrialStates --controller pipeline \
     --teacher checkpoints/btr_geometry_teacher_seed831_600k.pt --road-model checkpoints/road_varied253_dinov2_seed83{1,2,3,4}.pt \
@@ -59,15 +60,21 @@ TAIL_DECISIONS = 100     # the race state of this many last decisions is kept wi
 # Race stages of Wii-RL's memory map: the race runs in RACING and ends in FINISHED.
 RACING, FINISHED = 2, 4
 SCRIPT = Path(__file__).with_name('dolphin_script.py')
+# Under WSL, Dolphin.exe runs on the Windows host. On plain Linux, a native build of the same fork runs instead.
+WSL = shutil.which('wslpath') is not None
 
 
-def windows_path(path):
+def dolphin_path(path):
+    """A path as Dolphin sees it: the Windows form under WSL, the absolute path itself on Linux."""
+    if not WSL:
+        return str(Path(path).resolve())
     return subprocess.run(['wslpath', '-w', str(Path(path).resolve())], capture_output=True, text=True,
                           check=True).stdout.strip()
 
 
 class Dolphin:
-    """One Dolphin.exe on the Windows host, driven over TCP by tools/mkw/dolphin_script.py.
+    """One Dolphin driven over TCP by tools/mkw/dolphin_script.py: Dolphin.exe on the Windows host under WSL, or a
+    native build (dolphin-emu, with User/ as its settings folder) on Linux.
 
     `instance` picks the copy of Dolphin, root/dolphin<instance>/ (Wii-RL's layout), so that two can run at once,
     each with its own settings, script and port; make another copy by copying dolphin0/.
@@ -82,8 +89,10 @@ class Dolphin:
         (folder / 'kartbridge_dolphin.json').write_text(json.dumps({'host': '127.0.0.1', 'port': port}))
         self.error_file = folder / 'kartbridge_dolphin_error.txt'
         self.error_file.unlink(missing_ok=True)
-        command = [str(folder / 'Dolphin.exe'), '--no-python-subinterpreters',
-                   '--script', windows_path(folder / 'kartbridge_dolphin.py'), '--batch', f'--exec={windows_path(iso)}']
+        command = ([str(folder / 'Dolphin.exe')] if WSL else
+                   [str(folder / 'dolphin-emu'), '--user', str((folder / 'User').resolve())])
+        command += ['--no-python-subinterpreters', '--script', dolphin_path(folder / 'kartbridge_dolphin.py'),
+                    '--batch', f'--exec={dolphin_path(iso)}']
         self.process = subprocess.Popen(command, cwd=folder, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
             self.connection, _ = self.server.accept()
@@ -113,10 +122,23 @@ class Dolphin:
         return np.frombuffer(payload, np.uint8).reshape(state['height'], state['width'], 3)
 
     def load(self, path):
-        return self._ask({'cmd': 'load', 'path': windows_path(path)})[0]
+        return self._ask({'cmd': 'load', 'path': dolphin_path(path)})[0]
 
-    def save(self, path):
-        return self._ask({'cmd': 'save', 'path': windows_path(path)})[0]
+    def save(self, path, timeout=60.):
+        """Save a savestate and wait until it is on disk. Dolphin writes it in the background, through a temporary
+        file, and only while the emulation runs on: a Dolphin ended at once leaves only the temporary file, and one
+        that waits for the driver never finishes it. So the game runs on, with nothing pressed, until the file is
+        written; the state saved is the one at the request."""
+        path = Path(path)
+        before = path.stat().st_mtime_ns if path.exists() else None
+        state = self._ask({'cmd': 'save', 'path': dolphin_path(path)})[0]
+        deadline = time.time() + timeout
+        while not (path.exists() and path.stat().st_mtime_ns != before and path.stat().st_size > 0
+                   and not list(path.parent.glob(path.name + '*.tmp'))):
+            if time.time() > deadline:
+                raise RuntimeError(f'Dolphin did not write {path} within {timeout} s')
+            self._ask({'cmd': 'press', 'buttons': {}, 'frames': 2, 'release': 0})
+        return state
 
     def step(self, stick, accelerate=True, frames=FRAMES_PER_DECISION):
         state, payload = self._ask({'cmd': 'step', 'stick': stick, 'a': accelerate, 'frames': frames})
@@ -138,8 +160,11 @@ class Dolphin:
             self.connection.sendall(b'{"cmd": "quit"}\n')
         except (AttributeError, OSError):
             pass
-        # The interop process does not take Dolphin with it; end this Dolphin only.
-        if self.pid is not None:
+        # The interop process does not take Dolphin with it; end this Dolphin only. On Linux the process started here
+        # is Dolphin itself.
+        if not WSL:
+            self.process.kill()
+        elif self.pid is not None:
             subprocess.run(['taskkill.exe', '/F', '/PID', str(self.pid)], capture_output=True)
         self.process.wait(timeout=30)
         self.server.close()

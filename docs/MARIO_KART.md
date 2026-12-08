@@ -28,7 +28,7 @@ The emulator waits while the driver decides, so a slow model costs time and not 
 
 ## 2. What you need
 
-- Windows 10 or 11 with WSL2, and this repository in WSL with `uv sync --locked` done. This is the only setup we ran. Dolphin on Linux was not tried: Wii-RL ships a Windows build, and savestates may not load in another build.
+- Windows 10 or 11 with WSL2, and this repository in WSL with `uv sync --locked` done. This is the setup the scores come from. Plain Linux works with a native build of the fork (end of section 3); Wii-RL's Windows build under Wine did not.
 - The game image of the European version, **RMCP01**, MD5 `e7b1ff1fabb0789482ce2cb0661d986e`. It is not in the repository and must not be put there (`.gitignore` blocks `*.iso`). The memory addresses are for this version only.
 - About 10 GB on a Windows drive: 4.4 GB for the image, 2.5 GB for the savestates, about 1 MB per filmed start.
 - A GPU helps but is not needed. Each driver process takes about 1.6 GB of RAM.
@@ -64,6 +64,8 @@ uv run python tools/mkw/states.py --mkw-root $MKW_ROOT --instance 1 --port 26401
 ```
 
 Each track prints `saved` or why it was not, and leaves a picture of its start beside the savestate. **Look at the 32 pictures**: the script checks the course id, the number of karts and the item setting in memory, and a picture is the only check that the menus went where they should.
+
+**Plain Linux.** When `wslpath` is missing, `drive.py` starts a native build of Felk's fork instead; its build and savestates are in [team/qingyang/mkw_linux.md](team/qingyang/mkw_linux.md). Its scores are not mixed with the Windows ones.
 
 ## 4. The stages
 
