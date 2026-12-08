@@ -10,7 +10,7 @@ Under the contract, only the main method and its kinds ablation have been traine
 
 **Done** on the cloud machine ([RUN_LOG.md](RUN_LOG.md)): the main method (`configs/road_contract.yaml`, [METHODS.md](METHODS.md); `runs/queue/contract_main.sh`), four seeds, the 30 unseen tracks with both off-road rules, the test tracks once and the offline regret, with Mario Kart Wii on the development machine (record [qilin-contract-main-method](records/qilin-contract-main-method.md)); the kinds ablation (`configs/road_ablation_kinds.yaml`), two seeds, main score only, against the main method's seeds 831 and 832 (`runs/queue/contract_ablations.sh`; record [qilin-contract-ablation-kinds](records/qilin-contract-ablation-kinds.md)). Their road models, reports and logs: the team's Drive folder `kartbridge_dataset_v1/contract_runs`.
 
-**Handed to the team, in this order** (the cloud machine stops on 11-30). Each keeps the contract exactly: the 253 tracks, the release v1 where it reads frames, the declared augmentations, the dataset's karts, delays and opponents, two seeds, the same scoring.
+**Handed to the team, in this order.** Each keeps the contract exactly: the 253 tracks, the release v1 where it reads frames, the declared augmentations, the dataset's karts, delays and opponents, two seeds, the same scoring.
 
 | Order | Task | Config and command | Seeds | Cost | Compare with |
 |---|---|---|---|---|---|
@@ -120,6 +120,7 @@ New studies on this branch are written as records in [records/](records/README.m
 |---|---|
 | [qilin-contract-main-method](records/qilin-contract-main-method.md) | The contract's main method on the 30 unseen tracks, the test tracks and Mario Kart Wii: no difference from the baseline or the final four that the intervals resolve; 21 to 25 more Mario Kart Wii starts finish a lap than with the minimap planner or pixel BTR |
 | [qilin-contract-ablation-kinds](records/qilin-contract-ablation-kinds.md) | The main method on the baseline's three kinds, two seeds: no difference from the main method that the intervals resolve |
+| [qingyang-track-erasure-offline](records/qingyang-track-erasure-offline.md) | Track erasure, offline, 3 seeds: no arm agrees with the rule more than its control (-0.9 to -8.0 points) |
 
 [4.19]: https://github.com/PatrickStarL/kartBridge/blob/qilin/algo-generalization/docs/records/4.19-teacher-student.md
 [4.21]: https://github.com/PatrickStarL/kartBridge/blob/qilin/algo-generalization/docs/records/4.21-offline-regret.md

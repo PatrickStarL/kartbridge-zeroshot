@@ -1,0 +1,8 @@
+{
+  "checkpoint": "runs/offline/contract_track_detach_seed831/policy.pt",
+  "kind": "rule",
+  "tracks": 253,
+  "frames": 50600,
+  "every": 4,
+  "linear_identity": 0.6542279057897404
+}

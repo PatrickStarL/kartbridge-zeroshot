@@ -1,0 +1,8 @@
+{
+  "checkpoint": "runs/offline/contract_erase_none_seed833/policy.pt",
+  "kind": "rule",
+  "tracks": 253,
+  "frames": 50600,
+  "every": 4,
+  "linear_identity": 0.6568895675437701
+}
