@@ -1,0 +1,175 @@
+{
+ "copied_from": "jianuo/contract-rows: runs/eval/jianuo_dinov2_depth_anything_2s/bebelious-circuit-1.json",
+ "track": "bebelious-circuit-1",
+ "panel": "validation",
+ "offroad_seconds": 2.0,
+ "teacher": "btr_geometry_teacher_seed831_600k.pt",
+ "road_model": [
+  "jianuo_dinov2_depth_anything/seed831.pt",
+  "jianuo_dinov2_depth_anything/seed832.pt"
+ ],
+ "speed": "odometry odometry_pose253_seed831.pt",
+ "mirror": true,
+ "episodes": [
+  {
+   "control": "policy",
+   "condition_id": "start00",
+   "completed": true,
+   "highest_progress": 1.0010219690529363,
+   "end_reason": "completed",
+   "steps": 297
+  },
+  {
+   "control": "policy",
+   "condition_id": "start01",
+   "completed": true,
+   "highest_progress": 1.000250365885441,
+   "end_reason": "completed",
+   "steps": 294
+  },
+  {
+   "control": "policy",
+   "condition_id": "start02",
+   "completed": true,
+   "highest_progress": 1.00209679150847,
+   "end_reason": "completed",
+   "steps": 295
+  },
+  {
+   "control": "policy",
+   "condition_id": "start03",
+   "completed": true,
+   "highest_progress": 1.0001544319287947,
+   "end_reason": "completed",
+   "steps": 295
+  },
+  {
+   "control": "policy",
+   "condition_id": "start04",
+   "completed": true,
+   "highest_progress": 1.0013920129698881,
+   "end_reason": "completed",
+   "steps": 295
+  },
+  {
+   "control": "policy",
+   "condition_id": "start05",
+   "completed": true,
+   "highest_progress": 1.001025763014665,
+   "end_reason": "completed",
+   "steps": 291
+  },
+  {
+   "control": "policy",
+   "condition_id": "start06",
+   "completed": true,
+   "highest_progress": 1.000737827417819,
+   "end_reason": "completed",
+   "steps": 289
+  },
+  {
+   "control": "policy",
+   "condition_id": "start07",
+   "completed": true,
+   "highest_progress": 1.0028415845882548,
+   "end_reason": "completed",
+   "steps": 291
+  },
+  {
+   "control": "policy",
+   "condition_id": "start08",
+   "completed": true,
+   "highest_progress": 1.0005134422975823,
+   "end_reason": "completed",
+   "steps": 290
+  },
+  {
+   "control": "policy",
+   "condition_id": "start09",
+   "completed": true,
+   "highest_progress": 1.0028699519473496,
+   "end_reason": "completed",
+   "steps": 291
+  },
+  {
+   "control": "policy",
+   "condition_id": "start10",
+   "completed": true,
+   "highest_progress": 1.002671846320971,
+   "end_reason": "completed",
+   "steps": 291
+  },
+  {
+   "control": "policy",
+   "condition_id": "start11",
+   "completed": true,
+   "highest_progress": 1.0008737629743574,
+   "end_reason": "completed",
+   "steps": 289
+  },
+  {
+   "control": "policy",
+   "condition_id": "start12",
+   "completed": true,
+   "highest_progress": 1.0011848031294925,
+   "end_reason": "completed",
+   "steps": 290
+  },
+  {
+   "control": "policy",
+   "condition_id": "start13",
+   "completed": true,
+   "highest_progress": 1.0018892247035114,
+   "end_reason": "completed",
+   "steps": 292
+  },
+  {
+   "control": "policy",
+   "condition_id": "start14",
+   "completed": true,
+   "highest_progress": 1.0023761286809658,
+   "end_reason": "completed",
+   "steps": 290
+  },
+  {
+   "control": "policy",
+   "condition_id": "start15",
+   "completed": true,
+   "highest_progress": 1.0022565509446366,
+   "end_reason": "completed",
+   "steps": 290
+  },
+  {
+   "control": "policy",
+   "condition_id": "start16",
+   "completed": true,
+   "highest_progress": 1.0033465891494637,
+   "end_reason": "completed",
+   "steps": 291
+  },
+  {
+   "control": "policy",
+   "condition_id": "start17",
+   "completed": true,
+   "highest_progress": 1.002885809370105,
+   "end_reason": "completed",
+   "steps": 291
+  },
+  {
+   "control": "policy",
+   "condition_id": "start18",
+   "completed": true,
+   "highest_progress": 1.000095593168726,
+   "end_reason": "completed",
+   "steps": 290
+  },
+  {
+   "control": "policy",
+   "condition_id": "start19",
+   "completed": true,
+   "highest_progress": 1.0032626604179333,
+   "end_reason": "completed",
+   "steps": 290
+  }
+ ]
+}

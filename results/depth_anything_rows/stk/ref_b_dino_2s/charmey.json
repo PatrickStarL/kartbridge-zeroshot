@@ -1,0 +1,175 @@
+{
+ "copied_from": "jianuo/contract-rows: runs/eval/ref_b_dino_2s/charmey.json",
+ "track": "charmey",
+ "panel": "validation",
+ "offroad_seconds": 2.0,
+ "teacher": "btr_geometry_teacher_seed831_600k.pt",
+ "road_model": [
+  "ref_b_dino/seed831.pt",
+  "ref_b_dino/seed832.pt"
+ ],
+ "speed": "odometry odometry_pose253_seed831.pt",
+ "mirror": true,
+ "episodes": [
+  {
+   "control": "policy",
+   "condition_id": "start00",
+   "completed": true,
+   "highest_progress": 1.0002407660203165,
+   "end_reason": "completed",
+   "steps": 1454
+  },
+  {
+   "control": "policy",
+   "condition_id": "start01",
+   "completed": true,
+   "highest_progress": 1.0002780503513091,
+   "end_reason": "completed",
+   "steps": 1453
+  },
+  {
+   "control": "policy",
+   "condition_id": "start02",
+   "completed": true,
+   "highest_progress": 1.0003116553075357,
+   "end_reason": "completed",
+   "steps": 1454
+  },
+  {
+   "control": "policy",
+   "condition_id": "start03",
+   "completed": true,
+   "highest_progress": 1.0004959429251428,
+   "end_reason": "completed",
+   "steps": 1454
+  },
+  {
+   "control": "policy",
+   "condition_id": "start04",
+   "completed": true,
+   "highest_progress": 1.0002415141598542,
+   "end_reason": "completed",
+   "steps": 1455
+  },
+  {
+   "control": "policy",
+   "condition_id": "start05",
+   "completed": true,
+   "highest_progress": 1.000576042913873,
+   "end_reason": "completed",
+   "steps": 1450
+  },
+  {
+   "control": "policy",
+   "condition_id": "start06",
+   "completed": true,
+   "highest_progress": 1.0005361339622068,
+   "end_reason": "completed",
+   "steps": 1450
+  },
+  {
+   "control": "policy",
+   "condition_id": "start07",
+   "completed": true,
+   "highest_progress": 1.0003708564475746,
+   "end_reason": "completed",
+   "steps": 1450
+  },
+  {
+   "control": "policy",
+   "condition_id": "start08",
+   "completed": true,
+   "highest_progress": 1.0003537473548967,
+   "end_reason": "completed",
+   "steps": 1451
+  },
+  {
+   "control": "policy",
+   "condition_id": "start09",
+   "completed": true,
+   "highest_progress": 1.0005829110801077,
+   "end_reason": "completed",
+   "steps": 1449
+  },
+  {
+   "control": "policy",
+   "condition_id": "start10",
+   "completed": true,
+   "highest_progress": 1.0011851756715016,
+   "end_reason": "completed",
+   "steps": 1449
+  },
+  {
+   "control": "policy",
+   "condition_id": "start11",
+   "completed": true,
+   "highest_progress": 1.0000742007245127,
+   "end_reason": "completed",
+   "steps": 1446
+  },
+  {
+   "control": "policy",
+   "condition_id": "start12",
+   "completed": true,
+   "highest_progress": 1.00104984826749,
+   "end_reason": "completed",
+   "steps": 1448
+  },
+  {
+   "control": "policy",
+   "condition_id": "start13",
+   "completed": true,
+   "highest_progress": 1.00069542636055,
+   "end_reason": "completed",
+   "steps": 1451
+  },
+  {
+   "control": "policy",
+   "condition_id": "start14",
+   "completed": true,
+   "highest_progress": 1.0003981819375267,
+   "end_reason": "completed",
+   "steps": 1450
+  },
+  {
+   "control": "policy",
+   "condition_id": "start15",
+   "completed": true,
+   "highest_progress": 1.0000979694855197,
+   "end_reason": "completed",
+   "steps": 1451
+  },
+  {
+   "control": "policy",
+   "condition_id": "start16",
+   "completed": true,
+   "highest_progress": 1.000133193366645,
+   "end_reason": "completed",
+   "steps": 1449
+  },
+  {
+   "control": "policy",
+   "condition_id": "start17",
+   "completed": true,
+   "highest_progress": 1.0003008256811303,
+   "end_reason": "completed",
+   "steps": 1451
+  },
+  {
+   "control": "policy",
+   "condition_id": "start18",
+   "completed": true,
+   "highest_progress": 1.0003651902104298,
+   "end_reason": "completed",
+   "steps": 1451
+  },
+  {
+   "control": "policy",
+   "condition_id": "start19",
+   "completed": true,
+   "highest_progress": 1.0005187427841322,
+   "end_reason": "completed",
+   "steps": 1450
+  }
+ ]
+}

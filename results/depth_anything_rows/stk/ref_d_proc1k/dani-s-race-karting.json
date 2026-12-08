@@ -1,0 +1,175 @@
+{
+ "copied_from": "jianuo/contract-rows: runs/eval/ref_d_proc1k/dani-s-race-karting.json",
+ "track": "dani-s-race-karting",
+ "panel": "validation",
+ "offroad_seconds": null,
+ "teacher": "btr_geometry_teacher_seed831_600k.pt",
+ "road_model": [
+  "ref_d_proc1k/seed831.pt",
+  "ref_d_proc1k/seed832.pt"
+ ],
+ "speed": "odometry odometry_pose253_seed831.pt",
+ "mirror": true,
+ "episodes": [
+  {
+   "control": "policy",
+   "condition_id": "start00",
+   "completed": false,
+   "highest_progress": 0.9858625988948455,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start01",
+   "completed": false,
+   "highest_progress": 0.9801162028325491,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start02",
+   "completed": false,
+   "highest_progress": 0.9797637394692505,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start03",
+   "completed": false,
+   "highest_progress": 0.986613263487407,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start04",
+   "completed": false,
+   "highest_progress": 0.9810687732945798,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start05",
+   "completed": false,
+   "highest_progress": 0.9854317234856229,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start06",
+   "completed": false,
+   "highest_progress": 0.9805470629801442,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start07",
+   "completed": false,
+   "highest_progress": 0.9852072862725991,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start08",
+   "completed": false,
+   "highest_progress": 0.986176230468701,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start09",
+   "completed": false,
+   "highest_progress": 0.9864243166296225,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start10",
+   "completed": false,
+   "highest_progress": 0.9834407940789336,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start11",
+   "completed": false,
+   "highest_progress": 0.9884646699904592,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start12",
+   "completed": false,
+   "highest_progress": 0.987923381053495,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start13",
+   "completed": false,
+   "highest_progress": 0.986863692820905,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start14",
+   "completed": false,
+   "highest_progress": 0.9879254518895616,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start15",
+   "completed": false,
+   "highest_progress": 0.9839753735070362,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start16",
+   "completed": false,
+   "highest_progress": 0.9831093774746502,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start17",
+   "completed": false,
+   "highest_progress": 0.9881679053763786,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start18",
+   "completed": false,
+   "highest_progress": 0.9866708289551264,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start19",
+   "completed": false,
+   "highest_progress": 0.9759051872952526,
+   "end_reason": "time_limit",
+   "steps": 3000
+  }
+ ]
+}

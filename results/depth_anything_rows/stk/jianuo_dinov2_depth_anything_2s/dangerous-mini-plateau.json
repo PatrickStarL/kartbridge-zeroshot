@@ -1,0 +1,175 @@
+{
+ "copied_from": "jianuo/contract-rows: runs/eval/jianuo_dinov2_depth_anything_2s/dangerous-mini-plateau.json",
+ "track": "dangerous-mini-plateau",
+ "panel": "validation",
+ "offroad_seconds": 2.0,
+ "teacher": "btr_geometry_teacher_seed831_600k.pt",
+ "road_model": [
+  "jianuo_dinov2_depth_anything/seed831.pt",
+  "jianuo_dinov2_depth_anything/seed832.pt"
+ ],
+ "speed": "odometry odometry_pose253_seed831.pt",
+ "mirror": true,
+ "episodes": [
+  {
+   "control": "policy",
+   "condition_id": "start00",
+   "completed": false,
+   "highest_progress": 0.03924626453951627,
+   "end_reason": "offroad",
+   "steps": 25
+  },
+  {
+   "control": "policy",
+   "condition_id": "start01",
+   "completed": false,
+   "highest_progress": 0.039979732714234134,
+   "end_reason": "offroad",
+   "steps": 24
+  },
+  {
+   "control": "policy",
+   "condition_id": "start02",
+   "completed": false,
+   "highest_progress": 0.06655228469860891,
+   "end_reason": "offroad",
+   "steps": 28
+  },
+  {
+   "control": "policy",
+   "condition_id": "start03",
+   "completed": false,
+   "highest_progress": 0.04802978002201664,
+   "end_reason": "offroad",
+   "steps": 26
+  },
+  {
+   "control": "policy",
+   "condition_id": "start04",
+   "completed": false,
+   "highest_progress": 0.05038159988338481,
+   "end_reason": "offroad",
+   "steps": 30
+  },
+  {
+   "control": "policy",
+   "condition_id": "start05",
+   "completed": false,
+   "highest_progress": 0.2608688123820055,
+   "end_reason": "offroad",
+   "steps": 55
+  },
+  {
+   "control": "policy",
+   "condition_id": "start06",
+   "completed": false,
+   "highest_progress": 0.2182527814198659,
+   "end_reason": "offroad",
+   "steps": 59
+  },
+  {
+   "control": "policy",
+   "condition_id": "start07",
+   "completed": false,
+   "highest_progress": 0.07054724227350082,
+   "end_reason": "offroad",
+   "steps": 29
+  },
+  {
+   "control": "policy",
+   "condition_id": "start08",
+   "completed": false,
+   "highest_progress": 0.21839327015534082,
+   "end_reason": "offroad",
+   "steps": 81
+  },
+  {
+   "control": "policy",
+   "condition_id": "start09",
+   "completed": false,
+   "highest_progress": 0.18848482809380088,
+   "end_reason": "offroad",
+   "steps": 84
+  },
+  {
+   "control": "policy",
+   "condition_id": "start10",
+   "completed": false,
+   "highest_progress": 0.03109005357972275,
+   "end_reason": "offroad",
+   "steps": 54
+  },
+  {
+   "control": "policy",
+   "condition_id": "start11",
+   "completed": false,
+   "highest_progress": 0.11173233545877245,
+   "end_reason": "offroad",
+   "steps": 27
+  },
+  {
+   "control": "policy",
+   "condition_id": "start12",
+   "completed": false,
+   "highest_progress": 0.10727008473037279,
+   "end_reason": "offroad",
+   "steps": 51
+  },
+  {
+   "control": "policy",
+   "condition_id": "start13",
+   "completed": false,
+   "highest_progress": 0.1118110434301733,
+   "end_reason": "offroad",
+   "steps": 29
+  },
+  {
+   "control": "policy",
+   "condition_id": "start14",
+   "completed": false,
+   "highest_progress": 0.12896241732154073,
+   "end_reason": "offroad",
+   "steps": 42
+  },
+  {
+   "control": "policy",
+   "condition_id": "start15",
+   "completed": false,
+   "highest_progress": 0.06038083645520026,
+   "end_reason": "offroad",
+   "steps": 24
+  },
+  {
+   "control": "policy",
+   "condition_id": "start16",
+   "completed": false,
+   "highest_progress": 0.055446526840713856,
+   "end_reason": "offroad",
+   "steps": 24
+  },
+  {
+   "control": "policy",
+   "condition_id": "start17",
+   "completed": false,
+   "highest_progress": 0.33774929319377944,
+   "end_reason": "offroad",
+   "steps": 80
+  },
+  {
+   "control": "policy",
+   "condition_id": "start18",
+   "completed": false,
+   "highest_progress": 0.3154914562443061,
+   "end_reason": "offroad",
+   "steps": 119
+  },
+  {
+   "control": "policy",
+   "condition_id": "start19",
+   "completed": false,
+   "highest_progress": 0.0991086673131733,
+   "end_reason": "offroad",
+   "steps": 27
+  }
+ ]
+}
