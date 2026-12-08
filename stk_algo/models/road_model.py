@@ -23,6 +23,7 @@ from ..data.augment import Augmentations, mirror
 from ..data.logs import load_logs, split
 from ..env.geometry import AIM_INDEX, LOOKAHEADS, POINT_SCALE, steering_action
 from ..runtime import load_config
+from .derived import build as build_derived
 from .network import ImpalaCNNBlock
 
 BATCH_SIZE = 64
@@ -85,6 +86,8 @@ class RoadNet(nn.Module):
         if network.get('keypoints') or network.get('paths') or network.get('pool', 'max') != 'max':
             raise ValueError('this road model uses keypoints, paths or attention pooling, which are not kept here')
         self.input_scale = network.get('input_scale', 1.0)
+        if config['source'].get('derived') and network.get('encoder') == 'dinov2_vits14':
+            raise ValueError('a derived channel is read by the convolutional trunk, not by a frozen DINOv2')
         norm = torch.nn.utils.parametrizations.spectral_norm
         size = network['model_size']
         depths = [in_channels, 16 * size, 32 * size, 32 * size]
@@ -121,7 +124,11 @@ class RoadPolicy:
     def __init__(self, config, weights):
         self.steering = config['source']['steering']
         self.device = config['network']['device']
-        self.network = RoadNet(config, 3 * config['source']['history']).to(self.device)
+        self.derived = build_derived(config['source'].get('derived'), self.device)
+        channels = 3 * config['source']['history']
+        if self.derived is not None:
+            channels = self.derived.width(channels)
+        self.network = RoadNet(config, channels).to(self.device)
         load_weights(self.network, weights)
         self.network.eval()
         # Only used for inference: spectral normalization's weights are computed once here instead of at every call.
@@ -135,6 +142,8 @@ class RoadPolicy:
         tensor = torch.as_tensor(observation, device=self.device)
         if tensor.ndim == 3:
             tensor = tensor.unsqueeze(0)
+        if self.derived is not None:
+            tensor = self.derived(tensor)
         return self.network(tensor).cpu().numpy()
 
     def points(self, observation):
@@ -160,12 +169,19 @@ def errors(predicted, truth, steering):
 
 
 @torch.inference_mode()
-def score(network, frames, points, on_road, rows, steering, device, batch_size=256):
-    """Lateral error of the predicted aim point and agreement of the resulting steering action, on the given rows."""
+def score(network, frames, points, on_road, rows, steering, device, batch_size=256, derived=None, folds=None):
+    """Lateral error of the predicted aim point and agreement of the resulting steering action, on the given rows.
+    `folds` (per frame row) gives a cross-fitted derived channel the fold model of each row."""
     network.eval()
     rows = torch.arange(len(frames))[rows]
-    predicted = torch.cat([network(frames[rows[i:i + batch_size]].to(device))
-                           for i in range(0, len(rows), batch_size)])
+
+    def read(chunk):
+        batch = frames[chunk].to(device)
+        if derived is None:
+            return batch
+        return derived(batch, None if folds is None else folds[chunk].to(device))
+
+    predicted = torch.cat([network(read(rows[i:i + batch_size])) for i in range(0, len(rows), batch_size)])
     predicted = (predicted * POINT_SCALE).cpu().numpy()
     truth = points[rows].numpy()
     keep = on_road[rows].numpy()
@@ -173,8 +189,9 @@ def score(network, frames, points, on_road, rows, steering, device, batch_size=2
             'on_road_frames': errors(predicted[keep], truth[keep], steering)}
 
 
-def fit(config, frames, points, train_rows, augment, epochs, seed):
-    """Train a road model on the given rows with the contract's augmentations named in `augment`."""
+def fit(config, frames, points, train_rows, augment, epochs, seed, derived=None, folds=None):
+    """Train a road model on the given rows with the contract's augmentations named in `augment`. `folds` (per frame
+    row) gives a cross-fitted derived channel the fold model that never saw the row's track."""
     device = config['network']['device']
     torch.manual_seed(seed)
     generator = torch.Generator(device=device).manual_seed(seed)
@@ -182,7 +199,8 @@ def fit(config, frames, points, train_rows, augment, epochs, seed):
     rng = np.random.default_rng(seed)
     height, width = frames.shape[-2:]
     augmentations = Augmentations(augment, rng, height, width, device)
-    network = RoadNet(config, frames.shape[1]).to(device)
+    channels = frames.shape[1] if derived is None else derived.width(frames.shape[1])
+    network = RoadNet(config, channels).to(device)
     optimizer = torch.optim.Adam([weight for weight in network.parameters() if weight.requires_grad], lr=3e-4)
     index = torch.cat([torch.arange(rows.start, rows.stop) for rows in train_rows])
     # About one frame in 80,000 on the add-on tracks has a label that is not finite, and one such row is
@@ -199,6 +217,9 @@ def fit(config, frames, points, train_rows, augment, epochs, seed):
             if augmentations.mirror:
                 batch_frames, targets = mirror(batch_frames, targets, generator)
             batch_frames = augmentations(batch_frames, generator)
+            if derived is not None:
+                # After the augmentations: the planes are a reading of the frames the network sees.
+                batch_frames = derived(batch_frames, None if folds is None else folds[batch].to(device))
             loss = nn.functional.smooth_l1_loss(network(batch_frames), targets / POINT_SCALE)
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
@@ -260,7 +281,10 @@ def main():
     config['network']['input_scale'] = recipe.get('input_scale', 1.0)
     if recipe['encoder'] == 'dinov2_vits14':
         config['network']['encoder'] = 'dinov2_vits14'
+    if recipe.get('derived'):
+        config['source']['derived'] = recipe['derived']
     device = config['network']['device']
+    derived = build_derived(recipe.get('derived'), device, cross_fit=True)
     steering = config['source']['steering']
     paths = training_logs(recipe, args.root, args.tracks)
     heldout = {f'heldout/{track}': log_path('rule', track, args.root)
@@ -270,15 +294,30 @@ def main():
     # The checkpoint's config says the frame size it reads: the closed loop renders frames of that size.
     config['source']['height'], config['source']['width'] = frames.shape[-2:]
     train_rows = [split(rows[name])[0] for name in paths]
-    network, grad_steps = fit(config, frames, points, train_rows, recipe['augment'], recipe['epochs'], args.seed)
+    # Cross-fitted planes: each training log through the fold model that held its track out; the heldout tracks,
+    # like the closed loop, through the model that saw every training track.
+    folds = None
+    if derived is not None and derived.folds:
+        folds = torch.full((len(frames),), -1, dtype=torch.int8)
+        for name in paths:
+            folds[rows[name]] = derived.fold(name.split('/', 1)[1])
+        # A track no fold held out was left out of the segmenter's training altogether, so the full model never saw
+        # it either.
+        through_full = [name for name in paths if derived.fold(name.split('/', 1)[1]) < 0]
+        print(f'cross-fitted masks: {len(paths) - len(through_full)} of {len(paths)} logs through a fold model; '
+              f'through the full model: {sorted({name.split("/", 1)[1] for name in through_full})}', flush=True)
+    network, grad_steps = fit(config, frames, points, train_rows, recipe['augment'], recipe['epochs'], args.seed,
+                              derived, folds)
 
     validation = torch.cat([torch.arange(part.start, part.stop) for part in (split(rows[name])[1] for name in paths)])
     train_frames = sum(part.stop - part.start for part in train_rows)
     report = {
         'recipe': {'file': args.recipe.name, **recipe}, 'seed': args.seed, 'train_logs': len(paths),
         'train_frames': train_frames,
-        'train_tracks_validation': score(network, frames, points, on_road, validation, steering, device),
-        'heldout': {name.removeprefix('heldout/'): score(network, frames, points, on_road, rows[name], steering, device)
+        'train_tracks_validation': score(network, frames, points, on_road, validation, steering, device,
+                                         derived=derived, folds=folds),
+        'heldout': {name.removeprefix('heldout/'): score(network, frames, points, on_road, rows[name], steering, device,
+                                                         derived=derived)
                     for name in heldout},
     }
     save(args.output, config, network, report['recipe'], train_frames, grad_steps)

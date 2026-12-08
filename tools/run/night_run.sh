@@ -6,12 +6,15 @@
 # The run's log (train.log) and the record of its restarts (resumes.log) are kept in its output folder.
 # usage: bash tools/run/night_run.sh <config name without .yaml> <seed> <output folder>
 #   e.g. bash tools/run/night_run.sh btr_rgb_contract 831 runs/rl/contract_seed831
+# Another interpreter: PYTHON=.venv/bin/python bash tools/run/night_run.sh ...
 # A distillation run: MODULE=stk_algo.rl.distill CHECKPOINT=student.pt EXTRA="--teacher <policy>" bash tools/run/night_run.sh ...
 export PATH=$HOME/.local/bin:$PATH
 cd "$(dirname "$0")/../.."
 name=$1; seed=$2; out=$3; log=$out/train.log; resumes=$out/resumes.log
 module=${MODULE:-stk_algo.rl.train}; checkpoint=${CHECKPOINT:-policy.pt}
-run="uv run python -m $module --config configs/$name.yaml --seed $seed --output $out $EXTRA"
+# PYTHON overrides the interpreter, e.g. PYTHON=.venv/bin/python where uv's sync would undo a patched package.
+python=${PYTHON:-uv run python}
+run="$python -m $module --config configs/$name.yaml --seed $seed --output $out $EXTRA"
 mkdir -p $out
 ( while sleep 3600; do cp $out/$checkpoint $out/${checkpoint%.pt}_$(date +%H%M).pt; done ) &
 copies=$!

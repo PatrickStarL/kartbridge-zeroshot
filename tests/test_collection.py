@@ -18,7 +18,7 @@ class Log(dict):
 
 
 def log_of(kind, **changes):
-    source = {'width': FRAME['width'], 'height': FRAME['height']}
+    source = {'width': FRAME['width'], 'height': FRAME['height'], 'seg': True}
     log = Log(new_log(kind['frames'], source), refused_starts=0, track_length=1000.)
     log['kart'][:] = 'tux' if kind['karts'] is None else DATASET['karts'][kind['karts']][0]
     log['opponents'][:] = kind['opponents']

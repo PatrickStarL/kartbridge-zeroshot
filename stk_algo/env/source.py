@@ -253,6 +253,31 @@ class SourceEnv(gym.Env):
         return cv2.resize(self.rgb, (self.config['width'], self.config['height']),
                           interpolation=cv2.INTER_AREA).transpose(2, 0, 1).copy()
 
+    def camera_frame(self):
+        """The depth buffer and the camera's view and projection matrices of the frame last read.
+
+        The depth is STK's own buffer; the camera needs the pystk2 patch (pystk_cpp/state.cpp, PyPlayer::update).
+        Without it the game exposes no camera, and a collection that writes masks stops here instead of writing masks
+        from a projection it made up.
+        """
+        render = self.race.render_data[0]
+        depth = getattr(render, 'depth', None)
+        players = getattr(self.world, 'players', None)
+        if depth is None or not players:
+            raise RuntimeError('no depth buffer or camera: the pystk2 camera patch is needed for mask labels')
+        camera = players[0].camera
+        return (np.asarray(depth, dtype=np.float64), np.asarray(camera.view, dtype=np.float64),
+                np.asarray(camera.projection, dtype=np.float64))
+
+    def seg_segments(self):
+        """The centerline segments of the track being raced, read once per track."""
+        if getattr(self, '_segments_track', None) != self.race.config.track:
+            from .seg_labels import segments
+            self.track.update()
+            self._segments = segments(self.track)
+            self._segments_track = self.race.config.track
+        return self._segments
+
     def _advance(self, control):
         """One simulator step while the kart is being placed; a kart that STK's AI drives takes no control."""
         return self.race.step() if self.controller == 'ai' else self.race.step(control)

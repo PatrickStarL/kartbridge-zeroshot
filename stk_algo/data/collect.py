@@ -13,11 +13,13 @@ import os
 from pathlib import Path
 import zlib
 
+import cv2
 import numpy as np
 
 from ..contract import ROOT, karts, load, log_path, tracks as split_tracks
 from ..env.geometry import LOOKAHEADS, centerline, road_ahead
 from ..env.pursuit import pursuit
+from ..env.seg_labels import CLASSES as SEG_CLASSES, holds_road, labelled, near
 from ..env.source import PLACEMENT_DRAWS, PLACEMENT_HOP, PlacementError, SourceEnv
 from ..runtime import load_config
 from .logs import COMPLETED, FAILED, REWARD_PARTS, TIME_LIMIT
@@ -45,9 +47,14 @@ def rule_action(env, info):
     return pursuit(env, info, 8. + .3 * abs(info['speed']), 2.5)[0]
 
 
+# How far from the kart the centerline segments that can hold a visible pixel are searched for the mask labels: the
+# same 250 m experiments/segmentation collected its masks with, so that the two collections label alike.
+SEGMENT_RADIUS_M = 250.
+
+
 def new_log(steps, source):
-    """The arrays of a log of `steps` rows."""
-    return {'frame': np.zeros((steps, 3, source['height'], source['width']), dtype=np.uint8),
+    """The arrays of a log of `steps` rows; `seg` only when the kind collects the masks (source.seg)."""
+    log = {'frame': np.zeros((steps, 3, source['height'], source['width']), dtype=np.uint8),
             'points': np.zeros((steps, len(LOOKAHEADS), 2), dtype=np.float32),
             'episode': np.zeros(steps, dtype=np.int32), 'on_road': np.zeros(steps, dtype=bool),
             'lap_fraction': np.zeros(steps, dtype=np.float32), 'action': np.zeros(steps, dtype=np.int64),
@@ -59,6 +66,10 @@ def new_log(steps, source):
             'action_delay': np.zeros(steps, dtype=np.int8), 'opponents': np.zeros(steps, dtype=np.int8),
             # What a banana left on the kart (BOMB, ANVIL, PARACHUTE or NOTHING): such frames show it.
             'attachment': np.zeros(steps, dtype='<U16')}
+    if source.get('seg'):
+        # The masks of stk_algo.env.seg_labels: one plane per class, in its order, 255 where the class holds.
+        log['seg'] = np.zeros((steps, len(SEG_CLASSES), source['height'], source['width']), dtype=np.uint8)
+    return log
 
 
 def record_frame(log, row, env, observation, info, episode):
@@ -70,6 +81,21 @@ def record_frame(log, row, env, observation, info, episode):
     log['lap_fraction'][row] = info['raw_distance'] / env.track_length % 1
     for key in ('position', 'front', 'speed', 'kart', 'action_delay', 'opponents', 'attachment'):
         log[key][row] = info[key]
+    if 'seg' in log:
+        # Every kart of the race, the one being driven first; the depth and the camera are of this frame.
+        depth, view, projection = env.camera_frame()
+        starts, ends, widths = env.seg_segments()
+        karts_now = env.world.karts
+        masks = labelled(depth, view, projection,
+                         near(starts, ends, widths, karts_now[0].location, SEGMENT_RADIUS_M), karts_now)
+        height, width = log['seg'].shape[-2:]
+        if masks.shape[-2:] != (height, width):
+            # Area averaging, as experiments/segmentation shrank its masks: a pixel on an edge holds the share of
+            # each class that covers it, not one class of the two.
+            masks = np.stack([np.round(cv2.resize(plane.astype(np.float32) / 255, (width, height),
+                                                 interpolation=cv2.INTER_AREA) * 255).astype(np.uint8)
+                              for plane in masks])
+        log['seg'][row] = masks
 
 
 def record_step(log, row, action, info):
@@ -203,6 +229,9 @@ def main():
     parser.add_argument('--width', type=int,
                         help="Frame width, for a reference recipe at another size; default: the dataset's")
     parser.add_argument('--height', type=int, help="Frame height; default: the dataset's")
+    parser.add_argument('--seg', action='store_true',
+                        help='Write the four mask planes of stk_algo.env.seg_labels beside the frames; needs the '
+                             'pystk2 camera patch, which this machine has or the collection stops at the first frame')
     args = parser.parse_args()
     dataset = load('dataset')
     kind = dataset['kinds'][args.kind]
@@ -224,6 +253,8 @@ def main():
     source['karts'] = karts(kind['karts'])
     source['action_delay'] = kind['action_delays']
     source['opponents'] = kind['opponents']
+    # A kind of dataset.json may ask for the masks; the flag turns them on for a kind that does not, a check.
+    source['seg'] = bool(args.seg or kind.get('seg'))
     drive = None
     if kind['driver'] not in ('rule', 'scatter'):
         drive = pipeline_driver(dataset['collectors'][kind['driver']])
@@ -254,6 +285,10 @@ def main():
             print(f'{track}: {frames} frames, {int(data["episode"].max()) + 1} episodes, '
                   f'{data["on_road"].mean():.1%} on road, share per lap quarter {np.round(quarters, 2).tolist()}, '
                   f'{data["refused_starts"]} starts refused', flush=True)
+            if 'seg' in data and not holds_road(float((data['seg'][:, 0].astype(np.float32) / 255).mean()),
+                                               float(data['on_road'].mean())):
+                print(f'{track}: the depth buffer holds no road under the kart, so these masks contradict the '
+                      f'frames; a segmenter leaves the track out (seg_labels.holds_road)', flush=True)
     finally:
         env.close()
 

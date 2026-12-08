@@ -13,6 +13,18 @@
    "own_traffic": {"file": "contract_v1_own_traffic.tar.zst", "bytes": 2125874112, "sha256": "84e9f15f7ff354ed8e9c5dd62b907675a20f77d8e6c6f58bbe159c18d03a555d"}
   }
  },
+ "release_v2": {
+  "about": "The same six kinds collected again with their masks (docs/CONTRACT.md section 3.1) on 2026-11-29 and 2026-11-30 and checked with stk_algo.data.check, each kind packed with its check report as one tar archive compressed with zstd by tools/setup/pack_dataset.py. tools/setup/unpack_dataset.py checks an archive's size and hash and unpacks it into root. v1 has no masks; the rows of results/mask_row train on v2. unpack_dataset.py --release v2 unpacks it.",
+  "version": "v2",
+  "archives": {
+   "rule": {"file": "contract_v2_rule.tar.zst", "bytes": 4649614608, "sha256": "d7017d6b7491bb2a9b7d32b5ba4bb42ee19375a7b2d2099723d937d90d494500"},
+   "own": {"file": "contract_v2_own.tar.zst", "bytes": 2332930411, "sha256": "58fb73f016d5ec57faf3fb9552dd0e5e7c6b57fcd5c5480448b69d69b574fc08"},
+   "scatter": {"file": "contract_v2_scatter.tar.zst", "bytes": 1058462237, "sha256": "7aa630c9898c86226c442b2f076163860ab5f5d4a1eceec325c9339c1f2d1a9e"},
+   "karts": {"file": "contract_v2_karts.tar.zst", "bytes": 2075361642, "sha256": "10692c43fdee84785f66cc7ed92225b9cce28b9901767355e15853bc9a6d1728"},
+   "traffic": {"file": "contract_v2_traffic.tar.zst", "bytes": 2103004201, "sha256": "264cb706d241a31c0507dc2a8393e40cec88d54a0108554a3ee0acdbeb365bc8"},
+   "own_traffic": {"file": "contract_v2_own_traffic.tar.zst", "bytes": 2113792166, "sha256": "46e09c991abf574a261a109c0a2cbb320172289efd8eb2640949ec443bdddf3c"}
+  }
+ },
  "asset_root": "runs/data/physics/stk-1.5",
  "environment_config": "configs/btr_rgb.yaml",
  "seed": 831,
@@ -38,12 +50,12 @@
   }
  },
  "kinds": {
-  "rule": {"about": "Pure pursuit on the true road with random steering bursts, starts spread over the lap.", "splits": ["train", "unseen"], "frames": 800, "driver": "rule", "karts": null, "action_delays": [0], "opponents": 0},
-  "own": {"about": "The pipeline rule_only_four drives, with the same bursts: the states a pipeline reaches (the road model's DAgger data).", "splits": ["train", "unseen"], "frames": 400, "driver": "rule_only_four", "karts": null, "action_delays": [0], "opponents": 0},
-  "scatter": {"about": "The kart put down again and again off the line, turned and moving, then 10 decisions of pure pursuit.", "splits": ["train"], "frames": 200, "driver": "scatter", "karts": null, "action_delays": [0], "opponents": 0},
-  "karts": {"about": "As rule, with one of the training karts and an action delay of 0 to 2 decisions per episode; the odometry's labels.", "splits": ["train"], "frames": 400, "driver": "rule", "karts": "training", "action_delays": [0, 1, 2], "opponents": 0},
-  "traffic": {"about": "As karts, with 4 AI opponents kept on the road ahead.", "splits": ["train"], "frames": 400, "driver": "rule", "karts": "training", "action_delays": [0, 1, 2], "opponents": 4},
-  "own_traffic": {"about": "As traffic, driven by the pipeline dinov2_three_kinds_four.", "splits": ["train"], "frames": 400, "driver": "dinov2_three_kinds_four", "karts": "training", "action_delays": [0, 1, 2], "opponents": 4},
+  "rule": {"about": "Pure pursuit on the true road with random steering bursts, starts spread over the lap.", "splits": ["train", "unseen"], "frames": 800, "driver": "rule", "karts": null, "action_delays": [0], "opponents": 0, "seg": true},
+  "own": {"about": "The pipeline rule_only_four drives, with the same bursts: the states a pipeline reaches (the road model's DAgger data).", "splits": ["train", "unseen"], "frames": 400, "driver": "rule_only_four", "karts": null, "action_delays": [0], "opponents": 0, "seg": true},
+  "scatter": {"about": "The kart put down again and again off the line, turned and moving, then 10 decisions of pure pursuit.", "splits": ["train"], "frames": 200, "driver": "scatter", "karts": null, "action_delays": [0], "opponents": 0, "seg": true},
+  "karts": {"about": "As rule, with one of the training karts and an action delay of 0 to 2 decisions per episode; the odometry's labels.", "splits": ["train"], "frames": 400, "driver": "rule", "karts": "training", "action_delays": [0, 1, 2], "opponents": 0, "seg": true},
+  "traffic": {"about": "As karts, with 4 AI opponents kept on the road ahead.", "splits": ["train"], "frames": 400, "driver": "rule", "karts": "training", "action_delays": [0, 1, 2], "opponents": 4, "seg": true},
+  "own_traffic": {"about": "As traffic, driven by the pipeline dinov2_three_kinds_four.", "splits": ["train"], "frames": 400, "driver": "dinov2_three_kinds_four", "karts": "training", "action_delays": [0, 1, 2], "opponents": 4, "seg": true},
   "traffic_extra": {"about": "Not in the contract: traffic on the 113 reference-only tracks, to reproduce records 4.29 and 4.34.", "reference_only": true, "splits": ["extra_reference_only"], "frames": 400, "driver": "rule", "karts": "training", "action_delays": [0, 1, 2], "opponents": 4},
   "scatter_extra": {"about": "Not in the contract: scatter with the training karts and delays on the 113 reference-only tracks, to reproduce records 4.29 and 4.34.", "reference_only": true, "splits": ["extra_reference_only"], "frames": 200, "driver": "scatter", "karts": "training", "action_delays": [0, 1, 2], "opponents": 0}
  },

@@ -1,0 +1,16 @@
+# The control of configs/road_mask.yaml: the same recipe without the segmenter's masks. The reader is the convolutional
+# trunk from scratch on the four RGB frames alone, on the six kinds, with the five augmentations and the same epochs, so
+# that the two differ only in the derived channel.
+road_model:
+  data:
+    - {kind: rule, split: train}
+    - {kind: own, split: train}
+    - {kind: scatter, split: train}
+    - {kind: karts, split: train}
+    - {kind: traffic, split: train}
+    - {kind: own_traffic, split: train}
+  heldout: unseen_builtin
+  augment: [mirror, shift_zoom, color_mix, vehicle, console_hud]
+  encoder: scratch
+  epochs: 8
+  frames_on_disk: true

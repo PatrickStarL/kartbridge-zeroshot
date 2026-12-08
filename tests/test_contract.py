@@ -74,6 +74,19 @@ def test_each_online_condition_weighs_as_many_frames_as_its_kinds_have_and_drive
         assert resolved['karts'] == (None if condition['karts'] is None else DATASET['karts'][condition['karts']])
 
 
+def test_every_kind_of_the_contract_collects_the_masks_a_reader_may_take():
+    # The labels of stk_algo.env.seg_labels, one plane per class: the contract asks for them in every kind, and the
+    # derived channel a reader takes has as many planes as there are classes.
+    from stk_algo.env.seg_labels import CLASSES
+    from stk_algo.models.derived import CHANNELS
+    assert CLASSES == ('track', 'self', 'other', 'sky')
+    assert CHANNELS['masks'] == len(CLASSES)
+    for name, kind in DATASET['kinds'].items():
+        if kind.get('reference_only'):
+            continue
+        assert kind.get('seg') is True, name
+
+
 def test_every_checkpoint_a_collector_drives_with_is_tracked():
     for collector in DATASET['collectors'].values():
         for path in collector['road_models'] + [collector['teacher']] + [collector.get('odometry', collector['teacher'])]:
@@ -81,9 +94,11 @@ def test_every_checkpoint_a_collector_drives_with_is_tracked():
 
 
 def test_every_kind_of_the_contract_is_released_as_one_pinned_archive():
-    release = DATASET['release']
     kinds = [kind for kind, spec in DATASET['kinds'].items() if not spec.get('reference_only')]
-    assert sorted(release['archives']) == sorted(kinds)
-    for kind, pin in release['archives'].items():
-        assert pin['file'] == f'contract_{release["version"]}_{kind}.tar.zst'
-        assert pin['bytes'] > 0 and len(pin['sha256']) == 64 and int(pin['sha256'], 16) >= 0, kind
+    for key, version in (('release', 'v1'), ('release_v2', 'v2')):
+        release = DATASET[key]
+        assert release['version'] == version
+        assert sorted(release['archives']) == sorted(kinds)
+        for kind, pin in release['archives'].items():
+            assert pin['file'] == f'contract_{version}_{kind}.tar.zst'
+            assert pin['bytes'] > 0 and len(pin['sha256']) == 64 and int(pin['sha256'], 16) >= 0, kind

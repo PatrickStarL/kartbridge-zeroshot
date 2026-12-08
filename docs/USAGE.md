@@ -81,17 +81,17 @@ What to expect from the last two commands: the baseline pipeline completes about
 
 ## 4. The contract's dataset
 
-Train on the released collection, v1 (CONTRACT.md section 3.1): six archives, about 14.5 GB, in the Google Drive folder `kartbridge_dataset_v1` that the framework's owner shares with the team. Download the six files into one folder, in the browser one file at a time or with rclone once the folder is shared with you, then check and unpack them. Unpacking needs the `zstd` command (`sudo apt install zstd`) and about 22 GB.
+Train on the released collection, v1 (CONTRACT.md section 3.1): six archives, about 14.5 GB, in the Google Drive folder `kartbridge_dataset_v1` that the framework's owner shares with the team. Download the six files into one folder, then check and unpack them. Unpacking needs the `zstd` command (`sudo apt install zstd`) and about 22 GB. For v2, the kinds with masks: `--release v2`, checked without `--without-masks`.
 
 ```bash
 rclone copy --drive-shared-with-me gdrive:kartbridge_dataset_v1 ~/kartbridge_dataset_v1 --progress
 uv run python tools/setup/unpack_dataset.py --archives ~/kartbridge_dataset_v1          # checks size and SHA-256 first
 for kind in rule own scatter karts traffic own_traffic; do
-  uv run python -m stk_algo.data.check --kind $kind --output runs/data/contract/$kind.check.json
+  uv run python -m stk_algo.data.check --kind $kind --without-masks --output runs/data/contract/$kind.check.json
 done
 ```
 
-A new kind, or a new version of the release, is collected as follows. Collect each kind on its splits, then check it. A kind skips the logs that exist, so a collection cut off is started again with the same command. Two collections may run side by side; each simulator process holds about 2.5 GB of RAM and keeps its own game config folder.
+A new kind, or a new version of the release, is collected as follows, then packed by `tools/setup/pack_dataset.py`. Collect each kind on its splits, then check it. A kind skips the logs that exist, so a collection cut off is started again with the same command. Two collections may run side by side; each simulator holds 2.5 GB of RAM and its own game config folder.
 
 ```bash
 for kind in rule own scatter karts traffic own_traffic; do
@@ -100,7 +100,7 @@ for kind in rule own scatter karts traffic own_traffic; do
 done
 ```
 
-The six kinds are about 690,000 frames, about 22 GB on disk, uncompressed so that training reads frames in place. The kinds `own` and `own_traffic` are driven by the pipelines of `dataset.json`'s `collectors`, which load four road models each; `own_traffic` downloads DINOv2 through `torch.hub` on first use. Keep the dataset on a machine with room: on WSL the disk file grows with every write and shrinks only when compacted from Windows.
+The six kinds are about 690,000 frames, 48 GB on disk with masks, 22 GB without, uncompressed so that training reads frames in place. The kinds `own` and `own_traffic` are driven by the pipelines of `dataset.json`'s `collectors`, which load four road models each; `own_traffic` downloads DINOv2 through `torch.hub` on first use. Keep it on a machine with room: on WSL the disk file grows with every write.
 
 The reference recipes need their own frames: `fetch_addons.py --reference-only`, then the kinds `traffic_extra` and `scatter_extra`. The final four also need every kind collected at 280x150 into a folder of its own (`--width 280 --height 150 --root runs/data/contract_280x150`), read with `--root` by the recipe and `stk_algo.data.check`.
 

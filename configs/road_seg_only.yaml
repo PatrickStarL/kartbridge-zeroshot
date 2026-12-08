@@ -1,0 +1,18 @@
+# The masks alone: configs/road_mask.yaml without the RGB frames beside the planes (`rgb: false`). The reader sees the
+# frames only through our frozen segmenter, so whatever it reads is what the segmenter reads; on another game's frames
+# its RGB is out of distribution, its masks may not be. Cross-fitted as configs/road_mask.yaml; 16 input channels.
+road_model:
+  data:
+    - {kind: rule, split: train}
+    - {kind: own, split: train}
+    - {kind: scatter, split: train}
+    - {kind: karts, split: train}
+    - {kind: traffic, split: train}
+    - {kind: own_traffic, split: train}
+  heldout: unseen_builtin
+  # The augmentations work on the RGB frames before the segmenter reads them, as in configs/road_mask.yaml.
+  augment: [mirror, shift_zoom, color_mix, vehicle, console_hud]
+  encoder: scratch
+  derived: {kind: masks, checkpoint: runs/seg/segformer_full.pt, cross_fit: runs/seg/folds.json, rgb: false}
+  epochs: 8
+  frames_on_disk: true

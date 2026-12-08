@@ -25,10 +25,12 @@ from pathlib import Path
 
 import numpy as np
 import torch
+from torch import nn
 
 from ..contract import ROOT, load, tracks as split_tracks
 from ..data.logs import VALIDATION_SHARE, stack_rows
 from ..env.geometry import POINT_SCALE, SPEED_SCALE
+from ..models.derived import build as build_derived
 from ..models.road_model import RoadNet, load_weights
 from ..rl.distill import StudentNet
 from ..rl.learner import PolicyOnly
@@ -101,8 +103,16 @@ def load_model(path, device):
         network = StudentNet(config)
         network.load_state_dict(saved['student'])
     else:
-        network = RoadNet(config, 3 * config['source']['history'])
+        channels = 3 * config['source']['history']
+        # A road model that reads a derived channel gets its planes as in the closed loop (RoadPolicy): the frozen
+        # model that saw every training track computes them from the frames, and no fold model is loaded.
+        derived = build_derived(config['source'].get('derived'), device)
+        if derived is not None:
+            channels = derived.width(channels)
+        network = RoadNet(config, channels)
         load_weights(network, saved['road_model'])
+        if derived is not None:
+            network = nn.Sequential(derived, network)
     return network.to(device).eval(), 'student' in saved
 
 

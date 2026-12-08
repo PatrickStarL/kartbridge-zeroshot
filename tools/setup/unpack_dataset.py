@@ -4,6 +4,7 @@
 Download the archives of the release first (docs/USAGE.md section 4); unpacking needs the `zstd` command.
 uv run python tools/setup/unpack_dataset.py --archives ~/Downloads/kartbridge_dataset_v1
 uv run python tools/setup/unpack_dataset.py --archives <folder> --kinds rule own      # some kinds only
+uv run python tools/setup/unpack_dataset.py --release v2 --archives ~/Downloads/kartbridge_dataset_v2   # with masks
 """
 import argparse
 import hashlib
@@ -29,9 +30,11 @@ def main():
     parser.add_argument('--archives', type=Path, required=True, help='The folder the archives were downloaded to')
     parser.add_argument('--kinds', nargs='+', help='Kinds to unpack; all six by default')
     parser.add_argument('--root', type=Path, help="Where to unpack; the dataset's root by default")
+    parser.add_argument('--release', choices=('v1', 'v2'), default='v1',
+                        help='v1, the contract release (default), or v2, the same kinds collected again with masks')
     args = parser.parse_args()
     dataset = load('dataset')
-    release = dataset['release']
+    release = dataset['release'] if args.release == 'v1' else dataset['release_v2']
     root = args.root or ROOT / dataset['root']
     root.mkdir(parents=True, exist_ok=True)
     for kind in args.kinds or list(release['archives']):
@@ -49,7 +52,8 @@ def main():
             members.extractall(root, filter='data')
         if decompress.wait() != 0:
             raise SystemExit(f'{archive}: zstd failed')
-    print('Now check each kind: uv run python -m stk_algo.data.check --kind <kind>')
+    masks = '' if args.release == 'v2' else ' --without-masks'
+    print(f'Now check each kind: uv run python -m stk_algo.data.check --kind <kind>{masks} --output <report>')
 
 
 if __name__ == '__main__':

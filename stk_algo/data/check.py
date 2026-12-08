@@ -16,6 +16,7 @@ import numpy as np
 
 from ..contract import karts, load, log_path, tracks
 from ..env.geometry import LOOKAHEADS
+from ..env.seg_labels import CLASSES as SEG_CLASSES
 
 # The arrays every log of stk_algo.data.collect holds, and what reads them: the road models (frame, points, episode,
 # on_road), the offline testbed (action, reward_parts, ended, valid, track_length), the odometry (position, front,
@@ -23,12 +24,15 @@ from ..env.geometry import LOOKAHEADS
 ARRAYS = ('frame', 'points', 'episode', 'on_road', 'lap_fraction', 'action', 'reward_parts', 'ended', 'valid',
           'position', 'front', 'speed', 'kart', 'action_delay', 'opponents', 'attachment', 'refused_starts',
           'track_length')
+# The masks are in a log only when its kind collects them (`seg: true` in dataset.json).
+SEG = 'seg'
 
 
 def check_log(data, kind, frame):
     """The rules one log breaks (a list of sentences, empty when it passes) and its coverage."""
     broken = []
-    missing = [name for name in ARRAYS if name not in data.files]
+    expected = list(ARRAYS) + ([SEG] if kind.get('seg') else [])
+    missing = [name for name in expected if name not in data.files]
     if missing:
         return [f'arrays missing: {missing}'], {}
     rows = len(data['episode'])
@@ -45,6 +49,15 @@ def check_log(data, kind, frame):
         broken.append(f'action delays outside the kind: {sorted(set(data["action_delay"].tolist()))}')
     if set(data['opponents'].tolist()) != {kind['opponents']}:
         broken.append(f'opponents {sorted(set(data["opponents"].tolist()))}, the kind has {kind["opponents"]}')
+    if SEG in data.files:
+        planes = data[SEG]
+        if planes.shape[1:] != (len(SEG_CLASSES), frame['height'], frame['width']):
+            broken.append(f'masks of {planes.shape[1:]}, the dataset has '
+                          f'({len(SEG_CLASSES)}, {frame["height"]}, {frame["width"]})')
+        elif int(planes.sum(1).max()) > 255 + len(SEG_CLASSES):
+            # The planes are the share of each class at a pixel: they add up to the frame or to less, never past it
+            # (the background is no plane). One rounding step per plane is allowed.
+            broken.append(f'mask planes add up to {int(planes.sum(0).max())} at one pixel')
     quarters = np.bincount((data['lap_fraction'] * 4).astype(int) % 4, minlength=4) / max(rows, 1)
     coverage = {'frames': rows, 'on_road_share': float(data['on_road'].mean()),
                 'lap_quarter_shares': np.round(quarters, 3).tolist(),
@@ -62,9 +75,13 @@ def main():
     parser.add_argument('--width', type=int, help='The frame width of a reference collection at another size')
     parser.add_argument('--height', type=int, help='Its frame height')
     parser.add_argument('--output', type=Path, required=True, help='The report, as JSON')
+    parser.add_argument('--without-masks', action='store_true',
+                        help='Logs of release v1, collected before the kinds held masks: do not ask for them')
     args = parser.parse_args()
     dataset = load('dataset')
     kind = dataset['kinds'][args.kind]
+    if args.without_masks:
+        kind = {**kind, 'seg': False}
     frame = {'width': args.width or dataset['frame']['width'], 'height': args.height or dataset['frame']['height']}
     names = args.tracks or [track for split in kind['splits'] for track in tracks(split)]
     report = {'kind': args.kind, 'tracks': len(names), 'missing': [], 'broken': {}, 'coverage': {}}

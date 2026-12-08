@@ -1,0 +1,13 @@
+# The segmenter behind the mask channel: SegFormer-B0 from the Cityscapes weights, trained on the four planes that
+# stk_algo.env.seg_labels writes into every contract log. It trains on the contract's frames and on no other data,
+# which is what section 5 asks of the model that computes a derived channel.
+#
+# A model per fold gives the training tracks masks from a segmenter that never saw them; the model on all the
+# training tracks is the one the unseen tracks and the closed loop read (`runs/seg/segformer_full.pt`).
+segmenter:
+  kinds: [rule, own, scatter, karts, traffic, own_traffic]
+  split: train
+  folds: 2
+  # 6000 steps of 32 frames: about 192,000 frames seen, a third of one pass over the collection.
+  steps: 6000
+  batch: 32
