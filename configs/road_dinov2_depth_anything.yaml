@@ -1,0 +1,20 @@
+# Jianuo, layer 1: frozen DINOv2 with Depth Anything V2 Small's estimated depth beside it (formerly B-dino+da). The
+# contract's main method with the encoder changed: each frame's depth cut into DINOv2's 14-pixel patches, embedded by
+# a trained linear patch embedding and joined to DINOv2's 384 channels. Every kind, all five augmentations (the colour
+# mix changes the RGB only; an overlay covers the same pixels in the RGB and the depth). In the closed loop the road
+# model runs Depth Anything on the RGB frames; in training it reads the depth computed once (tools/run/depth_logs.py).
+road_model:
+  data:
+    - {kind: rule, split: train}
+    - {kind: own, split: train}
+    - {kind: scatter, split: train}
+    - {kind: karts, split: train}
+    - {kind: traffic, split: train}
+    - {kind: own_traffic, split: train}
+  heldout: unseen_builtin
+  augment: [mirror, shift_zoom, color_mix, vehicle, console_hud]
+  encoder: dinov2+depth_anything_v2_s
+  input_scale: 2.0
+  epochs: 8
+  frames_on_disk: true
+  depth_root: runs/data/contract_depth

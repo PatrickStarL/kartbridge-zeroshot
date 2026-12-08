@@ -1,0 +1,22 @@
+# Jianuo, layer 1: Depth Anything V2 Small's estimated depth as the road model's input (formerly B-da). The contract's
+# main method with the encoder changed: every kind of the contract's frames on the 253 training tracks, all five
+# augmentations (on depth: the colour mix has no colour to change; the overlays are painted on the depth, the vehicle
+# near), BTR's convolutional trunk trained from scratch on one depth channel per frame. In the closed loop the road
+# model runs Depth Anything on the RGB frames; in training it reads the depth computed once (tools/run/depth_logs.py).
+road_model:
+  data:
+    - {kind: rule, split: train}
+    - {kind: own, split: train}
+    - {kind: scatter, split: train}
+    - {kind: karts, split: train}
+    - {kind: traffic, split: train}
+    - {kind: own_traffic, split: train}
+  heldout: unseen_builtin
+  augment: [mirror, shift_zoom, color_mix, vehicle, console_hud]
+  encoder: depth_anything_v2_s
+  # Depth Anything reads the 140x75 frame scaled up twice inside the encoder (bridges.DEPTH_INPUT); the trunk reads
+  # the depth at 140x75, as the scratch baseline reads RGB.
+  input_scale: 1.0
+  epochs: 8
+  frames_on_disk: true
+  depth_root: runs/data/contract_depth

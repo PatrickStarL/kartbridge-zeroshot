@@ -23,6 +23,7 @@ from ..data.augment import Augmentations, mirror
 from ..data.logs import load_logs, split
 from ..env.geometry import AIM_INDEX, LOOKAHEADS, POINT_SCALE, steering_action
 from ..runtime import load_config
+from . import bridges
 from .derived import build as build_derived
 from .network import ImpalaCNNBlock
 
@@ -97,6 +98,10 @@ class RoadNet(nn.Module):
             self.conv = nn.Sequential(
                 DinoFrames(in_channels // 3), nn.Conv2d(in_channels // 3 * 384, 32 * size, 1), nn.ReLU(),
                 pool, nn.ReLU())
+        elif network.get('encoder') in bridges.ENCODERS:
+            # Estimated depth, alone or beside DINOv2 (stk_algo/models/bridges.py): they read the RGB stack in the
+            # closed loop and the depth computed beforehand in training, so the frame count comes from the config.
+            self.conv = bridges.encoder_modules(network['encoder'], config['source']['history'], size, pool)
         else:
             self.conv = nn.Sequential(
                 *(ImpalaCNNBlock(depths[i], depths[i + 1], norm_func=norm) for i in range(3)),
@@ -198,7 +203,12 @@ def fit(config, frames, points, train_rows, augment, epochs, seed, derived=None,
     # The overlays are drawn once, shape by shape on the CPU, from their own generator.
     rng = np.random.default_rng(seed)
     height, width = frames.shape[-2:]
-    augmentations = Augmentations(augment, rng, height, width, device)
+    if config['network'].get('encoder') in bridges.ENCODERS:
+        augmentations = bridges.DepthAugmentations(
+            augment, rng, height, width, device, bridges.channels_per_frame(config['network']['encoder']),
+            config['source']['history'])
+    else:
+        augmentations = Augmentations(augment, rng, height, width, device)
     channels = frames.shape[1] if derived is None else derived.width(frames.shape[1])
     network = RoadNet(config, channels).to(device)
     optimizer = torch.optim.Adam([weight for weight in network.parameters() if weight.requires_grad], lr=3e-4)
@@ -279,8 +289,8 @@ def main():
         recipe = {**recipe, 'quick_check': True, 'epochs': args.epochs or recipe['epochs']}
     config = load_config()
     config['network']['input_scale'] = recipe.get('input_scale', 1.0)
-    if recipe['encoder'] == 'dinov2_vits14':
-        config['network']['encoder'] = 'dinov2_vits14'
+    if recipe['encoder'] == 'dinov2_vits14' or recipe['encoder'] in bridges.ENCODERS:
+        config['network']['encoder'] = recipe['encoder']
     if recipe.get('derived'):
         config['source']['derived'] = recipe['derived']
     device = config['network']['device']
@@ -289,8 +299,18 @@ def main():
     paths = training_logs(recipe, args.root, args.tracks)
     heldout = {f'heldout/{track}': log_path('rule', track, args.root)
                for track in args.heldout_tracks or tracks(recipe['heldout'])}
-    frames, points, on_road, rows = load_logs({**paths, **heldout}, config['source']['history'],
-                                              recipe.get('frames_on_disk', False))
+    history = config['source']['history']
+    frames, points, on_road, rows = load_logs({**paths, **heldout}, history, recipe.get('frames_on_disk', False))
+    if recipe['encoder'] in bridges.ENCODERS:
+        # The depth of the same logs, computed beforehand (tools/run/depth_logs.py), under recipe.depth_root with
+        # the contract's layout. Its labels are the logs' own; only its frames are read.
+        depth_root = Path(recipe['depth_root'])
+        depth_paths = {name: depth_root / Path(path).parent.name / Path(path).name
+                       for name, path in {**paths, **heldout}.items()}
+        depth, _, _, depth_rows = load_logs(depth_paths, history, on_disk=True)
+        if any(depth_rows[name] != rows[name] for name in rows):
+            raise ValueError('the depth logs have other rows than the frames; compute them again')
+        frames = depth if recipe['encoder'] == 'depth_anything_v2_s' else bridges.JoinedStacks(frames, depth, history)
     # The checkpoint's config says the frame size it reads: the closed loop renders frames of that size.
     config['source']['height'], config['source']['width'] = frames.shape[-2:]
     train_rows = [split(rows[name])[0] for name in paths]
