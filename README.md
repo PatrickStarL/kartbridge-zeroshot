@@ -49,7 +49,7 @@ Starts finished (%) with 95% intervals from resampling tracks; progress is the m
 - On the two final STK test tracks, scored once, it finishes 60% of the starts (24 of 40).
 - In three-lap MKW races it finishes 6 of the 32 tracks, one of them after the game's own rescue, at a median of 1.34 times the computer-controlled karts' median time on those six.
 
-![One Mario Kart Wii start, four policies: only KartBridge finishes](docs/media/same_start.gif)
+<p align="center"><img src="docs/media/same_start.gif" width="640" alt="One Mario Kart Wii start, four policies: only KartBridge finishes"></p>
 
 *One Mario Kart Wii start on Peach Beach, four policies. Top left: an earlier version of KartBridge, trained on 113 more tracks ([experiments/road_reader_variants](experiments/road_reader_variants/README.md)), finishes the lap in 46 s. Top right: pixel BTR trained on 3 tracks. Bottom left: pixel BTR trained on 253 tracks. Bottom right: the minimap planner. A panel fades once its policy fails.*
 

@@ -7,7 +7,17 @@ __pycache__/
 # Run output, game data and large arrays stay out of the repository.
 runs/
 sim/
+# No Mario Kart Wii file may enter: game images in any format, savestates, recordings, Dolphin's user folders.
 *.iso
+*.wbfs
+*.rvz
+*.gcz
+*.ciso
+*.wad
+*.sav
+*.dtm
+*.gci
+dolphin*/
 *.npy
 *.npz
 *.pt
