@@ -1,0 +1,850 @@
+{
+ "game": "Mario Kart Wii (RMCP01), savestates TimeTrialStates",
+ "controller": "policy",
+ "checkpoint": "btr_rgb_seed831_1100k.pt",
+ "teacher": null,
+ "road_model": [],
+ "mirror": false,
+ "speed": 14.0,
+ "stall_seconds": 5.0,
+ "race": false,
+ "episodes": [
+  {
+   "savestate": "bowsers_castle.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.03468269109725952,
+   "end_reason": "stalled",
+   "steps": 97,
+   "seconds": 9.9,
+   "rescues": [
+    0.0347
+   ]
+  },
+  {
+   "savestate": "bowsers_castle.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.037847161293029785,
+   "end_reason": "stalled",
+   "steps": 99,
+   "seconds": 10.2,
+   "rescues": [
+    0.0378
+   ]
+  },
+  {
+   "savestate": "bowsers_castle.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.034162819385528564,
+   "end_reason": "stalled",
+   "steps": 95,
+   "seconds": 9.9,
+   "rescues": [
+    0.0342
+   ]
+  },
+  {
+   "savestate": "bowsers_castle.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.04842621088027954,
+   "end_reason": "stalled",
+   "steps": 160,
+   "seconds": 16.3,
+   "rescues": [
+    0.0399
+   ]
+  },
+  {
+   "savestate": "bowsers_castle.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.032769739627838135,
+   "end_reason": "stalled",
+   "steps": 100,
+   "seconds": 10.2,
+   "rescues": [
+    0.0328
+   ]
+  },
+  {
+   "savestate": "daisy_circuit.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.07440841197967529,
+   "end_reason": "stalled",
+   "steps": 100,
+   "seconds": 10.2,
+   "rescues": []
+  },
+  {
+   "savestate": "daisy_circuit.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.021152853965759277,
+   "end_reason": "stalled",
+   "steps": 210,
+   "seconds": 21.3,
+   "rescues": []
+  },
+  {
+   "savestate": "daisy_circuit.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.04871475696563721,
+   "end_reason": "stalled",
+   "steps": 87,
+   "seconds": 9.1,
+   "rescues": []
+  },
+  {
+   "savestate": "daisy_circuit.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.0594254732131958,
+   "end_reason": "stalled",
+   "steps": 92,
+   "seconds": 9.5,
+   "rescues": []
+  },
+  {
+   "savestate": "daisy_circuit.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.06414473056793213,
+   "end_reason": "stalled",
+   "steps": 94,
+   "seconds": 9.6,
+   "rescues": []
+  },
+  {
+   "savestate": "dry_dry_ruins.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.02069610357284546,
+   "end_reason": "stalled",
+   "steps": 70,
+   "seconds": 7.2,
+   "rescues": []
+  },
+  {
+   "savestate": "dry_dry_ruins.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.01745784282684326,
+   "end_reason": "stalled",
+   "steps": 70,
+   "seconds": 7.3,
+   "rescues": []
+  },
+  {
+   "savestate": "dry_dry_ruins.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.029486775398254395,
+   "end_reason": "stalled",
+   "steps": 66,
+   "seconds": 7.0,
+   "rescues": []
+  },
+  {
+   "savestate": "dry_dry_ruins.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.01859605312347412,
+   "end_reason": "stalled",
+   "steps": 64,
+   "seconds": 6.7,
+   "rescues": []
+  },
+  {
+   "savestate": "dry_dry_ruins.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.01659923791885376,
+   "end_reason": "stalled",
+   "steps": 64,
+   "seconds": 6.6,
+   "rescues": []
+  },
+  {
+   "savestate": "ds_desert_hills.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.03296273946762085,
+   "end_reason": "stalled",
+   "steps": 151,
+   "seconds": 15.3,
+   "rescues": []
+  },
+  {
+   "savestate": "ds_desert_hills.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.02491050958633423,
+   "end_reason": "stalled",
+   "steps": 73,
+   "seconds": 7.6,
+   "rescues": []
+  },
+  {
+   "savestate": "ds_desert_hills.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.01367872953414917,
+   "end_reason": "stalled",
+   "steps": 66,
+   "seconds": 7.0,
+   "rescues": []
+  },
+  {
+   "savestate": "ds_desert_hills.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.01270437240600586,
+   "end_reason": "stalled",
+   "steps": 64,
+   "seconds": 6.7,
+   "rescues": []
+  },
+  {
+   "savestate": "ds_desert_hills.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.01365041732788086,
+   "end_reason": "stalled",
+   "steps": 67,
+   "seconds": 6.9,
+   "rescues": []
+  },
+  {
+   "savestate": "ds_peach_gardens.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.08312630653381348,
+   "end_reason": "stalled",
+   "steps": 159,
+   "seconds": 16.1,
+   "rescues": [
+    0.065,
+    0.0831
+   ]
+  },
+  {
+   "savestate": "ds_peach_gardens.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.08225107192993164,
+   "end_reason": "stalled",
+   "steps": 154,
+   "seconds": 15.7,
+   "rescues": [
+    0.0595,
+    0.0823
+   ]
+  },
+  {
+   "savestate": "ds_peach_gardens.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.08213728666305542,
+   "end_reason": "stalled",
+   "steps": 152,
+   "seconds": 15.6,
+   "rescues": [
+    0.0572,
+    0.0821
+   ]
+  },
+  {
+   "savestate": "ds_peach_gardens.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.08225083351135254,
+   "end_reason": "stalled",
+   "steps": 152,
+   "seconds": 15.5,
+   "rescues": [
+    0.058,
+    0.0823
+   ]
+  },
+  {
+   "savestate": "ds_peach_gardens.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.08056342601776123,
+   "end_reason": "stalled",
+   "steps": 151,
+   "seconds": 15.3,
+   "rescues": [
+    0.0627,
+    0.0806
+   ]
+  },
+  {
+   "savestate": "gba_bowser_castle_3.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.02065742015838623,
+   "end_reason": "stalled",
+   "steps": 78,
+   "seconds": 8.0,
+   "rescues": []
+  },
+  {
+   "savestate": "gba_bowser_castle_3.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.024946868419647217,
+   "end_reason": "stalled",
+   "steps": 81,
+   "seconds": 8.4,
+   "rescues": []
+  },
+  {
+   "savestate": "gba_bowser_castle_3.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.019702911376953125,
+   "end_reason": "stalled",
+   "steps": 84,
+   "seconds": 8.8,
+   "rescues": []
+  },
+  {
+   "savestate": "gba_bowser_castle_3.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.025548994541168213,
+   "end_reason": "stalled",
+   "steps": 82,
+   "seconds": 8.5,
+   "rescues": []
+  },
+  {
+   "savestate": "gba_bowser_castle_3.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.03238403797149658,
+   "end_reason": "stalled",
+   "steps": 87,
+   "seconds": 8.9,
+   "rescues": []
+  },
+  {
+   "savestate": "gcn_dk_mountain.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.026329100131988525,
+   "end_reason": "stalled",
+   "steps": 74,
+   "seconds": 7.6,
+   "rescues": []
+  },
+  {
+   "savestate": "gcn_dk_mountain.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.02654963731765747,
+   "end_reason": "stalled",
+   "steps": 73,
+   "seconds": 7.6,
+   "rescues": []
+  },
+  {
+   "savestate": "gcn_dk_mountain.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.05304431915283203,
+   "end_reason": "stalled",
+   "steps": 89,
+   "seconds": 9.3,
+   "rescues": []
+  },
+  {
+   "savestate": "gcn_dk_mountain.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.056143879890441895,
+   "end_reason": "stalled",
+   "steps": 166,
+   "seconds": 16.9,
+   "rescues": []
+  },
+  {
+   "savestate": "gcn_dk_mountain.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.039770543575286865,
+   "end_reason": "stalled",
+   "steps": 111,
+   "seconds": 11.3,
+   "rescues": []
+  },
+  {
+   "savestate": "gcn_mario_circuit.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.008594632148742676,
+   "end_reason": "stalled",
+   "steps": 211,
+   "seconds": 21.3,
+   "rescues": []
+  },
+  {
+   "savestate": "gcn_mario_circuit.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.007487952709197998,
+   "end_reason": "stalled",
+   "steps": 150,
+   "seconds": 15.3,
+   "rescues": []
+  },
+  {
+   "savestate": "gcn_mario_circuit.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.008673548698425293,
+   "end_reason": "stalled",
+   "steps": 162,
+   "seconds": 16.6,
+   "rescues": []
+  },
+  {
+   "savestate": "gcn_mario_circuit.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.007122039794921875,
+   "end_reason": "stalled",
+   "steps": 138,
+   "seconds": 14.1,
+   "rescues": []
+  },
+  {
+   "savestate": "gcn_mario_circuit.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.009051799774169922,
+   "end_reason": "stalled",
+   "steps": 207,
+   "seconds": 20.9,
+   "rescues": []
+  },
+  {
+   "savestate": "grumble_volcano.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.03965473175048828,
+   "end_reason": "stalled",
+   "steps": 114,
+   "seconds": 11.6,
+   "rescues": [
+    0.0397
+   ]
+  },
+  {
+   "savestate": "grumble_volcano.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.043814122676849365,
+   "end_reason": "stalled",
+   "steps": 121,
+   "seconds": 12.4,
+   "rescues": [
+    0.0438
+   ]
+  },
+  {
+   "savestate": "grumble_volcano.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.015450358390808105,
+   "end_reason": "stalled",
+   "steps": 82,
+   "seconds": 8.6,
+   "rescues": [
+    0.0155
+   ]
+  },
+  {
+   "savestate": "grumble_volcano.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.015826046466827393,
+   "end_reason": "stalled",
+   "steps": 103,
+   "seconds": 10.6,
+   "rescues": [
+    0.0158
+   ]
+  },
+  {
+   "savestate": "grumble_volcano.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.043378353118896484,
+   "end_reason": "stalled",
+   "steps": 122,
+   "seconds": 12.4,
+   "rescues": [
+    0.0434
+   ]
+  },
+  {
+   "savestate": "koopa_cape.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.029210567474365234,
+   "end_reason": "stalled",
+   "steps": 87,
+   "seconds": 8.9,
+   "rescues": []
+  },
+  {
+   "savestate": "koopa_cape.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.005536794662475586,
+   "end_reason": "stalled",
+   "steps": 63,
+   "seconds": 6.6,
+   "rescues": []
+  },
+  {
+   "savestate": "koopa_cape.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.011567771434783936,
+   "end_reason": "stalled",
+   "steps": 68,
+   "seconds": 7.2,
+   "rescues": []
+  },
+  {
+   "savestate": "koopa_cape.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.012826979160308838,
+   "end_reason": "stalled",
+   "steps": 70,
+   "seconds": 7.3,
+   "rescues": []
+  },
+  {
+   "savestate": "koopa_cape.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.011069416999816895,
+   "end_reason": "stalled",
+   "steps": 69,
+   "seconds": 7.1,
+   "rescues": []
+  },
+  {
+   "savestate": "maple_treeway.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.01752382516860962,
+   "end_reason": "stalled",
+   "steps": 84,
+   "seconds": 8.6,
+   "rescues": []
+  },
+  {
+   "savestate": "maple_treeway.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.017453134059906006,
+   "end_reason": "stalled",
+   "steps": 87,
+   "seconds": 9.0,
+   "rescues": []
+  },
+  {
+   "savestate": "maple_treeway.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.03532487154006958,
+   "end_reason": "stalled",
+   "steps": 151,
+   "seconds": 15.5,
+   "rescues": []
+  },
+  {
+   "savestate": "maple_treeway.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.035006701946258545,
+   "end_reason": "stalled",
+   "steps": 141,
+   "seconds": 14.4,
+   "rescues": []
+  },
+  {
+   "savestate": "maple_treeway.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.036337196826934814,
+   "end_reason": "stalled",
+   "steps": 142,
+   "seconds": 14.4,
+   "rescues": []
+  },
+  {
+   "savestate": "moonview_highway.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.014334321022033691,
+   "end_reason": "stalled",
+   "steps": 107,
+   "seconds": 10.9,
+   "rescues": []
+  },
+  {
+   "savestate": "moonview_highway.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.014754116535186768,
+   "end_reason": "stalled",
+   "steps": 108,
+   "seconds": 11.1,
+   "rescues": []
+  },
+  {
+   "savestate": "moonview_highway.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.005095124244689941,
+   "end_reason": "stalled",
+   "steps": 61,
+   "seconds": 6.5,
+   "rescues": []
+  },
+  {
+   "savestate": "moonview_highway.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.004965305328369141,
+   "end_reason": "stalled",
+   "steps": 61,
+   "seconds": 6.4,
+   "rescues": []
+  },
+  {
+   "savestate": "moonview_highway.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.00519561767578125,
+   "end_reason": "stalled",
+   "steps": 64,
+   "seconds": 6.6,
+   "rescues": []
+  },
+  {
+   "savestate": "n64_bowsers_castle.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.0070683956146240234,
+   "end_reason": "stalled",
+   "steps": 216,
+   "seconds": 21.8,
+   "rescues": []
+  },
+  {
+   "savestate": "n64_bowsers_castle.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.0034897327423095703,
+   "end_reason": "stalled",
+   "steps": 80,
+   "seconds": 8.3,
+   "rescues": []
+  },
+  {
+   "savestate": "n64_bowsers_castle.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.006224274635314941,
+   "end_reason": "stalled",
+   "steps": 204,
+   "seconds": 20.8,
+   "rescues": []
+  },
+  {
+   "savestate": "n64_bowsers_castle.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.007628262042999268,
+   "end_reason": "stalled",
+   "steps": 249,
+   "seconds": 25.2,
+   "rescues": []
+  },
+  {
+   "savestate": "n64_bowsers_castle.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.00895547866821289,
+   "end_reason": "stalled",
+   "steps": 304,
+   "seconds": 30.6,
+   "rescues": []
+  },
+  {
+   "savestate": "n64_dks_jungle_parkway.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.03494703769683838,
+   "end_reason": "stalled",
+   "steps": 90,
+   "seconds": 9.2,
+   "rescues": []
+  },
+  {
+   "savestate": "n64_dks_jungle_parkway.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.035829365253448486,
+   "end_reason": "stalled",
+   "steps": 90,
+   "seconds": 9.3,
+   "rescues": [
+    0.0358
+   ]
+  },
+  {
+   "savestate": "n64_dks_jungle_parkway.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.03356480598449707,
+   "end_reason": "stalled",
+   "steps": 92,
+   "seconds": 9.6,
+   "rescues": []
+  },
+  {
+   "savestate": "n64_dks_jungle_parkway.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.03178602457046509,
+   "end_reason": "stalled",
+   "steps": 97,
+   "seconds": 10.0,
+   "rescues": []
+  },
+  {
+   "savestate": "n64_dks_jungle_parkway.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.02159571647644043,
+   "end_reason": "stalled",
+   "steps": 81,
+   "seconds": 8.3,
+   "rescues": []
+  },
+  {
+   "savestate": "rainbow_road.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.0023713111877441406,
+   "end_reason": "stalled",
+   "steps": 60,
+   "seconds": 6.2,
+   "rescues": []
+  },
+  {
+   "savestate": "rainbow_road.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.0021210908889770508,
+   "end_reason": "stalled",
+   "steps": 59,
+   "seconds": 6.2,
+   "rescues": []
+  },
+  {
+   "savestate": "rainbow_road.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.0021543502807617188,
+   "end_reason": "stalled",
+   "steps": 60,
+   "seconds": 6.4,
+   "rescues": []
+  },
+  {
+   "savestate": "rainbow_road.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.003253757953643799,
+   "end_reason": "stalled",
+   "steps": 70,
+   "seconds": 7.3,
+   "rescues": []
+  },
+  {
+   "savestate": "rainbow_road.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.0034977197647094727,
+   "end_reason": "stalled",
+   "steps": 67,
+   "seconds": 6.9,
+   "rescues": []
+  },
+  {
+   "savestate": "snes_mario_circuit_3.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.016390204429626465,
+   "end_reason": "stalled",
+   "steps": 119,
+   "seconds": 12.1,
+   "rescues": []
+  },
+  {
+   "savestate": "snes_mario_circuit_3.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.015550196170806885,
+   "end_reason": "stalled",
+   "steps": 116,
+   "seconds": 11.9,
+   "rescues": []
+  },
+  {
+   "savestate": "snes_mario_circuit_3.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.0144309401512146,
+   "end_reason": "stalled",
+   "steps": 100,
+   "seconds": 10.4,
+   "rescues": []
+  },
+  {
+   "savestate": "snes_mario_circuit_3.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.015970885753631592,
+   "end_reason": "stalled",
+   "steps": 98,
+   "seconds": 10.1,
+   "rescues": []
+  },
+  {
+   "savestate": "snes_mario_circuit_3.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.01686716079711914,
+   "end_reason": "stalled",
+   "steps": 125,
+   "seconds": 12.7,
+   "rescues": []
+  }
+ ]
+}

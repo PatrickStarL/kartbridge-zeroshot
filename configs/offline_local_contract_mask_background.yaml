@@ -1,5 +1,5 @@
-# The offline testbed of offline_local_contract.yaml with one arm of the track-erasure study (exploration branch
-# qingyang/grl-offline, 2026-11-22) on the contract's logs: the far-background cells the baseline steered by
+# The offline testbed of offline_local_contract.yaml with one arm of the track-erasure study
+# (experiments/track_erasure/) on the contract's logs: the far-background cells the baseline steered by
 # on the old study's training tracks, filled with the contract's mean training frame (kartbridge/rl/input_mask.py,
 # file by kartbridge.eval.track_identity mask), in training and at test time.
 

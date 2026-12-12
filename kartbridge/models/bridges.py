@@ -1,4 +1,4 @@
-"""Road model encoders that read Depth Anything V2 Small's estimated depth (Jianuo's rows of the table, layer 1):
+"""Road model encoders that read Depth Anything V2 Small's estimated depth (experiments/depth_anything/):
 the depth alone read by BTR's convolutional trunk trained from scratch (encoder 'depth_anything_v2_s'), and frozen
 DINOv2's patch features with the depth's patch embedding beside them ('dinov2+depth_anything_v2_s').
 

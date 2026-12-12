@@ -1,0 +1,174 @@
+{
+ "track": "abyss",
+ "panel": "validation",
+ "offroad_seconds": null,
+ "teacher": "btr_geometry_teacher_seed831_600k.pt",
+ "road_model": [
+  "e1_generated_1000/seed831.pt",
+  "e1_generated_1000/seed832.pt"
+ ],
+ "speed": "odometry odometry_pose253_seed831.pt",
+ "mirror": true,
+ "episodes": [
+  {
+   "control": "policy",
+   "condition_id": "start00",
+   "completed": false,
+   "highest_progress": 0.282436010533324,
+   "end_reason": "stalled",
+   "steps": 610
+  },
+  {
+   "control": "policy",
+   "condition_id": "start01",
+   "completed": false,
+   "highest_progress": 0.15596112597453332,
+   "end_reason": "stalled",
+   "steps": 210
+  },
+  {
+   "control": "policy",
+   "condition_id": "start02",
+   "completed": false,
+   "highest_progress": 0.13109555740225778,
+   "end_reason": "teleport",
+   "steps": 138
+  },
+  {
+   "control": "policy",
+   "condition_id": "start03",
+   "completed": false,
+   "highest_progress": 0.12181065031560132,
+   "end_reason": "stalled",
+   "steps": 602
+  },
+  {
+   "control": "policy",
+   "condition_id": "start04",
+   "completed": false,
+   "highest_progress": 0.14674034392974725,
+   "end_reason": "teleport",
+   "steps": 177
+  },
+  {
+   "control": "policy",
+   "condition_id": "start05",
+   "completed": false,
+   "highest_progress": 0.4725000033854128,
+   "end_reason": "stalled",
+   "steps": 957
+  },
+  {
+   "control": "policy",
+   "condition_id": "start06",
+   "completed": false,
+   "highest_progress": 0.12854053702703125,
+   "end_reason": "stalled",
+   "steps": 222
+  },
+  {
+   "control": "policy",
+   "condition_id": "start07",
+   "completed": false,
+   "highest_progress": 0.08059576780867277,
+   "end_reason": "stalled",
+   "steps": 233
+  },
+  {
+   "control": "policy",
+   "condition_id": "start08",
+   "completed": false,
+   "highest_progress": 0.3895421848524271,
+   "end_reason": "stalled",
+   "steps": 837
+  },
+  {
+   "control": "policy",
+   "condition_id": "start09",
+   "completed": false,
+   "highest_progress": 0.342988808116169,
+   "end_reason": "stalled",
+   "steps": 647
+  },
+  {
+   "control": "policy",
+   "condition_id": "start10",
+   "completed": false,
+   "highest_progress": 0.7563964227215739,
+   "end_reason": "teleport",
+   "steps": 795
+  },
+  {
+   "control": "policy",
+   "condition_id": "start11",
+   "completed": false,
+   "highest_progress": 0.7133700292712455,
+   "end_reason": "teleport",
+   "steps": 767
+  },
+  {
+   "control": "policy",
+   "condition_id": "start12",
+   "completed": false,
+   "highest_progress": 0.7474682191975337,
+   "end_reason": "teleport",
+   "steps": 745
+  },
+  {
+   "control": "policy",
+   "condition_id": "start13",
+   "completed": false,
+   "highest_progress": 0.2705545808791509,
+   "end_reason": "stalled",
+   "steps": 407
+  },
+  {
+   "control": "policy",
+   "condition_id": "start14",
+   "completed": false,
+   "highest_progress": 0.7498009377399409,
+   "end_reason": "teleport",
+   "steps": 834
+  },
+  {
+   "control": "policy",
+   "condition_id": "start15",
+   "completed": false,
+   "highest_progress": 0.7409771983756981,
+   "end_reason": "stalled",
+   "steps": 1063
+  },
+  {
+   "control": "policy",
+   "condition_id": "start16",
+   "completed": false,
+   "highest_progress": 0.5126108553351293,
+   "end_reason": "teleport",
+   "steps": 553
+  },
+  {
+   "control": "policy",
+   "condition_id": "start17",
+   "completed": false,
+   "highest_progress": 0.46062886070033165,
+   "end_reason": "teleport",
+   "steps": 511
+  },
+  {
+   "control": "policy",
+   "condition_id": "start18",
+   "completed": false,
+   "highest_progress": 0.5497803157409882,
+   "end_reason": "teleport",
+   "steps": 590
+  },
+  {
+   "control": "policy",
+   "condition_id": "start19",
+   "completed": false,
+   "highest_progress": 0.5587277193906944,
+   "end_reason": "time_limit",
+   "steps": 3000
+  }
+ ]
+}

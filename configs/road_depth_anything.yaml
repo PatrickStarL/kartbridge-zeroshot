@@ -1,4 +1,4 @@
-# Jianuo, layer 1: Depth Anything V2 Small's estimated depth as the road model's input (formerly B-da). The contract's
+# Depth Anything V2 Small's estimated depth as the road model's input (experiments/depth_anything/). The contract's
 # main method with the encoder changed: every kind of the contract's frames on the 253 training tracks, all five
 # augmentations (on depth: the colour mix has no colour to change; the overlays are painted on the depth, the vehicle
 # near), BTR's convolutional trunk trained from scratch on one depth channel per frame. In the closed loop the road

@@ -1,5 +1,5 @@
-# The offline testbed of offline_local_contract.yaml with one arm of the track-erasure study (exploration branch
-# qingyang/grl-offline, 2026-11-22) on the contract's logs: the same frozen encoder with LEACE on its features
+# The offline testbed of offline_local_contract.yaml with one arm of the track-erasure study
+# (experiments/track_erasure/) on the contract's logs: the same frozen encoder with LEACE on its features
 # (kartbridge/rl/track_eraser.py, fitted by kartbridge.eval.track_identity fit on the training split's rule frames).
 
 seed: 831

@@ -1,0 +1,168 @@
+{
+ "track": "metal-island-2",
+ "panel": "validation",
+ "offroad_seconds": null,
+ "checkpoint": "t0_600k.pt",
+ "episodes": [
+  {
+   "control": "policy",
+   "condition_id": "start00",
+   "completed": true,
+   "highest_progress": 1.0001537624669585,
+   "end_reason": "completed",
+   "steps": 384
+  },
+  {
+   "control": "policy",
+   "condition_id": "start01",
+   "completed": true,
+   "highest_progress": 1.001738309471261,
+   "end_reason": "completed",
+   "steps": 384
+  },
+  {
+   "control": "policy",
+   "condition_id": "start02",
+   "completed": true,
+   "highest_progress": 1.0012814927883584,
+   "end_reason": "completed",
+   "steps": 372
+  },
+  {
+   "control": "policy",
+   "condition_id": "start03",
+   "completed": true,
+   "highest_progress": 1.000213653753532,
+   "end_reason": "completed",
+   "steps": 372
+  },
+  {
+   "control": "policy",
+   "condition_id": "start04",
+   "completed": true,
+   "highest_progress": 1.0023221945159775,
+   "end_reason": "completed",
+   "steps": 385
+  },
+  {
+   "control": "policy",
+   "condition_id": "start05",
+   "completed": true,
+   "highest_progress": 1.0009573472425968,
+   "end_reason": "completed",
+   "steps": 381
+  },
+  {
+   "control": "policy",
+   "condition_id": "start06",
+   "completed": true,
+   "highest_progress": 1.002081504367626,
+   "end_reason": "completed",
+   "steps": 381
+  },
+  {
+   "control": "policy",
+   "condition_id": "start07",
+   "completed": true,
+   "highest_progress": 1.0026500481642862,
+   "end_reason": "completed",
+   "steps": 395
+  },
+  {
+   "control": "policy",
+   "condition_id": "start08",
+   "completed": true,
+   "highest_progress": 1.0015179685618596,
+   "end_reason": "completed",
+   "steps": 394
+  },
+  {
+   "control": "policy",
+   "condition_id": "start09",
+   "completed": true,
+   "highest_progress": 1.002480186964995,
+   "end_reason": "completed",
+   "steps": 395
+  },
+  {
+   "control": "policy",
+   "condition_id": "start10",
+   "completed": true,
+   "highest_progress": 1.0015804726667699,
+   "end_reason": "completed",
+   "steps": 381
+  },
+  {
+   "control": "policy",
+   "condition_id": "start11",
+   "completed": true,
+   "highest_progress": 1.0002146594566206,
+   "end_reason": "completed",
+   "steps": 381
+  },
+  {
+   "control": "policy",
+   "condition_id": "start12",
+   "completed": true,
+   "highest_progress": 1.0003008352124723,
+   "end_reason": "completed",
+   "steps": 381
+  },
+  {
+   "control": "policy",
+   "condition_id": "start13",
+   "completed": true,
+   "highest_progress": 1.0011293156293122,
+   "end_reason": "completed",
+   "steps": 381
+  },
+  {
+   "control": "policy",
+   "condition_id": "start14",
+   "completed": true,
+   "highest_progress": 1.000306527355125,
+   "end_reason": "completed",
+   "steps": 381
+  },
+  {
+   "control": "policy",
+   "condition_id": "start15",
+   "completed": true,
+   "highest_progress": 1.001146474155485,
+   "end_reason": "completed",
+   "steps": 381
+  },
+  {
+   "control": "policy",
+   "condition_id": "start16",
+   "completed": true,
+   "highest_progress": 1.0014669308404676,
+   "end_reason": "completed",
+   "steps": 381
+  },
+  {
+   "control": "policy",
+   "condition_id": "start17",
+   "completed": true,
+   "highest_progress": 1.0002090767782483,
+   "end_reason": "completed",
+   "steps": 381
+  },
+  {
+   "control": "policy",
+   "condition_id": "start18",
+   "completed": true,
+   "highest_progress": 1.001499387000022,
+   "end_reason": "completed",
+   "steps": 381
+  },
+  {
+   "control": "policy",
+   "condition_id": "start19",
+   "completed": true,
+   "highest_progress": 1.0006058847997918,
+   "end_reason": "completed",
+   "steps": 381
+  }
+ ]
+}

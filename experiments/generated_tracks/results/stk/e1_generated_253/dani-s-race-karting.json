@@ -1,0 +1,174 @@
+{
+ "track": "dani-s-race-karting",
+ "panel": "validation",
+ "offroad_seconds": null,
+ "teacher": "btr_geometry_teacher_seed831_600k.pt",
+ "road_model": [
+  "e1_generated_253/seed831.pt",
+  "e1_generated_253/seed832.pt"
+ ],
+ "speed": "odometry odometry_pose253_seed831.pt",
+ "mirror": true,
+ "episodes": [
+  {
+   "control": "policy",
+   "condition_id": "start00",
+   "completed": false,
+   "highest_progress": 0.9942087861377533,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start01",
+   "completed": false,
+   "highest_progress": 0.9826901140090396,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start02",
+   "completed": false,
+   "highest_progress": 0.9900934011089931,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start03",
+   "completed": false,
+   "highest_progress": 0.9916093349733275,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start04",
+   "completed": false,
+   "highest_progress": 0.9863071602115793,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start05",
+   "completed": false,
+   "highest_progress": 0.9895489873666863,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start06",
+   "completed": false,
+   "highest_progress": 0.8063676459065305,
+   "end_reason": "stalled",
+   "steps": 2533
+  },
+  {
+   "control": "policy",
+   "condition_id": "start07",
+   "completed": false,
+   "highest_progress": 0.9858856369461007,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start08",
+   "completed": false,
+   "highest_progress": 0.9913648068754866,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start09",
+   "completed": false,
+   "highest_progress": 0.9913937709692852,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start10",
+   "completed": false,
+   "highest_progress": 0.988852468558085,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start11",
+   "completed": false,
+   "highest_progress": 0.6005269832643573,
+   "end_reason": "stalled",
+   "steps": 1878
+  },
+  {
+   "control": "policy",
+   "condition_id": "start12",
+   "completed": false,
+   "highest_progress": 0.6063993914944853,
+   "end_reason": "stalled",
+   "steps": 1885
+  },
+  {
+   "control": "policy",
+   "condition_id": "start13",
+   "completed": false,
+   "highest_progress": 0.989167456529559,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start14",
+   "completed": false,
+   "highest_progress": 0.6007309322643748,
+   "end_reason": "stalled",
+   "steps": 1864
+  },
+  {
+   "control": "policy",
+   "condition_id": "start15",
+   "completed": false,
+   "highest_progress": 0.40118831752466216,
+   "end_reason": "stalled",
+   "steps": 1277
+  },
+  {
+   "control": "policy",
+   "condition_id": "start16",
+   "completed": false,
+   "highest_progress": 0.9999229096759855,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start17",
+   "completed": false,
+   "highest_progress": 0.9883256202513011,
+   "end_reason": "time_limit",
+   "steps": 3000
+  },
+  {
+   "control": "policy",
+   "condition_id": "start18",
+   "completed": false,
+   "highest_progress": 0.4061849964558329,
+   "end_reason": "stalled",
+   "steps": 1293
+  },
+  {
+   "control": "policy",
+   "condition_id": "start19",
+   "completed": false,
+   "highest_progress": 0.4067019323606404,
+   "end_reason": "stalled",
+   "steps": 1302
+  }
+ ]
+}

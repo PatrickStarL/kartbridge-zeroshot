@@ -1,0 +1,651 @@
+{
+ "game": "Mario Kart Wii (RMCP01), savestates TimeTrialStates",
+ "controller": "straight",
+ "teacher": null,
+ "road_model": [],
+ "mirror": false,
+ "speed": 14.0,
+ "stall_seconds": 5.0,
+ "episodes": [
+  {
+   "savestate": "coconut_mall.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.4805569052696228,
+   "end_reason": "stalled",
+   "steps": 696
+  },
+  {
+   "savestate": "coconut_mall.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.47206294536590576,
+   "end_reason": "stalled",
+   "steps": 625
+  },
+  {
+   "savestate": "coconut_mall.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.6032257080078125,
+   "end_reason": "stalled",
+   "steps": 1311
+  },
+  {
+   "savestate": "coconut_mall.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.49936211109161377,
+   "end_reason": "stalled",
+   "steps": 176
+  },
+  {
+   "savestate": "coconut_mall.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.489696204662323,
+   "end_reason": "stalled",
+   "steps": 178
+  },
+  {
+   "savestate": "dk_summit.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.07096779346466064,
+   "end_reason": "stalled",
+   "steps": 304
+  },
+  {
+   "savestate": "dk_summit.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.06600296497344971,
+   "end_reason": "stalled",
+   "steps": 196
+  },
+  {
+   "savestate": "dk_summit.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.06545072793960571,
+   "end_reason": "stalled",
+   "steps": 99
+  },
+  {
+   "savestate": "dk_summit.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.06994134187698364,
+   "end_reason": "stalled",
+   "steps": 94
+  },
+  {
+   "savestate": "dk_summit.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.06907296180725098,
+   "end_reason": "stalled",
+   "steps": 95
+  },
+  {
+   "savestate": "ds_delfino_square.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.06939804553985596,
+   "end_reason": "stalled",
+   "steps": 156
+  },
+  {
+   "savestate": "ds_delfino_square.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.06788957118988037,
+   "end_reason": "stalled",
+   "steps": 201
+  },
+  {
+   "savestate": "ds_delfino_square.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.043231844902038574,
+   "end_reason": "stalled",
+   "steps": 135
+  },
+  {
+   "savestate": "ds_delfino_square.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.04346930980682373,
+   "end_reason": "stalled",
+   "steps": 188
+  },
+  {
+   "savestate": "ds_delfino_square.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.04340779781341553,
+   "end_reason": "stalled",
+   "steps": 149
+  },
+  {
+   "savestate": "ds_yoshi_falls.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.19450139999389648,
+   "end_reason": "stalled",
+   "steps": 745
+  },
+  {
+   "savestate": "ds_yoshi_falls.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.11028486490249634,
+   "end_reason": "stalled",
+   "steps": 131
+  },
+  {
+   "savestate": "ds_yoshi_falls.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.1937355399131775,
+   "end_reason": "stalled",
+   "steps": 573
+  },
+  {
+   "savestate": "ds_yoshi_falls.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.20480495691299438,
+   "end_reason": "stalled",
+   "steps": 733
+  },
+  {
+   "savestate": "ds_yoshi_falls.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.20499658584594727,
+   "end_reason": "stalled",
+   "steps": 703
+  },
+  {
+   "savestate": "gba_shy_guy_beach.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.6936466693878174,
+   "end_reason": "stalled",
+   "steps": 394
+  },
+  {
+   "savestate": "gba_shy_guy_beach.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.6931467652320862,
+   "end_reason": "stalled",
+   "steps": 395
+  },
+  {
+   "savestate": "gba_shy_guy_beach.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.6930282711982727,
+   "end_reason": "stalled",
+   "steps": 414
+  },
+  {
+   "savestate": "gba_shy_guy_beach.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.08981496095657349,
+   "end_reason": "stalled",
+   "steps": 106
+  },
+  {
+   "savestate": "gba_shy_guy_beach.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.09010511636734009,
+   "end_reason": "stalled",
+   "steps": 107
+  },
+  {
+   "savestate": "gcn_peach_beach.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.13209247589111328,
+   "end_reason": "stalled",
+   "steps": 160
+  },
+  {
+   "savestate": "gcn_peach_beach.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.1229824423789978,
+   "end_reason": "stalled",
+   "steps": 232
+  },
+  {
+   "savestate": "gcn_peach_beach.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.1374911665916443,
+   "end_reason": "stalled",
+   "steps": 140
+  },
+  {
+   "savestate": "gcn_peach_beach.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.14684361219406128,
+   "end_reason": "stalled",
+   "steps": 155
+  },
+  {
+   "savestate": "gcn_peach_beach.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.1448197364807129,
+   "end_reason": "stalled",
+   "steps": 135
+  },
+  {
+   "savestate": "gcn_waluigi_stadium.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.11537802219390869,
+   "end_reason": "stalled",
+   "steps": 488
+  },
+  {
+   "savestate": "gcn_waluigi_stadium.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.11552459001541138,
+   "end_reason": "stalled",
+   "steps": 435
+  },
+  {
+   "savestate": "gcn_waluigi_stadium.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.1378016471862793,
+   "end_reason": "stalled",
+   "steps": 452
+  },
+  {
+   "savestate": "gcn_waluigi_stadium.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.11900174617767334,
+   "end_reason": "stalled",
+   "steps": 472
+  },
+  {
+   "savestate": "gcn_waluigi_stadium.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.11554741859436035,
+   "end_reason": "stalled",
+   "steps": 400
+  },
+  {
+   "savestate": "luigi_circuit.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.18722254037857056,
+   "end_reason": "stalled",
+   "steps": 262
+  },
+  {
+   "savestate": "luigi_circuit.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.18624866008758545,
+   "end_reason": "stalled",
+   "steps": 324
+  },
+  {
+   "savestate": "luigi_circuit.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.18653357028961182,
+   "end_reason": "stalled",
+   "steps": 192
+  },
+  {
+   "savestate": "luigi_circuit.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.21268045902252197,
+   "end_reason": "stalled",
+   "steps": 445
+  },
+  {
+   "savestate": "luigi_circuit.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.21328872442245483,
+   "end_reason": "stalled",
+   "steps": 626
+  },
+  {
+   "savestate": "mario_circuit.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.1519739031791687,
+   "end_reason": "stalled",
+   "steps": 628
+  },
+  {
+   "savestate": "mario_circuit.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.15279388427734375,
+   "end_reason": "stalled",
+   "steps": 660
+  },
+  {
+   "savestate": "mario_circuit.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.1704915165901184,
+   "end_reason": "stalled",
+   "steps": 675
+  },
+  {
+   "savestate": "mario_circuit.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.15794318914413452,
+   "end_reason": "stalled",
+   "steps": 640
+  },
+  {
+   "savestate": "mario_circuit.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.1644877791404724,
+   "end_reason": "stalled",
+   "steps": 594
+  },
+  {
+   "savestate": "moo_moo_meadows.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.19567984342575073,
+   "end_reason": "stalled",
+   "steps": 656
+  },
+  {
+   "savestate": "moo_moo_meadows.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.19874465465545654,
+   "end_reason": "stalled",
+   "steps": 734
+  },
+  {
+   "savestate": "moo_moo_meadows.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.19332808256149292,
+   "end_reason": "stalled",
+   "steps": 957
+  },
+  {
+   "savestate": "moo_moo_meadows.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.18477916717529297,
+   "end_reason": "stalled",
+   "steps": 907
+  },
+  {
+   "savestate": "moo_moo_meadows.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.1938456892967224,
+   "end_reason": "stalled",
+   "steps": 1214
+  },
+  {
+   "savestate": "mushroom_gorge.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.08583062887191772,
+   "end_reason": "stalled",
+   "steps": 102
+  },
+  {
+   "savestate": "mushroom_gorge.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.08232063055038452,
+   "end_reason": "stalled",
+   "steps": 101
+  },
+  {
+   "savestate": "mushroom_gorge.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.09300214052200317,
+   "end_reason": "stalled",
+   "steps": 104
+  },
+  {
+   "savestate": "mushroom_gorge.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.2898018956184387,
+   "end_reason": "stalled",
+   "steps": 918
+  },
+  {
+   "savestate": "mushroom_gorge.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.2900227904319763,
+   "end_reason": "stalled",
+   "steps": 793
+  },
+  {
+   "savestate": "n64_mario_raceway.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.11420327425003052,
+   "end_reason": "stalled",
+   "steps": 146
+  },
+  {
+   "savestate": "n64_mario_raceway.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.111652672290802,
+   "end_reason": "stalled",
+   "steps": 145
+  },
+  {
+   "savestate": "n64_mario_raceway.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.11693155765533447,
+   "end_reason": "stalled",
+   "steps": 143
+  },
+  {
+   "savestate": "n64_mario_raceway.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.12088209390640259,
+   "end_reason": "stalled",
+   "steps": 139
+  },
+  {
+   "savestate": "n64_mario_raceway.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.12014979124069214,
+   "end_reason": "stalled",
+   "steps": 142
+  },
+  {
+   "savestate": "n64_sherbet_land.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.02733767032623291,
+   "end_reason": "stalled",
+   "steps": 77
+  },
+  {
+   "savestate": "n64_sherbet_land.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.025499939918518066,
+   "end_reason": "stalled",
+   "steps": 75
+  },
+  {
+   "savestate": "n64_sherbet_land.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.028955280780792236,
+   "end_reason": "stalled",
+   "steps": 76
+  },
+  {
+   "savestate": "n64_sherbet_land.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.03384757041931152,
+   "end_reason": "stalled",
+   "steps": 80
+  },
+  {
+   "savestate": "n64_sherbet_land.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.03258538246154785,
+   "end_reason": "stalled",
+   "steps": 80
+  },
+  {
+   "savestate": "snes_ghost_valley_2.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.0894196629524231,
+   "end_reason": "stalled",
+   "steps": 89
+  },
+  {
+   "savestate": "snes_ghost_valley_2.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.08725804090499878,
+   "end_reason": "stalled",
+   "steps": 88
+  },
+  {
+   "savestate": "snes_ghost_valley_2.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.09160637855529785,
+   "end_reason": "stalled",
+   "steps": 87
+  },
+  {
+   "savestate": "snes_ghost_valley_2.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.09631603956222534,
+   "end_reason": "stalled",
+   "steps": 88
+  },
+  {
+   "savestate": "snes_ghost_valley_2.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.09525054693222046,
+   "end_reason": "stalled",
+   "steps": 89
+  },
+  {
+   "savestate": "toads_factory.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.1330118179321289,
+   "end_reason": "stalled",
+   "steps": 1134
+  },
+  {
+   "savestate": "toads_factory.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.09916341304779053,
+   "end_reason": "stalled",
+   "steps": 486
+  },
+  {
+   "savestate": "toads_factory.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.0928199291229248,
+   "end_reason": "stalled",
+   "steps": 255
+  },
+  {
+   "savestate": "toads_factory.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.1337909698486328,
+   "end_reason": "stalled",
+   "steps": 1072
+  },
+  {
+   "savestate": "toads_factory.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.09939587116241455,
+   "end_reason": "stalled",
+   "steps": 441
+  },
+  {
+   "savestate": "warios_gold_mine.sav",
+   "perturb_action": 0,
+   "completed": false,
+   "highest_progress": 0.07546252012252808,
+   "end_reason": "stalled",
+   "steps": 90
+  },
+  {
+   "savestate": "warios_gold_mine.sav",
+   "perturb_action": 1,
+   "completed": false,
+   "highest_progress": 0.07255947589874268,
+   "end_reason": "stalled",
+   "steps": 82
+  },
+  {
+   "savestate": "warios_gold_mine.sav",
+   "perturb_action": 2,
+   "completed": false,
+   "highest_progress": 0.12112629413604736,
+   "end_reason": "stalled",
+   "steps": 253
+  },
+  {
+   "savestate": "warios_gold_mine.sav",
+   "perturb_action": 3,
+   "completed": false,
+   "highest_progress": 0.1224108338356018,
+   "end_reason": "stalled",
+   "steps": 141
+  },
+  {
+   "savestate": "warios_gold_mine.sav",
+   "perturb_action": 4,
+   "completed": false,
+   "highest_progress": 0.121867835521698,
+   "end_reason": "stalled",
+   "steps": 163
+  }
+ ]
+}

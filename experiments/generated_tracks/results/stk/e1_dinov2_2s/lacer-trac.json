@@ -1,0 +1,174 @@
+{
+ "track": "lacer-trac",
+ "panel": "validation",
+ "offroad_seconds": 2.0,
+ "teacher": "btr_geometry_teacher_seed831_600k.pt",
+ "road_model": [
+  "e1_dinov2/seed831.pt",
+  "e1_dinov2/seed832.pt"
+ ],
+ "speed": "odometry odometry_pose253_seed831.pt",
+ "mirror": true,
+ "episodes": [
+  {
+   "control": "policy",
+   "condition_id": "start00",
+   "completed": true,
+   "highest_progress": 1.0010221015357117,
+   "end_reason": "completed",
+   "steps": 490
+  },
+  {
+   "control": "policy",
+   "condition_id": "start01",
+   "completed": true,
+   "highest_progress": 1.0005544319915258,
+   "end_reason": "completed",
+   "steps": 505
+  },
+  {
+   "control": "policy",
+   "condition_id": "start02",
+   "completed": true,
+   "highest_progress": 1.0020800085367314,
+   "end_reason": "completed",
+   "steps": 506
+  },
+  {
+   "control": "policy",
+   "condition_id": "start03",
+   "completed": true,
+   "highest_progress": 1.001387395297265,
+   "end_reason": "completed",
+   "steps": 501
+  },
+  {
+   "control": "policy",
+   "condition_id": "start04",
+   "completed": true,
+   "highest_progress": 1.001258023715242,
+   "end_reason": "completed",
+   "steps": 495
+  },
+  {
+   "control": "policy",
+   "condition_id": "start05",
+   "completed": true,
+   "highest_progress": 1.00169743329633,
+   "end_reason": "completed",
+   "steps": 492
+  },
+  {
+   "control": "policy",
+   "condition_id": "start06",
+   "completed": true,
+   "highest_progress": 1.0017813456048204,
+   "end_reason": "completed",
+   "steps": 500
+  },
+  {
+   "control": "policy",
+   "condition_id": "start07",
+   "completed": true,
+   "highest_progress": 1.0014249806622961,
+   "end_reason": "completed",
+   "steps": 503
+  },
+  {
+   "control": "policy",
+   "condition_id": "start08",
+   "completed": true,
+   "highest_progress": 1.0003187663877684,
+   "end_reason": "completed",
+   "steps": 487
+  },
+  {
+   "control": "policy",
+   "condition_id": "start09",
+   "completed": false,
+   "highest_progress": 0.10634783153073209,
+   "end_reason": "offroad",
+   "steps": 82
+  },
+  {
+   "control": "policy",
+   "condition_id": "start10",
+   "completed": true,
+   "highest_progress": 1.0004033175066533,
+   "end_reason": "completed",
+   "steps": 498
+  },
+  {
+   "control": "policy",
+   "condition_id": "start11",
+   "completed": true,
+   "highest_progress": 1.000485359013267,
+   "end_reason": "completed",
+   "steps": 478
+  },
+  {
+   "control": "policy",
+   "condition_id": "start12",
+   "completed": true,
+   "highest_progress": 1.0002113549825569,
+   "end_reason": "completed",
+   "steps": 482
+  },
+  {
+   "control": "policy",
+   "condition_id": "start13",
+   "completed": true,
+   "highest_progress": 1.0010831030269751,
+   "end_reason": "completed",
+   "steps": 506
+  },
+  {
+   "control": "policy",
+   "condition_id": "start14",
+   "completed": true,
+   "highest_progress": 1.001639780658062,
+   "end_reason": "completed",
+   "steps": 495
+  },
+  {
+   "control": "policy",
+   "condition_id": "start15",
+   "completed": true,
+   "highest_progress": 1.000282445453805,
+   "end_reason": "completed",
+   "steps": 486
+  },
+  {
+   "control": "policy",
+   "condition_id": "start16",
+   "completed": true,
+   "highest_progress": 1.0000927643954092,
+   "end_reason": "completed",
+   "steps": 494
+  },
+  {
+   "control": "policy",
+   "condition_id": "start17",
+   "completed": true,
+   "highest_progress": 1.001936781863041,
+   "end_reason": "completed",
+   "steps": 495
+  },
+  {
+   "control": "policy",
+   "condition_id": "start18",
+   "completed": true,
+   "highest_progress": 1.0009319331096156,
+   "end_reason": "completed",
+   "steps": 491
+  },
+  {
+   "control": "policy",
+   "condition_id": "start19",
+   "completed": true,
+   "highest_progress": 1.0004348929919582,
+   "end_reason": "completed",
+   "steps": 498
+  }
+ ]
+}

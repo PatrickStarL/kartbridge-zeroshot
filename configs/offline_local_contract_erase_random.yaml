@@ -1,5 +1,5 @@
-# The offline testbed of offline_local_contract.yaml with one arm of the track-erasure study (exploration branch
-# qingyang/grl-offline, 2026-11-22) on the contract's logs: the same frozen encoder with as many random whitened
+# The offline testbed of offline_local_contract.yaml with one arm of the track-erasure study
+# (experiments/track_erasure/) on the contract's logs: the same frozen encoder with as many random whitened
 # directions erased as LEACE erases: the control for the amount of change.
 
 seed: 831

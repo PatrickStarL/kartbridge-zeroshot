@@ -1,6 +1,6 @@
 """A fixed mask on the frames: some pixels are replaced by a fill, in training and at test time alike.
 
-The background-masking arm of the track-erasure study (exploration branch qingyang/grl-offline, 2026-11-22): the
+The background-masking arm of the track-erasure study (experiments/track_erasure/): the
 cells of the far background that the baseline's steering relied on most on the training tracks, filled with the mean
 training frame. It is part of the observation, so the evaluation and the probes see it too.
 

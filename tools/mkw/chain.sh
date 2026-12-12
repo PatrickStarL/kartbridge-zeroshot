@@ -43,8 +43,8 @@ models() {
     dinov2) echo checkpoints/road_rgb253_combined_dinov2_seed83{1,2,3,4}.pt ;; # record 4.21
     baseline) echo checkpoints/road_rgb253_combined_seed83{1,2,3,4}.pt ;;      # the baseline, record 4.21
     contract) echo runs/road_models/contract/seed83{1,2,3,4}.pt ;;             # the contract's main method, once trained
-    ref_*) echo runs/ref_models/${1#ref_}/seed83{1,2}.pt ;;                 # Jianuo's reference rows, outside the contract (E1/E3 data)
-    jianuo_*) echo runs/road_models/$1/seed83{1,2}.pt ;;                    # Jianuo's contract rows
+    e1_*) echo runs/road_models/$1/seed83{1,2}.pt ;;                        # experiments/generated_tracks, outside the contract
+    depth_anything|dinov2_depth_anything) echo runs/road_models/$1/seed83{1,2}.pt ;;  # experiments/depth_anything
     *) echo "unknown models: $1" >&2; return 1 ;;
   esac
 }

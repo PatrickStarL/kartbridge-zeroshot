@@ -1,5 +1,5 @@
-# The offline testbed of offline_local_contract.yaml with one arm of the track-erasure study (exploration branch
-# qingyang/grl-offline, 2026-11-22) on the contract's logs: the encoder is pushed to make the training track hard
+# The offline testbed of offline_local_contract.yaml with one arm of the track-erasure study
+# (experiments/track_erasure/) on the contract's logs: the encoder is pushed to make the training track hard
 # to name (the confusion loss of kartbridge/rl/track_adversary.py), at the weight of the old study's judged arm.
 
 seed: 831

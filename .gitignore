@@ -15,6 +15,6 @@ sim/
 # assets may be a link to the game data elsewhere (docs/USAGE.md); a trailing slash would match only a folder.
 /assets
 
-# The checkpoints that the documents cite, and the small probes of experiments/stk_btr, are tracked.
+# The checkpoints that the documents cite, and the small probes of experiments/wiirl_btr_road_mask, are tracked.
 !checkpoints/*.pt
-!experiments/stk_btr/src/*.npz
+!experiments/wiirl_btr_road_mask/src/*.npz
