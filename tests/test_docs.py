@@ -1,54 +1,65 @@
-"""The documents stay within the budgets docs/README.md sets, the records are listed, and every relative link of
-every Markdown file points at a file of the repository."""
+"""The documents keep their shape: every study under experiments/ has a README with the shared sections and a
+reproduce.sh that bash can parse, the overview lists every study, the checkpoint manifest lists every checkpoint with
+its SHA-256, the documents are in English, and every relative link of every Markdown file points at a file."""
+import hashlib
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).parent.parent
-DOCS = ROOT / 'docs'
-RECORD_BUDGET = 'a record'
-README_SECTION = "`README.md` (the framework's section)"
+EXPERIMENTS = ROOT / 'experiments'
+SECTIONS = ['## Question', '## Method', '## Configs and checkpoints', '## Reproduce', '## Results', '## Limits',
+            '## Files']
 
 
-def budgets():
-    """The budget table of docs/README.md, from a document (or RECORD_BUDGET) to its limit in characters."""
-    readme = (DOCS / 'README.md').read_text(encoding='utf-8')
-    rows = re.findall(r'^\| (`[^`]+`(?: \([^)]*\))?|' + RECORD_BUDGET + r') \| ([\d,]+) \|$', readme, re.MULTILINE)
-    return {name: int(limit.replace(',', '')) for name, limit in rows}
-
-
-def text_of(name):
-    """The text a budget counts: a whole document, or for the root README the framework's section only."""
-    if name == README_SECTION:
-        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
-        start = readme.index('## The shared framework')
-        return readme[start:readme.index('\n## ', start)]
-    return (ROOT / name.strip('`')).read_text(encoding='utf-8')
-
-
-def records():
-    return sorted(path for path in (DOCS / 'records').glob('*.md') if path.name != 'README.md')
-
-
-def test_every_budgeted_document_stays_within_its_budget():
-    limits = budgets()
-    assert README_SECTION in limits and '`docs/CONTRACT.md`' in limits and RECORD_BUDGET in limits
-    for name, limit in limits.items():
-        if name != RECORD_BUDGET:
-            assert len(text_of(name)) <= limit, f'{name}: {len(text_of(name))} characters, budget {limit}'
-
-
-def test_every_record_stays_within_the_record_budget_and_is_listed_in_the_results():
-    limit = budgets()[RECORD_BUDGET]
-    results = (DOCS / 'RESULTS.md').read_text(encoding='utf-8')
-    for path in records():
-        assert len(path.read_text(encoding='utf-8')) <= limit, path.name
-        assert f'records/{path.name}' in results, f'{path.name} is not listed in RESULTS.md section 6'
+def studies():
+    return sorted(path for path in EXPERIMENTS.iterdir() if path.is_dir())
 
 
 def markdown_files():
     """Every Markdown file of the repository, without run output, game data and environments."""
     skip = {'runs', 'assets', '.venv', '.git'}
     return sorted(path for path in ROOT.rglob('*.md') if not skip & set(path.relative_to(ROOT).parts))
+
+
+def test_every_study_has_a_readme_with_the_shared_sections_in_order():
+    for study in studies():
+        text = (study / 'README.md').read_text(encoding='utf-8')
+        headings = [line for line in text.splitlines() if line.startswith('## ')]
+        assert headings == SECTIONS, f'{study.name}: {headings}'
+
+
+@pytest.mark.skipif(shutil.which('bash') is None, reason='needs bash')
+def test_every_study_has_a_reproduce_script_that_bash_can_parse():
+    for study in studies():
+        script = study / 'reproduce.sh'
+        assert script.exists(), f'{study.name} has no reproduce.sh'
+        result = subprocess.run(['bash', '-n', str(script)], capture_output=True, text=True)
+        assert result.returncode == 0, f'{study.name}/reproduce.sh: {result.stderr}'
+
+
+def test_the_overview_lists_every_study():
+    overview = (EXPERIMENTS / 'README.md').read_text(encoding='utf-8')
+    for study in studies():
+        assert f'({study.name}/README.md)' in overview, f'{study.name} is not in experiments/README.md'
+
+
+def test_the_checkpoint_manifest_lists_every_checkpoint_with_its_hash():
+    manifest = (ROOT / 'checkpoints' / 'README.md').read_text(encoding='utf-8')
+    rows = dict(re.findall(r'^\| `([^`]+\.pt)` \|.*\| `([0-9a-f]{64})` \|$', manifest, re.MULTILINE))
+    files = sorted(path.name for path in (ROOT / 'checkpoints').glob('*.pt'))
+    assert sorted(rows) == files
+    for name in files:
+        assert hashlib.sha256((ROOT / 'checkpoints' / name).read_bytes()).hexdigest() == rows[name], name
+
+
+def test_the_documents_are_in_english():
+    cjk = re.compile(r'[぀-ヿ㐀-䶿一-鿿가-힯]')
+    for path in markdown_files():
+        assert not cjk.search(path.read_text(encoding='utf-8')), path.relative_to(ROOT)
 
 
 def test_every_relative_link_of_every_markdown_file_points_at_a_file():

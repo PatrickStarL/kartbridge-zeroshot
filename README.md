@@ -12,13 +12,13 @@
 
 Pixel-based reinforcement learning can overfit to its training tracks. A Beyond The Rainbow (BTR) agent trained on 253 SuperTuxKart (STK) tracks finishes 37% of the starts on 30 unseen STK tracks. The same algorithm trained on the true road state finishes 99%. Frozen, and following the route of the game's computer-controlled karts, that driver also finishes 71% of the starts in Mario Kart Wii (MKW) without any MKW training. Control transfers between the games; reading the road from pixels is the hard part.
 
-KartBridge therefore separates perception from steering through a shared road state: five centre-line points ahead of the kart and its speed. A small head on frozen DINOv2 features reads the road from the last four frames, a speed estimator reads the speed, and the frozen driver steers from that reading. Trained only in STK, KartBridge finishes 73% of the unseen STK starts and 23% of the MKW starts, against 5% for BTR and 9% for a planner written for MKW.
+KartBridge therefore separates perception from steering through a shared road state: five centre-line points ahead of the kart and its speed. A small head on frozen DINOv2 features reads the road from the last four frames, a speed estimator reads the speed, and the frozen driver steers from that reading. Trained only in STK, KartBridge finishes 73% of the unseen STK starts and 23% of the MKW starts, against 5% for BTR† and 9% for a planner written for MKW.
 
-Road readers that score alike on unseen STK tracks (73–76%) differ widely in MKW (3–28%). Performance in the source simulator alone did not tell which reader would transfer.
+Road readers that score alike on unseen STK tracks (73–76%) differ widely in MKW (3–28%†). Performance in the source simulator alone did not tell which reader would transfer.
 
 ![Held-out STK tracks did not separate road readers that differ in Mario Kart Wii](docs/media/transfer.png)
 
-*Starts finished on the unseen STK tracks against starts finished in Mario Kart Wii. Training the reader with 3 of the 6 frame sources and 2 of the 5 augmentations finishes 3 points more STK starts [−2, +9] and 19 points fewer MKW starts [−32, −8].*
+*Starts finished on the unseen STK tracks against starts finished in Mario Kart Wii. Training the reader with 3 of the 6 frame sources and 2 of the 5 augmentations finishes 3 points more STK starts [−2, +9] and 19 points fewer MKW starts [−32, −8]†.*
 
 ## Method
 
@@ -36,28 +36,28 @@ Starts finished (%) with 95% intervals from resampling tracks; progress is the m
 
 | Kind | Method | STK finished | STK progress | MKW finished | MKW progress |
 |---|---|---|---|---|---|
-| Reference | Driving straight | 6 [0, 15] | 24 | 0 | 14 |
-| Reference | Random steering | 5 [1, 11] | 21 | 0 | 12 |
+| Reference | Driving straight | 6 [0, 15]† | 24† | 0 | 14 |
+| Reference | Random steering | 5 [1, 11]† | 21† | 0 | 12 |
 | A* search | Minimap planner (reads MKW's minimap) | – | – | 9 [3, 18] | 27 |
-| Pixel RL | BTR | 37 [24, 51] | 60 | 5 [0, 13] | 16 |
+| Pixel RL | BTR | 37 [24, 51] | 60 | 5 [0, 13]† | 16† |
 | Pixel RL | BTR + auxiliary loss | 53 [38, 67] | 75 | 7 [1, 15] | 28 |
-| Imitation | Action student | 46 [30, 62] | 65 | 1 [0, 3] | 17 |
+| Imitation | Action student | 46 [30, 62] | 65 | 1 [0, 3]† | 17† |
 | Privileged | Oracle driver (true road) | 99 [98, 100] | 100 | 71 [56, 85] | 83 |
 | **Ours** | **KartBridge** | **73 [59, 86]** | **86** | **23 [12, 35]** | **49** |
 
-- On the unseen STK tracks KartBridge finishes 36 points more starts than BTR [+21, +51]. In MKW it leads BTR by 18 points [+9, +28] and the minimap planner by 13 [+2, +26].
+- On the unseen STK tracks KartBridge finishes 36 points more starts than BTR [+21, +51]†. In MKW it leads BTR by 18 points [+9, +28]† and the minimap planner by 13 [+2, +26].
 - On the two final STK test tracks, scored once, it finishes 60% of the starts (24 of 40).
 - In three-lap MKW races it finishes 6 of the 32 tracks, one of them after the game's own rescue, at a median of 1.34 times the computer-controlled karts' median time on those six.
 
 ![One Mario Kart Wii start, four policies: only KartBridge finishes](docs/media/same_start.gif)
 
-*One Mario Kart Wii start on Peach Beach, four policies. Top left: an earlier version of KartBridge, trained on 113 more tracks ([docs/RESULTS.md](docs/RESULTS.md)), finishes the lap in 46 s. Top right: pixel BTR trained on 3 tracks. Bottom left: pixel BTR trained on 253 tracks. Bottom right: the minimap planner. A panel fades once its policy fails.*
+*One Mario Kart Wii start on Peach Beach, four policies. Top left: an earlier version of KartBridge, trained on 113 more tracks ([experiments/road_reader_variants](experiments/road_reader_variants/README.md)), finishes the lap in 46 s. Top right: pixel BTR trained on 3 tracks. Bottom left: pixel BTR trained on 253 tracks. Bottom right: the minimap planner. A panel fades once its policy fails.*
 
-- Of the 124 MKW starts KartBridge fails, the oracle driver passes the failure point in 118. Its reading 30 m ahead is off by 4.5 m on average on unseen STK tracks and by 6.9 m in MKW.
+- Of the 124 MKW starts KartBridge fails, the oracle driver passes the failure point in 118. Its reading 30 m ahead is off by 4.5 m on average on unseen STK tracks and by 6.9 m in MKW.†
 
 ![Failures in Mario Kart Wii by kind of road](docs/media/failures.png)
 
-*Failures per five laps' length of each kind of road in Mario Kart Wii, with 95% intervals. On single roads, 84% of the distance KartBridge drives, it fails about a quarter as often as BTR. At forks even the oracle driver fails often.*
+*Failures per five laps' length of each kind of road in Mario Kart Wii, with 95% intervals. On single roads, 84% of the distance KartBridge drives, it fails about a quarter as often as BTR. At forks even the oracle driver fails often.†*
 
 | Fork: takes the wrong street and turns round | Wide plaza: loses the road | No barrier: falls off the edge |
 |---|---|---|
@@ -65,57 +65,74 @@ Starts finished (%) with 95% intervals from resampling tracks; progress is the m
 
 *An earlier version of KartBridge failing in Mario Kart Wii.*
 
-[docs/RESULTS.md](docs/RESULTS.md) holds every number measured under the shared evaluation, with what it rests on.
+† The per-start results behind these numbers are not in this repository. Every other number is recomputed from the saved results in [experiments/](experiments/README.md), where each study gives what it rests on and what limits it. The BTR row is BTR's original learner trained under the benchmark's rules on the dataset release v2 ([mask_readers_v2](experiments/mask_readers_v2/README.md)); BTR + auxiliary loss is pixel BTR with a road head on 253 tracks ([baselines](experiments/baselines/README.md)).
 
-## The shared framework: `kartbridge`
+## Repository
 
-`kartbridge` is the team's framework for learning to drive SuperTuxKart tracks never seen in training, and then Mario Kart Wii, from frames only. One contract fixes for every method the training tracks and the unseen ones, the kinds of labelled frames and how they are collected, the augmentations, and the evaluation with its measures. Results of different methods and teammates can therefore be set side by side, and an ablation changes one thing.
+```
+kartbridge/          the package, one subpackage per function
+  env/               the SuperTuxKart environment, road geometry, start preparation
+  data/              collection, checks, augmentations, reading logs
+  models/            road models and their encoders, the segmenter, odometry, the BTR network
+  rl/                the BTR learner and training, the offline testbed, distillation, track erasure
+  pipeline/          the road reader that feeds the frozen teacher
+  eval/              closed-loop evaluation, the 30 unseen tracks, reports, offline scores
+  procgen/           the procedural track generator
+  contract.py        reads configs/contract/
+configs/             one file per method; the benchmark's rules in configs/contract/
+experiments/         one folder per study: README, reproduce.sh, saved results; tables.json
+checkpoints/         the trained models the studies cite, with a manifest
+tools/
+  setup/             game data, add-on tracks, kart variants, the dataset, slim checkpoints
+  run/               long runs that resume after a crash, the tables, helpers
+  mkw/               the Mario Kart Wii driver (Dolphin)
+tests/               the benchmark's rules, the scoring, the learners, the tables and the documents
+docs/                setup, the benchmark, Mario Kart Wii, and this page's figures
+```
 
 | Start here | |
 |---|---|
-| [docs/README.md](docs/README.md) | The documents and the terms |
-| [docs/CONTRACT.md](docs/CONTRACT.md) | The rules, and the three files that hold them in `configs/contract/` |
-| [docs/USAGE.md](docs/USAGE.md) | Setup, a quick check on two tracks, the dataset, training, scoring |
-| [docs/METHODS.md](docs/METHODS.md) | The methods kept: the pipeline of road models and a teacher, pixel BTR, the student, the offline testbed |
-| [docs/RESULTS.md](docs/RESULTS.md) | What has been measured, with intervals, in the contract or as a reference |
-| [docs/MARIO_KART.md](docs/MARIO_KART.md) | Zero-shot scoring in Mario Kart Wii; [docs/MARIO_KART_LINUX.md](docs/MARIO_KART_LINUX.md) for a native Linux build of Dolphin |
+| [docs/setup.md](docs/setup.md) | From a clone to a score: the environment, the game data, a quick check on two tracks, the dataset, training, scoring |
+| [docs/benchmark.md](docs/benchmark.md) | The rules every method follows: the task, the track splits, the dataset, the augmentations, the evaluation and its measures |
+| [experiments/README.md](experiments/README.md) | Every study, its result and how to reproduce it |
+| [docs/mario_kart_wii.md](docs/mario_kart_wii.md) | Zero-shot scoring in Mario Kart Wii |
+| [checkpoints/README.md](checkpoints/README.md) | The trained models, with their configs and hashes |
 
 ```bash
 uv sync --locked && uv run python tools/setup/fetch_assets.py && uv run pytest
 ```
 
-It needs Linux on x86-64, Python 3.12 and `uv`; PyTorch is pinned to its CUDA 12.8 build. The exploration behind the framework, with its 39 records, is in the team's archive, which is not public; the documents cite those records by number.
+It needs Linux on x86-64, Python 3.12 and `uv`; PyTorch is pinned to its CUDA 12.8 build. `pyproject.toml` and `uv.lock` pin the environment. DINOv2's weights are not in `checkpoints/`: `torch.hub` downloads them on first use. `experiments/wiirl_btr_road_mask/` is a separate project with its own environment.
 
-## Repository
+## Reproducing the results
 
-```
-kartbridge/            the framework, one package per function
-  env/               the SuperTuxKart environment, road geometry, start preparation
-  data/              collection, checks, augmentations, reading logs
-  models/            road models and their encoders, the segmenter, odometry, the BTR network
-  rl/                BTR learner and training, the offline testbed, distillation
-  pipeline/          the road reader that feeds the frozen teacher
-  eval/              closed-loop evaluation, the 30 unseen tracks, reports, offline scores
-  contract.py        reads configs/contract/
-configs/             one file per experiment; the contract in configs/contract/
-tools/
-  setup/             game data, add-on tracks, physics variants, the dataset, slim checkpoints
-  run/               long runs that resume after a crash, and their helpers
-  mkw/               the Mario Kart Wii driver (Dolphin)
-tests/               the contract, the scoring rules, the learners, the documents' budgets
-checkpoints/         the checkpoints the documents cite, each under 8 MB
-results/             saved evaluations, per track and per start (results/README.md)
-experiments/         studies that do not run on the framework (experiments/README.md)
-docs/                the documents (docs/README.md), the records, and this page's figures in docs/media/
-```
+Each study's `reproduce.sh` runs its steps; [experiments/README.md](experiments/README.md) says which levels each study offers.
 
-`kartbridge`, `configs`, `tools` and `tests` are the framework; `pyproject.toml` and `uv.lock` pin its environment. DINOv2's weights are not in `checkpoints/`: `torch.hub` downloads them on first use. Each folder under `experiments/` has its own README and its own way to run.
+1. **Tables**, minutes, no simulator: every number of the studies' READMEs from the saved results.
+
+   ```bash
+   uv run python tools/run/tables.py --check
+   ```
+
+2. **Evaluate** a tracked checkpoint in the simulator, two to three hours a method on a T4, for example the baseline pipeline on the 30 unseen tracks:
+
+   ```bash
+   bash experiments/road_reader_variants/reproduce.sh evaluate
+   ```
+
+3. **Train** a method from the dataset release, then evaluate it, hours to days a method:
+
+   ```bash
+   bash experiments/main_method/reproduce.sh train && bash experiments/main_method/reproduce.sh evaluate
+   ```
+
+Rendering is not pixel-reproducible between runs, so a second evaluation differs by a few starts; the scripts print the paired difference from the saved run.
 
 ## Data, game files and weights
 
-- SuperTuxKart 1.5 and its add-on tracks are downloaded by `tools/setup/fetch_assets.py` and `tools/setup/fetch_addons.py` ([docs/USAGE.md](docs/USAGE.md)).
-- The road readers train on a released collection of labelled STK frames, about 14.5 GB. It is not public; it is available from the authors on request ([docs/USAGE.md](docs/USAGE.md) section 4).
-- Mario Kart Wii needs your own copy of the game. This repository contains no game files, savestates or emulator builds; [docs/MARIO_KART.md](docs/MARIO_KART.md) explains the setup. This project is not affiliated with or endorsed by Nintendo. Mario Kart Wii screenshots and clips appear on this page (`docs/media/`) for research illustration only.
+- SuperTuxKart 1.5 and its add-on tracks are downloaded by `tools/setup/fetch_assets.py` and `tools/setup/fetch_addons.py` ([docs/setup.md](docs/setup.md)).
+- The road readers train on a released collection of labelled STK frames, about 14.5 GB. It is not public; it is available from the authors on request ([docs/setup.md](docs/setup.md) section 4).
+- Mario Kart Wii needs your own copy of the game. This repository contains no game files, savestates or emulator builds; [docs/mario_kart_wii.md](docs/mario_kart_wii.md) explains the setup. This project is not affiliated with or endorsed by Nintendo. Mario Kart Wii screenshots and clips appear on this page (`docs/media/`) for research illustration only.
 
 ## License and acknowledgements
 
