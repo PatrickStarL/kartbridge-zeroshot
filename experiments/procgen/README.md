@@ -1,82 +1,82 @@
-# procgen：程序化 STK 赛道生成器
+# procgen: a procedural SuperTuxKart track generator
 
-随机生成 SuperTuxKart 赛道，用来训练不依赖具体赛道的驾驶策略。生成结果就是普通的 STK 赛道文件夹（`track.xml`、`scene.xml`、`quads.xml`、`graph.xml`、`materials.xml` 和一个 `.spm` 网格），pystk2 像加载官方赛道一样加载它们：物理、渲染、卡丁车都相同，`distance_down_track` 等赛道进度信息也正常可用。
+Generates random SuperTuxKart tracks, to train driving policies that do not depend on particular tracks. The output is an ordinary STK track folder (`track.xml`, `scene.xml`, `quads.xml`, `graph.xml`, `materials.xml` and one `.spm` mesh), which pystk2 loads like an official track: physics, rendering and karts are the same, and track progress such as `distance_down_track` works as usual.
 
-每条赛道只由编号决定（编号就是随机种子），同一编号重复生成的结果逐字节相同。
+A track is set by its number alone (the number is the random seed): generating the same number again gives a byte-identical result.
 
-![v3 的 9 种场景风格](docs/v3_biomes.jpg)
+![The nine scene styles of v3](docs/v3_biomes.jpg)
 
-## 文件
+## Files
 
 ```
-proc_track.py     v1 / v2 生成器（--edges 1 为 v2），也提供 v3 复用的几何工具
-proc_track3.py    v3 生成器（场景风格、地形、桥、隧道、STK 场景物体）
-lib_sizes.json    STK 场景物体库每个物体的包围盒、是否有碰撞、是否有动画；v3 摆放物体时用
-lib_sizes.py      重新生成 lib_sizes.json：python lib_sizes.py lib_sizes.json
-load_check.py     在 pystk2 里逐条加载并开 40 步，打印 START/OK，用来找出会让 STK 崩溃的赛道
-generate.sh       并行生成 + 全部加载检查
-docs/             预览图
+proc_track.py     v1 / v2 generator (--edges 1 for v2), and the geometry tools that v3 reuses
+proc_track3.py    v3 generator (scene styles, terrain, bridges, tunnels, STK scene objects)
+lib_sizes.json    per object of STK's scene-object library: bounding box, collision, animation; v3 uses it to place objects
+lib_sizes.py      rebuilds lib_sizes.json: python lib_sizes.py lib_sizes.json
+load_check.py     loads each track in pystk2 and drives 40 steps, printing START/OK, to find tracks that crash STK
+generate.sh       parallel generation, then the load check of every track
+docs/             preview images
 ```
 
-## 用法
+## Usage
 
-环境：pystk2 0.7.4（STK 1.5 数据在 `~/.cache/PySuperTuxKart2/1.5/data`，pystk2 首次运行时下载；生成器要从这里读贴图和场景物体库）、numpy；画预览图需要 matplotlib。只在 Linux/WSL 上测试过。
+Requirements: pystk2 0.7.4 (the STK 1.5 data in `~/.cache/PySuperTuxKart2/1.5/data`, downloaded by pystk2 on its first run; the generator reads textures and the scene-object library from there) and numpy; matplotlib for the previews. Tested on Linux and WSL only.
 
 ```bash
-cd procgen
-bash generate.sh                     # v3：pv3_00000..pv3_01011（1000 条训练 + 12 条验证），然后加载检查
-N=24 JOBS=2 bash generate.sh         # 先试 24 条
+cd experiments/procgen
+bash generate.sh                     # v3: pv3_00000..pv3_01011 (1000 for training + 12 for validation), then the load check
+N=24 JOBS=2 bash generate.sh         # try 24 tracks first
 GEN=v2 PREFIX=pe bash generate.sh    # v2
-python proc_track3.py --n 12 --start 0 --prefix pv3 --preview layouts.png   # 单独生成并画俯视图
+python proc_track3.py --n 12 --start 0 --prefix pv3 --preview layouts.png   # generate alone and draw the top views
 ```
 
-赛道默认写到 pystk2 自己的赛道目录，生成后 `pystk2.list_tracks()` 就能看到，`RaceConfig(track="pv3_00042")` 直接使用。加载检查结果写在 `<data>/pv3_loadcheck.txt`，有 CRASH 时不要拿这批赛道训练。
+The tracks are written to pystk2's own track folder by default. After generation `pystk2.list_tracks()` lists them, and `RaceConfig(track="pv3_00042")` uses one directly. The load check writes `<data>/pv3_loadcheck.txt`; if it reports a CRASH, do not train on that batch.
 
-注意：`proc_track3.py` 第一次运行时会把几条非评测赛道的天空盒复制到 `data/textures/`（文件名前缀 `procsky_`），之后的赛道才能引用它们。
+On its first run `proc_track3.py` copies the skyboxes of a few tracks that are not evaluated into `data/textures/` (file names start with `procsky_`), so that later tracks can use them.
 
-我们的实验：`pv3_00000`–`pv3_00999` 训练，`pv3_01000`–`pv3_01011` 做生成赛道上的验证集。
+Our experiments trained on `pv3_00000`–`pv3_00999` and used `pv3_01000`–`pv3_01011` as the validation set of generated tracks.
 
-## 怎样生成一条赛道
+## How a track is generated
 
-| 步骤 | v1 | v2 | v3 |
+| Step | v1 | v2 | v3 |
 |---|---|---|---|
-| 布局 | 网格式 70%（随机多格形的边界，转角抖动后磨圆，产生 S 弯、U 弯、发夹弯）、放射式 30%（随机极坐标控制点的闭合样条）；长 500–1600 m；弯道半径过小或赛道两段离得太近就重抽 | 同 v1 | 先抽布局类型：网格式 55%、八字形 20%、放射式 25%，抽不到合格的再在同类型里重抽，比例不会偏；长 500–1700 m；八字形只允许交叉点这一处靠近 |
-| 宽度 | 7–14 m，最多 ±25% 平滑变化 | 同 v1 | 5.5–16 m（15% 的赛道是 5–7 m 的窄路），另有 0–3 处收窄到约 55–80% 的窄口 |
-| 高度 | 80% 的赛道有 0–15 m 幅度的起伏，最大坡度 8–18% | 同 v1 | 80% 的赛道有 0–20 m 幅度的起伏，最大坡度 8–20% |
-| 路边 | 路面与地面齐平，路肩斜坡下到地面；随机墙段 | 路边加土堤或路堑，深度图里能看到边界 | v2 的路边和墙段；0–3 段隧道（带洞口立面）；装饰性天桥；红白或彩色路肩（无 / 只在弯道 / 全程） |
-| 交叉 | 无 | 无 | 八字形的交叉处是真正的桥：桥面、栏杆、桥墩，下层道路从桥下穿过 |
-| 地形 | 平地 | 平地 | 高度场：路边小丘，远处 20–160 m 的山，部分风格有湖或海（水面碰到即重置）；室内风格是一个大房间（地板、墙、天花板） |
-| 外观 | 从 STK 共享贴图里随机挑路面、地面、墙面 | 同 v1 | 9 种场景风格（森林、丛林、沙漠、雪地、农场、城市、海滩、室内、通用），每种风格有自己的一组路面/地面/墙面贴图；每条赛道 1–3 种路面分段切换 |
-| 物体 | 方块、柱子、简单的树 | 同 v1 | STK 场景物体库里该风格的树、灌木、房子、栅栏、路灯等（就是官方赛道用的那些模型），近处成排、远处散布；路上放道具箱、香蕉、氮气 |
-| 天空光照 | 随机天空盒、太阳方向和颜色、雾 | 同 v1 | 白天 / 日落 / 黄昏 / 阴天四种氛围，天空盒来自非评测赛道或纯色天空 |
+| Layout | Grid 70% (the boundary of a random polyomino, its corners jittered and rounded, which gives S-bends, U-turns and hairpins), radial 30% (a closed spline through random polar control points); 500–1600 m long; drawn again when a bend is too tight or two parts of the track come too close | As v1 | The layout type is drawn first: grid 55%, figure-eight 20%, radial 25%. A layout that fails is drawn again within its type, so the shares do not drift; 500–1700 m long; a figure-eight may come close to itself only at its crossing |
+| Width | 7–14 m, changing smoothly by at most ±25% | As v1 | 5.5–16 m (15% of the tracks are narrow roads of 5–7 m), with 0–3 narrowings to about 55–80% |
+| Height | 80% of the tracks rise and fall by 0–15 m, with a maximum gradient of 8–18% | As v1 | 80% of the tracks rise and fall by 0–20 m, with a maximum gradient of 8–20% |
+| Roadside | The road is level with the ground, with a shoulder sloping down to it; random wall segments | Embankments or cuttings beside the road, so that the edge shows in the depth image | v2's roadside and walls; 0–3 tunnels with portal facades; decorative overpasses; red-and-white or coloured kerbs (none, in bends only, or everywhere) |
+| Crossings | None | None | The crossing of a figure-eight is a real bridge, with deck, railings and piers; the lower road passes underneath |
+| Terrain | Flat | Flat | A height field: small hills beside the road, mountains 20–160 m away, and in some styles a lake or sea (touching the water resets the kart); the indoor style is one large room with floor, walls and ceiling |
+| Appearance | Road, ground and wall textures picked at random from STK's shared textures | As v1 | Nine scene styles (forest, jungle, desert, snow, farm, city, beach, indoor, generic), each with its own road, ground and wall textures; 1–3 road surfaces per track, switching by segment |
+| Objects | Boxes, pillars, simple trees | As v1 | Trees, bushes, houses, fences, street lamps and more from STK's scene-object library for the style (the models the official tracks use), in rows near the road and scattered further out; item boxes, bananas and nitro on the road |
+| Sky and light | Random skybox, sun direction and colour, fog | As v1 | Four moods: day, sunset, dusk and overcast; skyboxes from tracks that are not evaluated, or a plain sky |
 
-所有版本最后都写出驾驶线（`quads.xml` / `graph.xml`）和两条检查线，保证圈数和进度计算正确。
+Every version ends by writing the driveline (`quads.xml`, `graph.xml`) and two check lines, so that laps and progress are counted correctly.
 
-v3 不使用 9 条评测赛道（lighthouse、zengarden、hacienda、scotland、snowmountain、olivermath、black_forest、cocoa_temple、sandtrack）的任何模型、天空盒或赛道专属贴图；用到的贴图和场景物体来自 STK 的共享库，官方赛道也用这些素材。
+v3 uses no model, skybox or track-specific texture of the 9 evaluation tracks (lighthouse, zengarden, hacienda, scotland, snowmountain, olivermath, black_forest, cocoa_temple, sandtrack). Its textures and scene objects come from STK's shared library, which the official tracks also use.
 
-![真实赛道与 v1/v2/v3 的画面和深度](docs/real_v1_v2_v3.jpg)
+![A real track and v1, v2 and v3: frames and depth](docs/real_v1_v2_v3.jpg)
 
-v3 布局俯视图（红点是起点）：
+Top views of v3 layouts (the red dot is the start):
 
-![v3 布局](docs/pv3_layouts.png)
+![v3 layouts](docs/pv3_layouts.png)
 
-## 已知问题
+## Known issues
 
-- **会让 STK 退出的贴图**：STK 的 `materials.xml` 里标了 `ignore="Y"` 的贴图没有碰撞（例如 `stklama_gravelRoad_a.png`、`stklama_roadSeparator_a.png`）。起点落在这类路面上时 STK 加载即退出（退出码 255，不报错）。`proc_track3.py` 启动时读取 `materials.xml`，自动去掉所有这类贴图；`generate.sh` 的加载检查是第二道保险。v1/v2 没有这个过滤，但它们的贴图表里没有这类贴图（已对照 `materials.xml` 检查）。
-- **地面减速**：v3 把地面材质设为减速（离开路面会变慢）；沙地、雪地等贴图在 STK 里本身也有减速属性。
-- **pystk2 一个进程只能开一场比赛**，`load_check.py` 每条赛道之间先 `race.stop()`。
-- 官方赛道 `mines` 在 pystk2 0.7.4 里会段错误，与生成器无关。
+- **Textures that make STK quit.** Textures marked `ignore="Y"` in STK's `materials.xml` have no collision (for example `stklama_gravelRoad_a.png` and `stklama_roadSeparator_a.png`). When the start lies on such a surface, STK exits while loading (exit code 255, with no error message). `proc_track3.py` reads `materials.xml` when it starts and leaves all such textures out; the load check of `generate.sh` is a second safeguard. v1 and v2 have no such filter, but their texture tables hold none of these textures (checked against `materials.xml`).
+- **Slow ground.** v3 sets the ground material to slow the kart down, so leaving the road costs speed; textures such as sand and snow also slow the kart in STK by themselves.
+- **pystk2 allows one race per process.** `load_check.py` calls `race.stop()` between tracks.
+- The official track `mines` crashes pystk2 0.7.4 with a segmentation fault; this is not caused by the generator.
 
-## 实验结果（简要）
+## Results, in brief
 
-同一套 BTR 训练设置（12 个并行环境、200 万步、单个种子），只换训练赛道和输入。评估：9 条真实赛道，每条 8 场 3 圈，统计一次都没卡住就跑完 3 圈的场数。
+One BTR training setup (12 parallel environments, 2 million steps, one seed), changing only the training tracks and the input. Evaluation: 9 real tracks, 8 three-lap races each, counting the races that finished three laps without getting stuck once.
 
-| 训练赛道 | 输入 | 9 条真实赛道 | 其中 5 条所有模型都没见过 |
+| Training tracks | Input | 9 real tracks | The 5 of them that no model saw |
 |---|---|---|---|
-| 1000 条 v1 | DINOv2 特征 | 13/72 | 4/40 |
-| 1000 条 v2 | DINOv2 特征 | 8/72 | 0/40 |
-| 1000 条 v3 | DINOv2 特征 | 20/72 | 6/40 |
-| 1000 条 v1 / v2 / v3 | 深度 | 0 / 0 / 3（/72） | 0 / 0 / 3（/40） |
-| 4 条真实赛道（对照） | 深度 | 23/72 | 7/40 |
+| 1000 v1 | DINOv2 features | 13/72 | 4/40 |
+| 1000 v2 | DINOv2 features | 8/72 | 0/40 |
+| 1000 v3 | DINOv2 features | 20/72 | 6/40 |
+| 1000 v1 / v2 / v3 | Depth | 0 / 0 / 3 (of 72) | 0 / 0 / 3 (of 40) |
+| 4 real tracks (control) | Depth | 23/72 | 7/40 |
 
-局限：每个配置一个种子、每条赛道 8 场，相差几场属于噪声；生成赛道训练的模型在 olivermath（室内、地面无明显道路）和 sandtrack（路面和周围同色）上几乎跑不动。训练与评估代码不在本目录。
+Limits: one seed per configuration and 8 races per track, so a difference of a few races is noise. Models trained on generated tracks barely drive on olivermath (indoors, with no clear road on the floor) and sandtrack (the road has the colour of its surroundings). The training and evaluation code is not in this folder.

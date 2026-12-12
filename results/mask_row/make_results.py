@@ -18,9 +18,9 @@ out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).resolve().paren
 EXPS = [('1', 'mask', 'mask'), ('2', 'scratch', 'scratch'), ('3', 'original', 'contract_original_seed831'),
         ('4', 'seg_only', 'seg_only'), ('5', 'dinov2', 'dinov2')]
 NUM = {name: num for num, name, _ in EXPS}
-RULES = [('main', '', '主规则'), ('2s', '_2s', '2 秒规则')]
+RULES = [('main', '', 'Main rule'), ('2s', '_2s', '2 s rule')]
 REASONS = ['completed', 'stalled', 'teleport', 'offroad', 'time_limit']
-GROUPS = [('builtin_heldout', '内置未见'), ('heldout_addons', '附加未见'), ('student_train_tracks', '训练验证段')]
+GROUPS = [('builtin_heldout', 'built-in unseen'), ('heldout_addons', 'add-on unseen'), ('student_train_tracks', 'training, validation part')]
 
 RUN = re.compile(r'^(\S+) +completed (\d+)/(\d+) \[(-?\d+), (-?\d+)\] +mean progress ([\d.]+) \[([\d.]+), ([\d.]+)\]')
 GAP = re.compile(r'^(\S+) - (\S+): completed ([-+]\d+) \[([-+]\d+), ([-+]\d+)\], mean progress ([-+][\d.]+) \[([-+][\d.]+), ([-+][\d.]+)\]')
@@ -131,45 +131,45 @@ def table(header, body):
     return lines
 
 
-L = ['# 掩码读路实验结果（分支 `ding-mask-row`）', '',
-     '五个实验在 30 条未见赛道上的闭环结果、配对比较和离线筛查。每条赛道 20 个起点，共 600 个；主规则和 2 秒规则各跑一次。实验设置和讨论见 [PLAN.md](../../docs/team/ding/PLAN.md)。', '',
-     '本目录由 `make_results.py` 从实例结果的本地备份生成（`runs/eval/`、`runs/studies/`，备份里的 `kb_manifest.sha256` 记了每个源文件的 sha256）。改数字要先改这里的文件。', '',
-     '## 闭环总分', '']
-L += table(['实验', '主规则完成数', '主规则平均进度', '2 秒规则完成数', '2 秒规则平均进度'],
+L = ['# Road readers with segmentation masks, on release v2', '',
+     'Closed-loop results, paired comparisons and the offline screen of five road readers on the 30 unseen tracks. Twenty starts a track, 600 in all; the main rule and the 2 s rule ran once each. The readers: 1 `mask`, a network trained from scratch on RGB and segmentation masks; 2 `scratch`, the same on RGB alone; 3 `original`, the original BTR learner, which steers from the frames without a road reading; 4 `seg_only`, masks alone; 5 `dinov2`, RGB through frozen DINOv2. All train on release v2, the six kinds of frames collected again with masks.', '',
+     "This folder is built by `make_results.py` from a local copy of the instance's results (`runs/eval/`, `runs/studies/`; `kb_manifest.sha256` in the copy holds the SHA-256 of every source file). A number here changes only through those files.", '',
+     '## Closed-loop totals', '']
+L += table(['Experiment', 'Main rule: completed', 'Main rule: mean progress', '2 s rule: completed', '2 s rule: mean progress'],
            [[num + ' ' + name] + run_cells('main', name) + run_cells('2s', name) for num, name, _ in EXPS])
-L += ['', '## 配对比较', '', '区间不含 0 的加粗。前四行以实验 2 为基线（`--base scratch`），最后一行以实验 1 为基线（`--base mask`）。', '']
+L += ['', '## Paired comparisons', '', 'Bold where the interval excludes 0. The first four rows take experiment 2 as the base (`--base scratch`), the last row experiment 1 (`--base mask`).', '']
 pairs = [('mask', 'scratch'), ('original', 'scratch'), ('seg_only', 'scratch'), ('dinov2', 'scratch'), ('seg_only', 'mask')]
-L += table(['比较', '主规则完成数', '主规则平均进度', '2 秒规则完成数', '2 秒规则平均进度'],
+L += table(['Comparison', 'Main rule: completed', 'Main rule: mean progress', '2 s rule: completed', '2 s rule: mean progress'],
            [[NUM[a] + ' − ' + NUM[b]] + gap_cells('main', (a, b)) + gap_cells('2s', (a, b)) for a, b in pairs])
-L += ['', '## 每局的结束原因', '']
+L += ['', '## How each start ended', '']
 for rule, _, label in RULES:
     body = []
     for num, name, _ in EXPS:
         sel = [by[(rule, name, t)] for t in tracks]
         body.append([num + ' ' + name, sum(r['completed'] for r in sel)] + [sum(r[k] for r in sel) for k in REASONS[1:]])
-    L += ['**' + label + '**', ''] + table(['实验'] + REASONS, body) + ['']
+    L += ['**' + label + '**', ''] + table(['Experiment'] + REASONS, body) + ['']
 straight = [o['straight_regret'] for o in off]
-L += ['## 离线 regret（两个种子平均）', '',
-      'regret 越低越好。一直直行的 regret 是 %.3f 到 %.3f。实验 3 直接出转向，没有道路读数，不做这一步。每个种子的数字在 `offline_regret.csv`。' % (min(straight), max(straight)), '']
+L += ['## Offline regret (mean of two seeds)', '',
+      'Lower is better. Driving straight has a regret of %.3f to %.3f. Experiment 3 steers directly and gives no road reading, so it has no regret. The numbers per seed are in `offline_regret.csv`.' % (min(straight), max(straight)), '']
 ens = {(o['name'], o['frames'], o['group']): o['regret'] for o in off if o['model'] == 'ensemble'}
-L += table(['实验'] + [f + ' 帧，' + g for f in ('rule', 'own') for _, g in GROUPS],
+L += table(['Experiment'] + [f + ' frames, ' + g for f in ('rule', 'own') for _, g in GROUPS],
            [[num + ' ' + name] + ['%.3f' % ens[(name, f, g)] for f in ('rule', 'own') for g, _ in GROUPS]
             for num, name, _ in EXPS if name != 'original'])
-L += ['', '## 逐赛道完成数（每格满分 20）', '']
-L += table(['赛道'] + [label + ' ' + num for _, _, label in RULES for num, _, _ in EXPS],
+L += ['', '## Completed starts per track (out of 20)', '']
+L += table(['Track'] + [label + ' ' + num for _, _, label in RULES for num, _, _ in EXPS],
            [[t] + [by[(rule, name, t)]['completed'] for rule, _, _ in RULES for _, name, _ in EXPS] for t in tracks])
-L += ['', '平均进度和结束原因在 `per_track.csv`。', '',
-      '## 注意', '',
-      '- 实验 3 只有种子 831 一个模型，没有镜像平均，最后一段在 251 条赛道上训练（sand-road-way 和 chemisay 崩溃后被移出）。实验 1、2、4、5 是种子 831 和 832 两个模型取平均，并开镜像平均。',
-      '- 这 30 条赛道在探索阶段用来挑过方法，算开发集。',
-      '- 同一条赛道的 20 个起点结果高度相关。区间按赛道重抽（抽样次数、置信水平和种子见 `configs/contract/evaluation.json`），所以比按起点算的区间宽。',
-      '- 实验 5 和 qilin 在 release v1 帧上用同一配方得到的 440/600 不能直接比（CONTRACT.md 4.1）。',
-      '- 实验 4 的主规则闭环和实验 5 的训练共用一块 GPU，墙钟时间变长，但闭环同步步进，决策不受影响。', '',
-      '## 文件', '',
-      '- `per_track.csv`：每行是一个规则、一个实验、一条赛道，列出起点数、完成数、平均最高进度和各结束原因的局数。',
-      '- `offline_regret.csv`：实验 1、2、4、5，rule 帧和 own 帧，三组赛道，每个种子和两个种子平均的 regret 与一致率，以及一直直行和老师按 14 m/s 开的 regret。',
-      '- `paired_report/`：`stk_algo.eval.report` 的原始输出。`five_*.txt` 以 scratch 为基线，`mask_vs_seg_only_*.txt` 以 mask 为基线。',
-      '- `make_results.py`：生成本目录。用法 `python results/mask_row/make_results.py <备份目录>`，备份目录要有 `runs/eval/` 和 `runs/studies/`，结构和实例上的 `runs/` 一样。', '']
+L += ['', 'Mean progress and end reasons are in `per_track.csv`.', '',
+      '## Notes', '',
+      '- Experiment 3 has one model, seed 831, without mirror averaging; its last stage trained on 251 tracks (sand-road-way and chemisay were removed after they crashed). Experiments 1, 2, 4 and 5 average the models of seeds 831 and 832, with mirror averaging.',
+      '- These 30 tracks were used to choose methods during the exploration, so they are a development set.',
+      '- The 20 starts of a track are highly correlated. The intervals resample tracks (the number of draws, the confidence level and the seed are in `configs/contract/evaluation.json`), so they are wider than intervals over starts.',
+      '- Experiment 5 cannot be compared directly with the 440/600 that the same recipe reached on release v1 frames (CONTRACT.md 4.1).',
+      "- Experiment 4's main-rule closed loop shared one GPU with experiment 5's training. That lengthened the wall-clock time; the closed loop steps in lockstep, so the decisions are unaffected.", '',
+      '## Files', '',
+      '- `per_track.csv`: one row per rule, experiment and track, with the starts, the completed starts, the mean highest progress and the count of each end reason.',
+      '- `offline_regret.csv`: experiments 1, 2, 4 and 5, rule and own frames, three groups of tracks; regret and agreement per seed and for the mean of two seeds, and the regret of driving straight and of the teacher at 14 m/s.',
+      '- `paired_report/`: the raw output of `stk_algo.eval.report`. `five_*.txt` take scratch as the base, `mask_vs_seg_only_*.txt` mask.',
+      '- `make_results.py`: builds this folder. Usage: `python results/mask_row/make_results.py <backup folder>`; the backup folder holds `runs/eval/` and `runs/studies/`, laid out as `runs/` on the instance.', '']
 with open(out / 'summary.md', 'w', encoding='utf-8', newline=NL) as f:
     f.write(NL.join(L))
 print('per_track rows', len(rows), 'offline rows', len(off), 'reports', len(list(report_dir.glob('*.txt'))))

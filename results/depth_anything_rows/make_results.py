@@ -1,12 +1,13 @@
-"""Copy Jianuo's rows from runs/eval into results/jianuo_rows, with only the fields the reports read.
+"""Copy the Depth Anything and generated-track rows from runs/eval into results/depth_anything_rows.
 
 Run from the repository root on the machine that holds runs/eval:
 
-    python results/jianuo_rows/make_results.py
+    python results/depth_anything_rows/make_results.py
 
 The layout follows results/stk_reference and results/mkw_reference: per track the 20 starts of the 30 unseen
 tracks (main score, and `<row>_2s` for the 2 s off-road rule), and per row the 160 Mario Kart Wii starts
-(`tracks` and `tracks_more`, 16 tracks each, joined). `copied_from` names the original.
+(`tracks` and `tracks_more`, 16 tracks each, joined). Only the fields the summary reads are kept;
+`copied_from` names the original.
 """
 import json
 from pathlib import Path
@@ -14,7 +15,7 @@ from pathlib import Path
 ROWS = ['jianuo_depth_anything', 'jianuo_dinov2_depth_anything', 'ref_b_dino', 'ref_d_mix', 'ref_d_proc253',
         'ref_d_proc1k']
 SOURCE = Path('runs/eval')
-TARGET = Path('results/jianuo_rows')
+TARGET = Path('results/depth_anything_rows')
 STK_FIELDS = ['control', 'condition_id', 'completed', 'highest_progress', 'end_reason', 'steps']
 MKW_FIELDS = ['savestate', 'perturb_action', 'completed', 'highest_progress', 'end_reason', 'steps', 'seconds']
 
