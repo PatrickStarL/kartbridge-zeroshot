@@ -1,5 +1,8 @@
 """Footprint of every STK library node: union bbox of its .spm meshes (header bbox, offset by the node's
-object xyz/scale when the object names the model) and whether anything in it collides."""
+object xyz/scale when the object names the model) and whether anything in it collides.
+
+uv run python -m kartbridge.procgen.library_sizes kartbridge/procgen/library_sizes.json
+"""
 import glob, json, os, re, struct, sys
 
 import numpy as np

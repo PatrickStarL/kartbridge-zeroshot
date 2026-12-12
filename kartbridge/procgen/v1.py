@@ -16,7 +16,7 @@ Each track (seeded, reproducible):
   look        road / ground / wall textures drawn from STK's shared texture library,
               random sky box, sun direction and colour, ambient, fog
 
-    python proc_track.py --n 400 --out ~/.cache/PySuperTuxKart2/1.5/data/tracks --preview preview.png
+    uv run python -m kartbridge.procgen.v1 --n 400 --out ~/.cache/PySuperTuxKart2/1.5/data/tracks --preview preview.png
 """
 import argparse
 import math

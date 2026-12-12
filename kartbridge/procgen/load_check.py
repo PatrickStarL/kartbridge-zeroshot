@@ -1,4 +1,7 @@
-"""Load each given track in turn in ONE process, drive 40 steps, report RSS. Prints START/OK so a crash is attributable."""
+"""Load each given track in turn in one process and drive 40 steps; prints START and OK so that a crash names its track.
+
+uv run python -m kartbridge.procgen.load_check pv3_00000 pv3_00001
+"""
 import sys, time, resource
 import pystk2
 cfg = pystk2.GraphicsConfig.ld()

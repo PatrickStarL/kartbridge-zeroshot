@@ -15,7 +15,7 @@ On top of v1 (layout, width, hills, walls) and v2 (road edges with berms / cutti
 
 Never uses anything from the 9 evaluation tracks (no models, skies or track textures from them).
 
-    python proc_track3.py --n 12 --start 0 --prefix pv3 --out ~/.cache/PySuperTuxKart2/1.5/data/tracks
+    uv run python -m kartbridge.procgen.v3 --n 12 --start 0 --prefix pv3 --out ~/.cache/PySuperTuxKart2/1.5/data/tracks
 """
 import argparse
 import json
@@ -25,12 +25,12 @@ import shutil
 
 import numpy as np
 
-from proc_track import (Mesh, _box, _cyl, _polyomino_loop, _radial_loop, _runs, catmull_rom_closed, edge_profile,
+from kartbridge.procgen.v1 import (Mesh, _box, _cyl, _polyomino_loop, _radial_loop, _runs, catmull_rom_closed, edge_profile,
                         heading, min_radius, periodic_noise, preview, resample_closed)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.expanduser("~/.cache/PySuperTuxKart2/1.5/data")
-LIB = json.load(open(os.path.join(HERE, "lib_sizes.json")))
+LIB = json.load(open(os.path.join(HERE, "library_sizes.json")))
 
 # ----------------------------------------------------------------------------- skies
 # skyboxes of non-evaluation tracks, copied once into data/textures as procsky_<track>_<file>
