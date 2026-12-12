@@ -7,11 +7,11 @@ P=/path/to/rl_learning/project; RUN=$P/runs/BTR_STK_v11_cap15_s0; LOG=$P/runs/bt
 log(){ echo "[$(date '+%F %T')] $*"; }
 start(){
   cd $P && SUPERTUXKART_ASSETS_DIR=$P/pv3_tracks GALLIUM_DRIVER=d3d12 MALLOC_ARENA_MAX=2 nohup /path/to/conda/envs/kart/bin/python -u \
-    kartbridge/train_stk.py --resume $RUN >> $LOG 2>&1 &
+    src/train_stk.py --resume $RUN >> $LOG 2>&1 &
   log "started trainer pid $!"
 }
 # exact trainer process: the python binary running train_stk.py on this run (never matches a shell)
-tpid(){ pgrep -f "^/path/to/conda/envs/kart/bin/python -u kartbridge/train_stk[.]py --resume $RUN" | head -1; }
+tpid(){ pgrep -f "^/path/to/conda/envs/kart/bin/python -u src/train_stk[.]py --resume $RUN" | head -1; }
 while true; do
   [ -f $RUN/model_40M.model ] && { log "10M reached, exiting"; exit 0; }
   T=$(tpid)

@@ -26,7 +26,7 @@ Read as written before the runs: the paired difference on the same tracks with i
 | Ablation minus main method | -10 [-46, +21] | -0.015 [-0.050, +0.015] |
 
 - Both intervals include 0: on these tracks the three added kinds do not change the score by more than the intervals resolve.
-- The main method's two seeds complete 440 starts, its four 438 (record [qilin-contract-main-method](qilin-contract-main-method.md)).
+- The main method's two seeds complete 440 starts, its four 438 (record [contract-main-method](contract-main-method.md)).
 
 ## 4. Commands
 

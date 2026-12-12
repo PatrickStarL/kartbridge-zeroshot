@@ -1,6 +1,6 @@
 # stk_btr: Wii-RL's BTR on SuperTuxKart (single-track, cross-track and multi-track experiments)
 
-This folder is independent of the root `kartbridge/`. The two use different STK environments and do not import each other.
+This folder does not use the framework (`stk_algo`): it has its own STK environment and imports nothing from the rest of the repository.
 
 - **Environment**: copies Wii-RL's Mario Kart Wii setup. One decision every 1/15 s (4/60 s); 140×75 grayscale or depth,
   4-frame stack; 20 actions (5 steering levels × drift × item, throttle always on); +1 per checkpoint (10 per lap),
@@ -147,7 +147,7 @@ The best checkpoint of each run is stored next to its `args.json`, so `eval_stk.
 
 ## Dependencies and running
 
-External code goes inside `stk_btr/` (the code looks for it one level above `src/`):
+External code goes inside `experiments/stk_btr/` (the code looks for it one level above `src/`):
 
 | Folder | Repo | Commit |
 |---|---|---|
@@ -158,13 +158,13 @@ Weights to download separately: Depth-Anything-V2-Small (`depth_anything_v2_vits
 with registers (`dinov2_vits14_reg4_pretrain.pth`, torch hub). Their paths are set at the top of `depth_da.py`.
 
 > **Change the paths before running the shell scripts.** `K`, `R` and `PY` at the top of every `src/*.sh` are absolute
-> paths from the original machine, written here as `/path/to/...`. Set them to your `stk_btr/src`, `stk_btr/runs` and Python.
+> paths from the original machine, written here as `/path/to/...`. Set them to your `experiments/stk_btr/src`, `experiments/stk_btr/runs` and Python.
 > The same goes for the weight paths in `depth_da.py` and the `--out` examples in the `*_bench.py` docstrings.
 
 ```bash
 conda activate kart
 export GALLIUM_DRIVER=d3d12   # GPU rendering under WSL2
-cd stk_btr/src
+cd experiments/stk_btr/src
 python train_stk.py --track lighthouse,zengarden,hacienda,scotland --obs depth_da_dino --steps 6000000 \
     --name BTR_STK_multi4_depth_da_dino_k1_s0
 python train_stk.py --resume ../runs/BTR_STK_multi4_depth_da_dino_k1_s0 --steps 6000000

@@ -1,6 +1,6 @@
 # Mario Kart Wii on plain Linux
 
-Ported from `qingyang/mkw-linux` (`f9182a0`, `e849db6`, `78f1d9e`). The rest of the setup is [MARIO_KART.md](../../MARIO_KART.md) section 3.
+The rest of the setup is [MARIO_KART.md](MARIO_KART.md) section 3.
 
 Build Felk's fork natively; its scripting links the system Python. Checked on Ubuntu 24.04 (Qt 6.4, Python 3.12, fork commit `a22afcb`): `smoke` passes, the pipeline finishing Luigi Circuit in 36.1 s of game time. Scores from this build are not mixed with the Windows ones in one table, since the two render differently.
 

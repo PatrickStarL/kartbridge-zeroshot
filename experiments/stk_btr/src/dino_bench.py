@@ -4,7 +4,7 @@
 
 1. Frames: built-in AI drives each track; every 6th frame kept (RGB at 266x140, the size the agent pipeline uses).
 2. Speed: ms per batch of 8 for DA-V2-S alone vs DA-V2-S + DINOv2-S (fp16), i.e. the extra cost per training step.
-3. PCA: 384 -> 16 dims fit on patch tokens of the TRAINING tracks only -> kartbridge/dino_pca.npz (mean, components,
+3. PCA: 384 -> 16 dims fit on patch tokens of the TRAINING tracks only -> src/dino_pca.npz (mean, components,
    scale = 3 sigma per component). Held-out tracks never touch the fit.
 4. Feature check: k-means (k=8) on training-track PCA features; every track's frames are coloured by nearest cluster.
    If road / walls / sky / off-road get the same colours on held-out tracks, the features carry across tracks.

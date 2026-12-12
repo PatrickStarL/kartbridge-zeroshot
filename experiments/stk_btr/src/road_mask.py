@@ -31,7 +31,7 @@ from depth_da import load_dino  # noqa: E402
 TRAIN = ["lighthouse", "zengarden", "hacienda", "scotland"]
 HELD = ["snowmountain", "olivermath"]
 FRAMES = HERE.parent / "runs" / "dino_bench"
-MKW = Path("/path/to/kartBridge/results/exp3_mkw/figures")
+MKW = Path("/path/to/mkw_frames")  # Mario Kart Wii frames of your own; none are in this repository
 K, SEED_FRAC = 8, 0.25
 # seed box per game (fractions of image height/width): STK = just below the kart; MKW = just ahead of the kart
 # (in MKW the kart itself fills the bottom centre)

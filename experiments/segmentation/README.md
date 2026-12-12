@@ -4,17 +4,17 @@ What the road model should read, inside the pipeline of road models + teacher: R
 frozen DINOv2 features, Depth Anything depth, and combinations of them. Scored the way the pipeline is scored, on the
 30 unseen tracks, 20 starts a track, with the teacher of 600k decisions and the odometry.
 
-This folder holds the STK 1.5 part of branch `ding`. The studies on the old game (PySuperTuxKart 1.1.2, ground-truth
-masks as an upper bound, pure pursuit as the driver) stay on that branch (`origin/ding`, tag
-`archive/2026-11-30-ding-1981268`); its report is `results/seg_gt_ceiling/summary.md` there.
+This folder holds the STK 1.5 part of a branch of the team's archive (`ding`, tag `archive/2026-11-30-ding-1981268`).
+The studies on the old game (PySuperTuxKart 1.1.2, ground-truth masks as an upper bound, pure pursuit as the driver)
+stay on that branch; its report is `results/seg_gt_ceiling/summary.md` there.
 
-**It does not run against this repository's `stk_algo`.** The experiments were run on `qilin/algo-generalization` at
-`a40fdff`, before the framework existed; the framework on `main` moved every module these scripts import and
+**It does not run against this repository's `stk_algo`.** The experiments were run on the exploration branch at
+`a40fdff`, before the framework existed; the framework moved every module these scripts import and
 collects its data through `stk_algo.data`. See "Porting" below.
 
 ## Results
 
-Two-seed ensembles, 30 unseen tracks × 20 starts, starts completed out of 600, qilin's evaluation (leaving the road
+Two-seed ensembles, 30 unseen tracks × 20 starts, starts completed out of 600, the exploration branch's evaluation (leaving the road
 does not end a start):
 
 | road reader | starts | tracks ≥ 18/20 | offline aim error (m) |
@@ -25,7 +25,7 @@ does not end a start):
 | DINOv2 | 415 | 18 | 1.90 |
 | DINOv2 + masks (fusion) | 416 | 18 | 1.77 |
 | **depth + masks** | **428** | **19** | **1.76** |
-| qilin 4.29, his recipe, 4 seeds | 434 | 19 | — |
+| record 4.29's recipe, 4 seeds | 434 | 19 | — |
 | the teacher on the true road | 596 | 30 | — |
 
 - **Masks alone lose where no road edge is in view.** On metal-island-2 the road is wider than the frame, the lower
@@ -34,7 +34,7 @@ does not end a start):
 - **Depth closes that hole.** Depth + masks completes 18 of 20 on metal-island-2 and 14 on abyss (0 with masks), and
   stalls on the fewest starts (90 against DINOv2's 112). It beats the masks in 99.5% of 5000 redraws of the 30 tracks,
   the one clear gain in these runs.
-- **Against DINOv2 it is a tie.** 428 against 415, more in 72.8% of redraws, below qilin's 90% rule; 7 tracks better,
+- **Against DINOv2 it is a tie.** 428 against 415, more in 72.8% of redraws, below the exploration branch's 90% rule; 7 tracks better,
   8 worse. The two fail on different tracks: depth + masks wins usc70 (20 against 7), jungle_1 (13 against 3) and
   snowtuxpeak (7 against 3); DINOv2 wins grand-coastia (7 against 0, where the segmenter is weakest), abyss and
   night-by-the-sea.
@@ -73,7 +73,7 @@ instance up and `cloud/push.sh` copies the branch's checkout to it.
 
 The modules moved; the names did not:
 
-| in this folder | on `main` |
+| in this folder | in the framework |
 |---|---|
 | `stk_algo.road_model` | `stk_algo.models.road_model` |
 | `stk_algo.odometry` | `stk_algo.models.odometry` |

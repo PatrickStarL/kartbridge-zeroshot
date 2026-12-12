@@ -103,7 +103,7 @@ Each track has 20 fixed starts: 4 places on the lap times 5 short perturbations 
 - **Settings.** Every policy is evaluated with tux, no delay, no opponents, 0.1 s decisions and these limits, whatever it was trained with (`evaluation.json`, `driving`).
 - **References.** Random steering and driving straight take over from the same physical states; the evaluation checks that they do.
 
-Rendering is not pixel-reproducible between runs: short episodes reproduce exactly, long ones diverge. On a training track the same policy completed 16, 20 and 19 of 20 starts in three runs. Never read a difference of one or two starts on one track. Another machine moves a track's score further (RUN_LOG, 2026-12-01): compare methods evaluated on one machine, and read the 30 tracks together.
+Rendering is not pixel-reproducible between runs: short episodes reproduce exactly, long ones diverge. On a training track the same policy completed 16, 20 and 19 of 20 starts in three runs. Never read a difference of one or two starts on one track. Another machine moves a track's score further: compare methods evaluated on one machine, and read the 30 tracks together.
 
 ### 4.2 The measures
 
@@ -114,7 +114,7 @@ On the 30 unseen tracks, 600 starts (`stk_algo/eval/report.py`):
 - Each with its **95% interval**: a percentile bootstrap over tracks, 10,000 draws with seed 0. The 20 starts of a track agree far more often than independent trials would; 600 starts carry about as much information as 40 independent ones (record 4.23). So the interval redraws whole tracks, not starts.
 - **Comparing two methods**: on the same tracks, the difference of each measure, with its 95% interval from the same redraws for both. A difference whose interval excludes 0 is a difference on tracks like these; otherwise the report gives the interval and leaves it there.
 
-The documents of this branch do not define a track as passed by a threshold of starts, and do not use verdict words; they give the measures and their intervals.
+The documents of this repository do not define a track as passed by a threshold of starts, and do not use verdict words; they give the measures and their intervals.
 
 ### 4.3 Seeds
 
@@ -148,7 +148,7 @@ A result reports:
 
 | Fact | How it was checked |
 |---|---|
-| The code of this branch reads the logs and the road models as the exploration branch did | On the same 140x75 frames, the offline regret of the baseline's four road models is identical to the exploration branch's, to the last digit, on the rule's and on the pipeline's own frames; on 32 stacks of frames the readings of a DINOv2 road model at 140x75 and at 280x150, of a scratch one, of the mirror-averaged reader over four DINOv2 and over four scratch models, and of the odometry are identical too (2026-11-28) |
+| The code of this repository reads the logs and the road models as the exploration branch did | On the same 140x75 frames, the offline regret of the baseline's four road models is identical to the exploration branch's, to the last digit, on the rule's and on the pipeline's own frames; on 32 stacks of frames the readings of a DINOv2 road model at 140x75 and at 280x150, of a scratch one, of the mirror-averaged reader over four DINOv2 and over four scratch models, and of the odometry are identical too (2026-11-28) |
 | The pinned archives give the installed tracks | Downloaded again and hashed: usc70 and jungle_1 match their SHA-256 (2026-11-28) |
 | The development machine and the cloud machine trained on the same add-on files | Their add-on indexes have the same MD5 |
 | The kart variants are the same on every machine | `tools/setup/physics_variants.py` run in a new folder wrote a `variants.json` identical to the exploration branch's, and its 50 training karts are the dataset's list (2026-11-28) |

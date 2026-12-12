@@ -53,7 +53,7 @@ cd project/Wii-RL && conda activate kart && python BTR_test.py --model_path BTR_
   or raise the WSL memory limit in `C:\Users\<you>\.wslconfig`.
 - The pretrained model was trained with `layer_norm=False` (the default in `BTR_test.py`).
 - **pystk2 speed**: the ~60 steps/s cap comes from `GraphicsConfig.display=True` (the default draws a window every
-  step). `kartbridge/stk_env.py` sets `display=False`: ~170–180 steps/s per process even with CPU (llvmpipe) rendering.
+  step). `src/stk_env.py` sets `display=False`: ~170–180 steps/s per process even with CPU (llvmpipe) rendering.
 - Each pystk2 worker uses ~620 MB RAM (measured with llvmpipe).
 - **pystk2 depth** is the raw GL z-buffer (HUD regions = 0 when overlay is on), not metric distance.
   `1 - depth` is proportional to inverse depth, which is what `stk_env.depth_obs` uses (per-frame normalized, like
@@ -81,7 +81,7 @@ cp -r ../Data/Sys Binaries/ && touch Binaries/portable.txt && cp -r Binaries <Wi
 
 Use `-j6`, not `-j$(nproc)`: 12 jobs can run out of WSL memory.
 
-## kartbridge/ (our code)
+## src/ (our code)
 
 | file | what |
 |---|---|

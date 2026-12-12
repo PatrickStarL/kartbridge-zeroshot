@@ -1,6 +1,6 @@
 # Records
 
-One record per study done on this branch, under the contract ([../CONTRACT.md](../CONTRACT.md)). Name a record `<member>-<what it is>.md` (`qilin-contract-main-method.md`), so that two branches never pick the same name, and list it in [RESULTS.md](../RESULTS.md) section 6 with its one-line conclusion.
+One record per study done in this repository, under the contract ([../CONTRACT.md](../CONTRACT.md)). Name a record by what it studies (`contract-main-method.md`), and list it in [RESULTS.md](../RESULTS.md) section 6 with its one-line conclusion.
 
 A record says:
 
@@ -12,4 +12,4 @@ A record says:
 
 A record is frozen once written. When a later study overturns it, add one line at its top that names the new record.
 
-The 39 records of the exploration that led to this branch are on `qilin/algo-generalization`, under `docs/records/`, in the team's archive, which is not public. They are cited here by number, as "record 4.21".
+The 39 records of the exploration that led to this repository are in the team's archive, which is not public. They are cited here by number, as "record 4.21".

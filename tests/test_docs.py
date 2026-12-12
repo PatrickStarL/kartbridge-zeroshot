@@ -1,5 +1,5 @@
-"""The documents stay within the budgets docs/README.md sets, the records are listed, the log is newest first, and
-every relative link points at a file of the repository."""
+"""The documents stay within the budgets docs/README.md sets, the records are listed, and every relative link of
+every Markdown file points at a file of the repository."""
 import re
 from pathlib import Path
 
@@ -45,17 +45,15 @@ def test_every_record_stays_within_the_record_budget_and_is_listed_in_the_result
         assert f'records/{path.name}' in results, f'{path.name} is not listed in RESULTS.md section 6'
 
 
-def test_the_run_log_lists_its_days_newest_first():
-    days = re.findall(r'^## (\d{4}-\d{2}-\d{2})$', (DOCS / 'RUN_LOG.md').read_text(encoding='utf-8'), re.MULTILINE)
-    assert days and days == sorted(days, reverse=True)
+def markdown_files():
+    """Every Markdown file of the repository, without run output, game data and environments."""
+    skip = {'runs', 'assets', '.venv', '.git'}
+    return sorted(path for path in ROOT.rglob('*.md') if not skip & set(path.relative_to(ROOT).parts))
 
 
-def test_every_relative_link_of_the_framework_documents_points_at_a_file():
-    # The framework's documents only: main's own documents are kept as main has them.
-    texts = {name: (ROOT / name.strip('`').split(' ')[0], text_of(name)) for name in budgets() if name != RECORD_BUDGET}
-    for path in [DOCS / 'RUN_LOG.md', DOCS / 'records' / 'README.md', *records()]:
-        texts[path.name] = (path, path.read_text(encoding='utf-8'))
-    for name, (path, text) in texts.items():
-        for target in re.findall(r'\]\(([^)#]+)(?:#[^)]*)?\)', text):
-            if '://' not in target:
-                assert (path.parent / target).exists(), f'{name} links to {target}'
+def test_every_relative_link_of_every_markdown_file_points_at_a_file():
+    for path in markdown_files():
+        text = re.sub(r'```.*?```', '', path.read_text(encoding='utf-8'), flags=re.DOTALL)
+        for target in re.findall(r'\]\(([^)#\s]+)(?:#[^)]*)?\)', text) + re.findall(r'<img src="([^"]+)"', text):
+            if '://' not in target and not target.startswith('mailto:'):
+                assert (path.parent / target).exists(), f'{path.relative_to(ROOT)} links to {target}'

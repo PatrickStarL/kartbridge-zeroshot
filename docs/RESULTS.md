@@ -2,13 +2,13 @@
 
 What has been measured, under the contract's measures ([CONTRACT.md](CONTRACT.md) section 4). Each line says whether the method is in the contract or a reference, what its number rests on, and the record that holds the study.
 
-The contract's main method was trained and evaluated on this branch (record [qilin-contract-main-method](records/qilin-contract-main-method.md)). Every other method was trained and evaluated on the exploration branch `qilin/algo-generalization` (in the team's archive, which is not public; its records are cited by number, as 4.21), before this one existed; its numbers are recomputed from the saved per-track reports with this branch's `stk_algo.eval.report`. The reports are in `results/` (section 5).
+The contract's main method was trained and evaluated in this repository (record [contract-main-method](records/contract-main-method.md)). Every other method was trained and evaluated on the exploration branch (in the team's archive, which is not public; its records are cited by number, as 4.21), before this one existed; its numbers are recomputed from the saved per-track reports with this branch's `stk_algo.eval.report`. The reports are in `results/` (section 5).
 
 ## 1. What was trained under the contract
 
 Under the contract, the main method and its kinds ablation were trained and evaluated (sections 2 to 4). The commands are in [USAGE.md](USAGE.md) sections 4 to 6.
 
-**Done** on the cloud machine ([RUN_LOG.md](RUN_LOG.md)): the main method (`configs/road_contract.yaml`, [METHODS.md](METHODS.md); `runs/queue/contract_main.sh`), four seeds, the 30 unseen tracks with both off-road rules, the test tracks once and the offline regret, with Mario Kart Wii on the development machine (record [qilin-contract-main-method](records/qilin-contract-main-method.md)); the kinds ablation (`configs/road_ablation_kinds.yaml`), two seeds, main score only, against the main method's seeds 831 and 832 (`runs/queue/contract_ablations.sh`; record [qilin-contract-ablation-kinds](records/qilin-contract-ablation-kinds.md)). Their road models, reports and logs are available from the authors on request.
+**Done** on the cloud machine: the main method (`configs/road_contract.yaml`, [METHODS.md](METHODS.md); `runs/queue/contract_main.sh`), four seeds, the 30 unseen tracks with both off-road rules, the test tracks once and the offline regret, with Mario Kart Wii on the development machine (record [contract-main-method](records/contract-main-method.md)); the kinds ablation (`configs/road_ablation_kinds.yaml`), two seeds, main score only, against the main method's seeds 831 and 832 (`runs/queue/contract_ablations.sh`; record [contract-ablation-kinds](records/contract-ablation-kinds.md)). Their road models, reports and logs are available from the authors on request.
 
 ## 2. STK: the 30 unseen tracks
 
@@ -16,7 +16,7 @@ One evaluation each, main score (leaving the road does not end a start), 600 sta
 
 | Method | Contract | Completed starts | Mean progress (laps) | Against the baseline: starts | Against the baseline: progress | Record |
 |---|---|---|---|---|---|---|
-| **The contract's main method**: four frozen-DINOv2 road models, six kinds, five augmentations | **in** | 438 [351, 517] | 0.859 [0.770, 0.936] | +11 [-69, +92] | +0.018 [-0.066, +0.097] | [main](records/qilin-contract-main-method.md) |
+| **The contract's main method**: four frozen-DINOv2 road models, six kinds, five augmentations | **in** | 438 [351, 517] | 0.859 [0.770, 0.936] | +11 [-69, +92] | +0.018 [-0.066, +0.097] | [main](records/contract-main-method.md) |
 | Teacher on the true road (privileged, the upper bound of control) | in | 596 [589, 600] | 0.996 [0.985, 1.001] | +169 [+95, +252] | +0.155 [+0.078, +0.245] | 4.19 |
 | Baseline: four road models from scratch, three kinds | in, an ablation | 427 [341, 503] | 0.840 [0.747, 0.920] | | | 4.21, 4.24 |
 | Four frozen-DINOv2 road models, three kinds | in, an ablation | 456 [373, 530] | 0.864 [0.771, 0.944] | +29 [-45, +106] | +0.024 [-0.049, +0.097] | 4.21 |
@@ -33,7 +33,7 @@ How to read it:
 - Pixel BTR and the student complete fewer starts than the baseline, and the intervals exclude 0. Both rest on one seed and on fewer augmentations than the contract allows; pixel BTR under the contract has not been trained.
 - The intervals are wide because the starts of a track mostly agree: the 600 starts carry about as much information as 40 independent ones (record 4.23). A difference of 20 to 30 starts out of 600 is within the variation of the tracks.
 
-The kinds ablation (two seeds) completes 430 of 600 [334, 520]; minus the main method's seeds 831 and 832, -10 starts [-46, +21] and -0.015 progress [-0.050, +0.015] (record [kinds](records/qilin-contract-ablation-kinds.md)). The main method under the 2 s rule completes 391 of 600 starts [302, 474], mean progress 0.800 [0.701, 0.888]. Not copied here: the references' 2 s rule scores and the variants this branch does not keep (records 4.21 to 4.24). Each evaluation ran once; a second run differs by a few starts (CONTRACT.md 4.1).
+The kinds ablation (two seeds) completes 430 of 600 [334, 520]; minus the main method's seeds 831 and 832, -10 starts [-46, +21] and -0.015 progress [-0.050, +0.015] (record [kinds](records/contract-ablation-kinds.md)). The main method under the 2 s rule completes 391 of 600 starts [302, 474], mean progress 0.800 [0.701, 0.888]. Not copied here: the references' 2 s rule scores and the variants this branch does not keep (records 4.21 to 4.24). Each evaluation ran once; a second run differs by a few starts (CONTRACT.md 4.1).
 
 ## 3. STK: the final test tracks
 
@@ -72,6 +72,9 @@ Against the final four on the same tracks, pixel BTR on 253 tracks finishes 34 f
 | `results/stk_reference/<method>/` | Per track, the policy's 20 starts of the evaluation above, copied with only the fields the report reads; `copied_from` names the original. `report.json` is the report of section 2 |
 | `results/mkw_reference/comparison/<method>/` | The Mario Kart Wii comparison protocol's starts |
 | `results/mkw_reference/race/` | The races of the final four, the contract's main method and the minimap planner, and the VS races that time the CPU karts |
+| `results/track_erasure/` | The Q-probe and track-identity outputs of the track-erasure study (record [track-erasure-offline](records/track-erasure-offline.md)) |
+| `results/depth_anything_rows/` | Depth Anything road models and road models trained on generated tracks: 30 unseen tracks and Mario Kart Wii, with `summary.md`; outside the numbers above |
+| `results/mask_row/` | Road readers with segmentation masks, on the v2 collection: closed loop, paired comparisons and offline screen, with `summary.md`; outside the numbers above |
 
 To recompute section 2:
 
@@ -94,10 +97,10 @@ uv run python tools/mkw/report.py summary --reports $C --races $M/race --base fi
 
 ## 6. Records
 
-New studies on this branch are written as records in [records/](records/README.md), each listed here.
+New studies in this repository are written as records in [records/](records/README.md), each listed here.
 
 | Record | What it is |
 |---|---|
-| [qilin-contract-main-method](records/qilin-contract-main-method.md) | The contract's main method on the 30 unseen tracks, the test tracks and Mario Kart Wii: no difference from the baseline or the final four that the intervals resolve; 21 to 25 more Mario Kart Wii starts finish a lap than with the minimap planner or pixel BTR |
-| [qilin-contract-ablation-kinds](records/qilin-contract-ablation-kinds.md) | The main method on the baseline's three kinds, two seeds: no difference from the main method that the intervals resolve |
-| [qingyang-track-erasure-offline](records/qingyang-track-erasure-offline.md) | Track erasure, offline, 3 seeds: no arm agrees with the rule more than its control (-0.9 to -8.0 points) |
+| [contract-main-method](records/contract-main-method.md) | The contract's main method on the 30 unseen tracks, the test tracks and Mario Kart Wii: no difference from the baseline or the final four that the intervals resolve; 21 to 25 more Mario Kart Wii starts finish a lap than with the minimap planner or pixel BTR |
+| [contract-ablation-kinds](records/contract-ablation-kinds.md) | The main method on the baseline's three kinds, two seeds: no difference from the main method that the intervals resolve |
+| [track-erasure-offline](records/track-erasure-offline.md) | Track erasure, offline, 3 seeds: no arm agrees with the rule more than its control (-0.9 to -8.0 points) |

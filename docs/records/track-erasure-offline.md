@@ -25,7 +25,7 @@ The offline testbed of `configs/offline_local_contract.yaml`: the `rule` logs of
 
 LEACE and the random erasers were fitted on each seed's `track_detach` encoder, on every fourth stack of the 253 tracks' `rule` logs (50,600 stacks). Each erases 252 of the encoder's 1,152 feature directions. Track identity is a fresh linear probe on the policy's own features (with its mask or eraser), fitted on even episodes and scored on odd ones: 0 is chance, 1 is perfect.
 
-Machine: qingyang's AWS `g4dn.xlarge` (one T4), two lanes, from 2026-11-29 to 11-30 (RUN_LOG.md). The `rule` logs were collected on that machine at the pinned track versions and pass `stk_algo.data.check`.
+Machine: qingyang's AWS `g4dn.xlarge` (one T4), two lanes, from 2026-11-29 to 11-30. The `rule` logs were collected on that machine at the pinned track versions and pass `stk_algo.data.check`.
 
 ## What came out
 

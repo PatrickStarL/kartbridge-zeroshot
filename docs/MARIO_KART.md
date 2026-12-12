@@ -2,7 +2,7 @@
 
 This guide sets up Mario Kart Wii from a clone and scores methods trained in STK on it, zero-shot: nothing of the game is used before the test. It is written for a teammate who has the repository and the game image and nothing else. The numbers are in [RESULTS.md](RESULTS.md) section 4. Section 6 separates what we checked from what we chose, so that a wrong choice can be found and changed.
 
-Calibrating to the game, adapting to it and the failure analysis are on the exploration branch `qilin/algo-generalization` (record 4.35), not here. The oracle on the CPU karts' route is here, as a diagnostic (section 5).
+Calibrating to the game, adapting to it and the failure analysis are on the exploration branch (record 4.35), not here. The oracle on the CPU karts' route is here, as a diagnostic (section 5).
 
 ## 1. What runs where
 
@@ -65,7 +65,7 @@ uv run python tools/mkw/states.py --mkw-root $MKW_ROOT --instance 1 --port 26401
 
 Each track prints `saved` or why it was not, and leaves a picture of its start beside the savestate. **Look at the 32 pictures**: the script checks the course id, the number of karts and the item setting in memory, and a picture is the only check that the menus went where they should.
 
-**Plain Linux.** When `wslpath` is missing, `drive.py` starts a native build of Felk's fork instead; its build and savestates are in [team/qingyang/mkw_linux.md](team/qingyang/mkw_linux.md). Its scores are not mixed with the Windows ones.
+**Plain Linux.** When `wslpath` is missing, `drive.py` starts a native build of Felk's fork instead; its build and savestates are in [MARIO_KART_LINUX.md](MARIO_KART_LINUX.md). Its scores are not mixed with the Windows ones.
 
 ## 4. The stages
 
