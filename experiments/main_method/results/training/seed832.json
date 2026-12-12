@@ -1,0 +1,174 @@
+{
+  "recipe": {
+    "file": "road_contract.yaml",
+    "data": [
+      {
+        "kind": "rule",
+        "split": "train"
+      },
+      {
+        "kind": "own",
+        "split": "train"
+      },
+      {
+        "kind": "scatter",
+        "split": "train"
+      },
+      {
+        "kind": "karts",
+        "split": "train"
+      },
+      {
+        "kind": "traffic",
+        "split": "train"
+      },
+      {
+        "kind": "own_traffic",
+        "split": "train"
+      }
+    ],
+    "heldout": "unseen_builtin",
+    "augment": [
+      "mirror",
+      "shift_zoom",
+      "color_mix",
+      "vehicle",
+      "console_hud"
+    ],
+    "encoder": "dinov2_vits14",
+    "input_scale": 2.0,
+    "epochs": 8,
+    "frames_on_disk": true
+  },
+  "seed": 832,
+  "train_logs": 1518,
+  "train_frames": 559130,
+  "train_tracks_validation": {
+    "all_frames": {
+      "frames": 98670,
+      "aim_lateral_mae_m": 2.6998391151428223,
+      "aim_lateral_median_m": 1.1333651542663574,
+      "aim_lateral_mae_if_straight_m": 4.798668384552002,
+      "same_action": 0.6063747846356542,
+      "action_within_one_level": 0.8929563190432755
+    },
+    "on_road_frames": {
+      "frames": 83830,
+      "aim_lateral_mae_m": 1.754624843597412,
+      "aim_lateral_median_m": 0.9654546976089478,
+      "aim_lateral_mae_if_straight_m": 3.36435604095459,
+      "same_action": 0.5912441846594299,
+      "action_within_one_level": 0.9081712990576166
+    }
+  },
+  "heldout": {
+    "scotland": {
+      "all_frames": {
+        "frames": 800,
+        "aim_lateral_mae_m": 1.8410651683807373,
+        "aim_lateral_median_m": 0.7736544609069824,
+        "aim_lateral_mae_if_straight_m": 4.493340015411377,
+        "same_action": 0.68125,
+        "action_within_one_level": 0.97875
+      },
+      "on_road_frames": {
+        "frames": 734,
+        "aim_lateral_mae_m": 0.9301096200942993,
+        "aim_lateral_median_m": 0.713882565498352,
+        "aim_lateral_mae_if_straight_m": 2.971356153488159,
+        "same_action": 0.6771117166212534,
+        "action_within_one_level": 0.9822888283378747
+      }
+    },
+    "snowtuxpeak": {
+      "all_frames": {
+        "frames": 800,
+        "aim_lateral_mae_m": 2.128202438354492,
+        "aim_lateral_median_m": 1.0928701162338257,
+        "aim_lateral_mae_if_straight_m": 3.5803308486938477,
+        "same_action": 0.54875,
+        "action_within_one_level": 0.8875
+      },
+      "on_road_frames": {
+        "frames": 673,
+        "aim_lateral_mae_m": 1.418185830116272,
+        "aim_lateral_median_m": 0.9639103412628174,
+        "aim_lateral_mae_if_straight_m": 1.838769555091858,
+        "same_action": 0.4888558692421991,
+        "action_within_one_level": 0.8855869242199108
+      }
+    },
+    "lighthouse": {
+      "all_frames": {
+        "frames": 800,
+        "aim_lateral_mae_m": 1.6071498394012451,
+        "aim_lateral_median_m": 0.929432213306427,
+        "aim_lateral_mae_if_straight_m": 2.901151180267334,
+        "same_action": 0.56625,
+        "action_within_one_level": 0.93625
+      },
+      "on_road_frames": {
+        "frames": 695,
+        "aim_lateral_mae_m": 1.2064883708953857,
+        "aim_lateral_median_m": 0.7878240942955017,
+        "aim_lateral_mae_if_straight_m": 2.1505093574523926,
+        "same_action": 0.5525179856115108,
+        "action_within_one_level": 0.9496402877697842
+      }
+    },
+    "hacienda": {
+      "all_frames": {
+        "frames": 800,
+        "aim_lateral_mae_m": 1.4425506591796875,
+        "aim_lateral_median_m": 0.6000794172286987,
+        "aim_lateral_mae_if_straight_m": 3.429353952407837,
+        "same_action": 0.6775,
+        "action_within_one_level": 0.965
+      },
+      "on_road_frames": {
+        "frames": 640,
+        "aim_lateral_mae_m": 0.8858633041381836,
+        "aim_lateral_median_m": 0.48352959752082825,
+        "aim_lateral_mae_if_straight_m": 2.036893606185913,
+        "same_action": 0.6578125,
+        "action_within_one_level": 0.9890625
+      }
+    },
+    "zengarden": {
+      "all_frames": {
+        "frames": 800,
+        "aim_lateral_mae_m": 1.6794815063476562,
+        "aim_lateral_median_m": 1.0652306079864502,
+        "aim_lateral_mae_if_straight_m": 2.9027817249298096,
+        "same_action": 0.49,
+        "action_within_one_level": 0.87625
+      },
+      "on_road_frames": {
+        "frames": 717,
+        "aim_lateral_mae_m": 1.3490487337112427,
+        "aim_lateral_median_m": 0.9867326021194458,
+        "aim_lateral_mae_if_straight_m": 2.28521466255188,
+        "same_action": 0.4490934449093445,
+        "action_within_one_level": 0.8716875871687587
+      }
+    },
+    "abyss": {
+      "all_frames": {
+        "frames": 800,
+        "aim_lateral_mae_m": 1.7467793226242065,
+        "aim_lateral_median_m": 0.7253108024597168,
+        "aim_lateral_mae_if_straight_m": 4.088001251220703,
+        "same_action": 0.69125,
+        "action_within_one_level": 0.96
+      },
+      "on_road_frames": {
+        "frames": 645,
+        "aim_lateral_mae_m": 1.09233820438385,
+        "aim_lateral_median_m": 0.5313892364501953,
+        "aim_lateral_mae_if_straight_m": 2.17270565032959,
+        "same_action": 0.6449612403100775,
+        "action_within_one_level": 0.958139534883721
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 The checkpoints the experiments cite. Each is a dict that holds its config (`config`, and a road model's `recipe`), its weights (`online`, `road_model`, `odometry` or `student`), `env_steps` and `grad_steps`. The config inside has a relative `asset_root`, so evaluation needs no config file. The DINOv2 road models leave out DINOv2's weights, which `torch.hub` downloads on first use (`tools/setup/slim_checkpoint.py`).
 
-Not here: the main method's four road models (`runs/road_models/contract/seed83{1,2,3,4}.pt` after `bash experiments/main_method/reproduce.sh train`), and every model of a study whose README says so.
+Not here: every model of a study whose README says so.
 
 `tests/test_docs.py` checks that this table lists every file below with its SHA-256.
 
@@ -14,6 +14,12 @@ Not here: the main method's four road models (`runs/road_models/contract/seed83{
 | `btr_rgb_seed831_1100k.pt` | The original BTR on three tracks | `configs/btr_rgb.yaml` | Mario Kart Wii `btr3` | 1,100,000 | 121,942 | `1ec3fce39487063e72dd7e9b3d34863bff4f7edfab67aeb152bd60ee750ee9ad` |
 | `odometry_pose253_seed831.pt` | The odometry, for STK | `kartbridge.models.odometry` | Every pipeline in STK | 85,400 | 10,672 | `634515e18f812490a22ab90712e08ab898d789d0aee0bd4f50d33ded3702d4b8` |
 | `odometry_pose253_shift_seed831.pt` | The odometry trained with the camera shift, for another game | `kartbridge.models.odometry --shift` | Every pipeline in Mario Kart Wii | 85,400 | 42,688 | `9d4ba41bd90f42f3969183444a7b7be48472b996bde4fb76c659dcdae199e51c` |
+| `road_ablation_kinds_seed831.pt` | The kinds ablation's two road models: the main method's recipe on three kinds | `configs/road_ablation_kinds.yaml` | [ablations](../experiments/ablations/README.md) `ablation_kinds` | 301,070 | 37,632 | `d46784f5960df7e10ac2c64b5f3007e3b9a040cc0862af20b652ba2d5025014b` |
+| `road_ablation_kinds_seed832.pt` | The kinds ablation's two road models: the main method's recipe on three kinds | `configs/road_ablation_kinds.yaml` | [ablations](../experiments/ablations/README.md) `ablation_kinds` | 301,070 | 37,632 | `86451fe97ada3a776042fbbf9bd1e330eefe88b5d0baea336ba2ee2c28d24199` |
+| `road_contract_seed831.pt` | The main method's four road models | `configs/road_contract.yaml` | [main_method](../experiments/main_method/README.md) `contract`; Mario Kart Wii `contract` | 559,130 | 69,888 | `1d9741818f851fbc620f5621d951e1fd37eba4c907096a944d917619c13429a5` |
+| `road_contract_seed832.pt` | The main method's four road models | `configs/road_contract.yaml` | [main_method](../experiments/main_method/README.md) `contract`; Mario Kart Wii `contract` | 559,130 | 69,888 | `6efc337b88a838d16be9d8c29484c5990a4d7d0a4090c53d19881f77cfeb7b2c` |
+| `road_contract_seed833.pt` | The main method's four road models | `configs/road_contract.yaml` | [main_method](../experiments/main_method/README.md) `contract`; Mario Kart Wii `contract` | 559,130 | 69,888 | `9f89e6c673de54fc449bbd3f7d39f59bc3766b6a99cd7830bc4f00c0bb421c2d` |
+| `road_contract_seed834.pt` | The main method's four road models | `configs/road_contract.yaml` | [main_method](../experiments/main_method/README.md) `contract`; Mario Kart Wii `contract` | 559,130 | 69,888 | `40add286980fb1fcae273a81c4ce1a732e74fbcdaf3cae35df594265c0da49f1` |
 | `road_final_280x150_seed831.pt` | The final four road models | `configs/road_final_280x150.yaml` | [road_reader_variants](../experiments/road_reader_variants/README.md) `final_280x150`; Mario Kart Wii `final` | 616,590 | 77,072 | `8829d41bf96496ddb105c712e094bd182683e7ecb06e97f36dfeda1c7c792104` |
 | `road_final_280x150_seed832.pt` | The final four road models | `configs/road_final_280x150.yaml` | [road_reader_variants](../experiments/road_reader_variants/README.md) `final_280x150`; Mario Kart Wii `final` | 616,590 | 77,072 | `e842af91aec1e5167be7fe12d597ade89bf2da96ae685f95c276df813b85d023` |
 | `road_final_280x150_seed833.pt` | The final four road models | `configs/road_final_280x150.yaml` | [road_reader_variants](../experiments/road_reader_variants/README.md) `final_280x150`; Mario Kart Wii `final` | 616,590 | 77,072 | `73ff888c223725aa421992a1eccacbe55ce0443c5198e6ec00393a6deaea0efb` |
