@@ -34,6 +34,8 @@ The configs are in the table above. The trained road models, the segmenters and 
 | `train` | The segmenters, then two seeds of each road model recipe, then the original BTR | The dataset release v2 | Not timed as a whole; pixel BTR is about 17 hours a seed on a T4 |
 | `evaluate` | The 30 unseen tracks with both off-road rules for each reader, and the offline regret | The trained models, the game data | Two to three hours a run on a T4 |
 
+The segmenters are SegFormer models, so every step but `tables` needs `transformers`. It is an optional extra of `uv.lock`, version 4.46.3, the one this study ran with; the script runs Python through `uv run --extra transformers`, which installs it.
+
 ## Results
 
 **The 30 unseen tracks, main score**, one evaluation each, 600 starts; differences against `scratch` are paired on the same draws.

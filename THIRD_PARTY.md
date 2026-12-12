@@ -16,7 +16,7 @@ or downloaded at run time.
 |---|---|---|
 | DINOv2 ViT-S/14, [facebookresearch/dinov2](https://github.com/facebookresearch/dinov2), through `torch.hub` | the frozen encoder of the road models | Apache-2.0 |
 | SegFormer-B0 fine-tuned on Cityscapes, `nvidia/segformer-b0-finetuned-cityscapes-512-1024` | the start of the mask segmenter (`kartbridge/models/segmenter*.py`, `experiments/mask_readers_v2/`, `experiments/masks_and_depth_stk15/`) | NVIDIA Source Code License for SegFormer: non-commercial use, research or evaluation only. Segmenter weights fine-tuned from it are derivatives under the same terms; none is in this repository |
-| Depth Anything V2 Small, `depth-anything/Depth-Anything-V2-Small-hf` | depth inputs (`kartbridge/models/bridges.py`, `experiments/wiirl_btr_road_mask/`) | Apache-2.0 |
+| Depth Anything V2 Small, `depth-anything/Depth-Anything-V2-Small-hf` | depth inputs (`kartbridge/models/bridges.py`, `experiments/depth_anything/`, `experiments/wiirl_btr_road_mask/`) | Apache-2.0 |
 
 The checkpoints in `checkpoints/` ([checkpoints/README.md](checkpoints/README.md)) and the probes and projections in `experiments/wiirl_btr_road_mask/src/*.npz` were trained or fitted by the team. The road models
 with a DINOv2 encoder leave its weights out; `torch.hub` downloads them (Apache-2.0).

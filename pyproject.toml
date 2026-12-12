@@ -16,6 +16,9 @@ dependencies = [
   "networkx>=3.7",
 ]
 
+[project.optional-dependencies]
+transformers = ["transformers==4.46.3"]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"

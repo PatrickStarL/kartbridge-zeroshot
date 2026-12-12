@@ -12,6 +12,8 @@ uv run python tools/setup/fetch_assets.py # STK 1.5 into assets/, about 780 MB, 
 uv run pytest                             # the contract, the scoring rules and the learners; under a minute, no simulator
 ```
 
+`transformers` is an optional extra of the lock, version 4.46.3: the SegFormer segmenters ([mask_readers_v2](../experiments/mask_readers_v2/README.md)) and Depth Anything V2 ([depth_anything](../experiments/depth_anything/README.md)) need it. `uv sync --locked --extra transformers` installs it; their `reproduce.sh` does so on its own. A later `uv sync` without `--extra` removes it again, while `uv run` keeps it.
+
 GitHub Actions runs the same tests and `tools/run/tables.py --check` on every push to `main`, with the CPU build of PyTorch (`.github/workflows/tests.yml`).
 
 If the STK 1.5 assets are elsewhere on the machine, a link named `assets` that points at the folder holding `stk-1.5/` works too. Never write into it.

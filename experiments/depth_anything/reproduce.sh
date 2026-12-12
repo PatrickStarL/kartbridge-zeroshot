@@ -5,9 +5,10 @@
 #   train     the depth of every log the recipes read, then seeds 831 and 832 of each recipe
 #   evaluate  the 30 unseen tracks under both off-road rules for each row
 #   mkw       Mario Kart Wii, the comparison protocol, for each row (MKW_ROOT, docs/mario_kart_wii.md)
+# Every step but tables needs transformers, an optional extra of uv.lock; PY installs it.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-PY=${PY:-uv run python}
+PY=${PY:-uv run --extra transformers python}
 ROWS="depth_anything dinov2_depth_anything"
 
 case ${1:-} in
@@ -41,5 +42,5 @@ case ${1:-} in
     for row in $ROWS; do MKW_MODELS=$row bash tools/mkw/chain.sh zero_shot; done
     ;;
   *)
-    sed -n '2,7p' "$0"; exit 2 ;;
+    sed -n '2,8p' "$0"; exit 2 ;;
 esac

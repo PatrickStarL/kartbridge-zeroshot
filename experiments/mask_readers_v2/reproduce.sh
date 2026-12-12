@@ -5,9 +5,10 @@
 #   train     the segmenters (runs/seg), two seeds of each road model recipe, and the original BTR (seed 831)
 #   evaluate  the 30 unseen tracks with both off-road rules for each reader, and the offline regret
 # Unpack release v2 first: tools/setup/unpack_dataset.py --release v2 (docs/setup.md section 4).
+# Every step but tables needs transformers, an optional extra of uv.lock; PY installs it.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-PY=${PY:-uv run python}
+PY=${PY:-uv run --extra transformers python}
 READERS="mask:road_mask scratch:road_scratch seg_only:road_seg_only dinov2:road_contract"
 two() { echo runs/road_models/v2_$1/seed831.pt runs/road_models/v2_$1/seed832.pt; }
 PIPE="--teacher checkpoints/btr_geometry_teacher_seed831_600k.pt --mirror --odometry checkpoints/odometry_pose253_seed831.pt"
@@ -48,5 +49,5 @@ case ${1:-} in
     done
     ;;
   *)
-    sed -n '2,7p' "$0"; exit 2 ;;
+    sed -n '2,8p' "$0"; exit 2 ;;
 esac

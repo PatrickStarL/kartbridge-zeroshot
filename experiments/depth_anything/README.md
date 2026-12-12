@@ -30,6 +30,8 @@ The configs are in the table above. The trained road models are not in this repo
 | `evaluate` | The 30 unseen tracks under both off-road rules for each row | The trained road models, the game data | Two to three hours a run on a T4 |
 | `mkw` | Mario Kart Wii, the comparison protocol, for each row | The trained road models and the game | Hours a row |
 
+Depth Anything V2 runs through `transformers`, so every step but `tables` needs it. It is an optional extra of `uv.lock`, version 4.46.3; the script runs Python through `uv run --extra transformers`, which installs it.
+
 ## Results
 
 **The 30 unseen tracks, main score**, one evaluation each. By the seed rule of [docs/benchmark.md](../../docs/benchmark.md) section 4.3, a two-seed method is compared with the main method's seeds 831 and 832.
@@ -70,6 +72,7 @@ The configs are in the table above. The trained road models are not in this repo
 - Two seeds and one evaluation per row.
 - The evaluations ran on three machines with two rendering paths (WSL with D3D12, and EGL). Rendering is not pixel-reproducible between runs in any case ([docs/benchmark.md](../../docs/benchmark.md) section 4.1).
 - The 30 unseen tracks are a development set.
+- These runs installed `transformers` without a pinned version, and the version they used was not recorded. The lock holds 4.46.3, the version of the segmentation studies.
 - The intervals were recomputed here with the benchmark's report. A few bounds differ by 1 to 3 starts from those first written down for these rows.
 
 ## Files
