@@ -1,21 +1,20 @@
+# Python
 __pycache__/
 *.pyc
+*.egg-info/
 .venv/
-cache/
+
+# Run output, game data and large arrays stay out of the repository.
 runs/
-data/
-assets/
+sim/
 *.iso
 *.npy
 *.npz
 *.pt
 *.model
-*.egg-info/
-!baseline_rgb/ckpt/policy.pt
-# The framework (stk_algo): the checkpoints that the documents cite are tracked; run output and game data are not.
-!checkpoints/*.pt
-# main's rule for data/ above would also hide the package's data module.
-!stk_algo/data/
-# assets may be a link to the game data elsewhere (docs/USAGE.md); assets/ above matches only a folder.
+# assets may be a link to the game data elsewhere (docs/USAGE.md); a trailing slash would match only a folder.
 /assets
-sim/
+
+# The checkpoints that the documents cite, and the small probes of experiments/stk_btr, are tracked.
+!checkpoints/*.pt
+!experiments/stk_btr/src/*.npz
