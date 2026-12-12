@@ -74,6 +74,25 @@ def difference(run, base, draws, level):
     }
 
 
+def build(folders, base=None, split='unseen'):
+    """The report of runs given as {name: folder}: measures per run and per track, and differences from `base`."""
+    interval = load('evaluation')['stk']['interval']
+    names = tracks(split)
+    runs = {name: outcomes(folder, names) for name, folder in folders.items()}
+    draws = track_draws(len(names), interval)
+    report = {'split': split, 'tracks': len(names), 'interval': interval, 'runs': {}, 'per_track': {}}
+    for name, (completed, progress) in runs.items():
+        report['runs'][name] = measures(completed, progress, draws, interval['level'])
+        report['per_track'][name] = {track: {'completed': int(completed[row].sum()),
+                                             'mean_progress': float(progress[row].mean())}
+                                     for row, track in enumerate(names)}
+    if base:
+        report['base'] = base
+        report['differences'] = {name: difference(run, runs[base], draws, interval['level'])
+                                 for name, run in runs.items() if name != base}
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--runs', nargs='+', required=True, help='name=folder, one per run')
@@ -81,23 +100,7 @@ def main():
     parser.add_argument('--split', default='unseen')
     parser.add_argument('--output', type=Path, help='Also write the report here as JSON')
     args = parser.parse_args()
-    interval = load('evaluation')['stk']['interval']
-    names = tracks(args.split)
-    runs = {}
-    for entry in args.runs:
-        name, folder = entry.split('=', 1)
-        runs[name] = outcomes(folder, names)
-    draws = track_draws(len(names), interval)
-    report = {'split': args.split, 'tracks': len(names), 'interval': interval, 'runs': {}, 'per_track': {}}
-    for name, (completed, progress) in runs.items():
-        report['runs'][name] = measures(completed, progress, draws, interval['level'])
-        report['per_track'][name] = {track: {'completed': int(completed[row].sum()),
-                                             'mean_progress': float(progress[row].mean())}
-                                     for row, track in enumerate(names)}
-    if args.base:
-        report['base'] = args.base
-        report['differences'] = {name: difference(run, runs[args.base], draws, interval['level'])
-                                 for name, run in runs.items() if name != args.base}
+    report = build(dict(entry.split('=', 1) for entry in args.runs), args.base, args.split)
     for name, scores in report['runs'].items():
         low, high = scores['completed_interval']
         progress_low, progress_high = scores['mean_progress_interval']
