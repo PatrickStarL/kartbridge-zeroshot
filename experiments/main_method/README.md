@@ -88,7 +88,7 @@ Nothing privileged is read at test time. The method is the recipe of `configs/ro
 
 The final four scored 13 of 20 (mean progress 0.86) and the baseline 0 of 20 (0.31) on cornfield_crossing ([road_reader_variants](../road_reader_variants/README.md)). Two tracks are close to two trials.
 
-**Offline regret** (`kartbridge.eval.offline_regret`, the four models averaged; lower is better): on the rule's frames 0.095 on the six built-in unseen tracks and 0.106 on the 24 add-on ones; on the pipeline's own frames 0.124 and 0.157. Driving straight: 0.35 on the rule's frames, 0.52 and 0.64 on the pipeline's own. These four numbers come from the training run's report, which is not in this repository.
+**Offline regret** (`kartbridge.eval.offline_regret`, the four models averaged; lower is better): on the rule's frames 0.095 on the six built-in unseen tracks and 0.106 on the 24 add-on ones; on the pipeline's own frames 0.124 and 0.157. Driving straight: 0.35 on the rule's frames, 0.52 and 0.64 on the pipeline's own. The numbers are in `results/offline_regret/rule.json` and `own.json`, which also give each seed's score, each track's, and the reading errors 5 to 30 m ahead.
 
 **Mario Kart Wii, zero-shot**, one lap from the grid, 5 starts on each of 32 tracks, so 160 starts; intervals redraw the tracks. Other rows are in [mario_kart_wii](../mario_kart_wii/README.md).
 
@@ -118,6 +118,7 @@ The final four scored 13 of 20 (mean progress 0.86) and the baseline 0 of 20 (0.
 | `results/stk/contract_2s/` | The same under the 2 s rule |
 | `results/stk/contract_2seeds/` | Seeds 831 and 832 only, the base of two-seed methods |
 | `results/stk/contract_test/` | The two final test tracks |
+| `results/offline_regret/rule.json`, `own.json` | The offline regret of the four road models, alone and averaged, on the rule's frames and on the pipeline's own, by group and by track |
 | `results/training/seed83*.json` | Each road model's training report: the recipe, the training frames, and the reading errors on the training tracks' validation frames and on the six built-in unseen tracks |
 | `../mario_kart_wii/results/comparison/contract/`, `../mario_kart_wii/results/race/race_rescue_contract.json` | Mario Kart Wii |
 | `reproduce.sh` | The commands above |
