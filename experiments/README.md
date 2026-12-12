@@ -20,9 +20,9 @@ STK numbers are completed starts of 600 on the 30 unseen tracks (20 starts a tra
 
 | Folder | Question | Result | In the benchmark | Levels |
 |---|---|---|---|---|
-| [main_method](main_method/README.md) | The main method: four frozen-DINOv2 road models on all six kinds of frames, a frozen teacher | STK 438 [351, 517]; test tracks 24 of 40; Mario Kart Wii 36 [19, 56], 6 of 32 races | Yes | 1, 3 (its road models are not tracked) |
+| [main_method](main_method/README.md) | The main method: four frozen-DINOv2 road models on all six kinds of frames, a frozen teacher | STK 438 [351, 517]; test tracks 24 of 40; Mario Kart Wii 36 [19, 56], 6 of 32 races | Yes | 1, 2, 3 |
 | [road_reader_variants](road_reader_variants/README.md) | Other road models under the same teacher: from scratch, DINOv2 on three kinds, 113 extra tracks, 280x150 frames | 427 to 456 starts; no difference from the baseline that the intervals resolve | Two in, two references | 1, 2, 3 |
-| [ablations](ablations/README.md) | The main method with one layer changed | Three kinds instead of six: -10 [-46, +21]; the other ablations not run | Yes | 1, 3 |
+| [ablations](ablations/README.md) | The main method with one layer changed | Three kinds instead of six: -10 [-46, +21]; the other ablations not run | Yes | 1, 2 (kinds), 3 |
 | [baselines](baselines/README.md) | The teacher on the true road, pixel BTR, the student | Teacher 596; pixel BTR 315; student 275 | Upper bound in, the rest references | 1, 2, 3 |
 | [mario_kart_wii](mario_kart_wii/README.md) | The main method, its variants and baselines zero-shot in Mario Kart Wii, with the minimap planner and the oracle | From 0 (floors) to 48 starts; oracle 113 | Yes | 1, 2 |
 | [mask_readers_v2](mask_readers_v2/README.md) | Segmentation masks as the road model's input, and the original BTR learner, on release v2 | Masks beside RGB +31 [-27, +93] against RGB alone; original BTR 221 | Yes, release v2 | 1, 3 |

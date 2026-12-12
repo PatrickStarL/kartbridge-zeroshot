@@ -42,7 +42,7 @@ models() {
     varied) echo checkpoints/road_varied253_dinov2_seed83{1,2,3,4}.pt ;;       # a reference, outside the contract
     dinov2) echo checkpoints/road_rgb253_combined_dinov2_seed83{1,2,3,4}.pt ;; # DINOv2 on three kinds
     baseline) echo checkpoints/road_rgb253_combined_seed83{1,2,3,4}.pt ;;      # the baseline
-    contract) echo runs/road_models/contract/seed83{1,2,3,4}.pt ;;             # the contract's main method, once trained
+    contract) echo checkpoints/road_contract_seed83{1,2,3,4}.pt ;;             # the contract's main method
     e1_*) echo runs/road_models/$1/seed83{1,2}.pt ;;                        # experiments/generated_tracks, outside the contract
     depth_anything|dinov2_depth_anything) echo runs/road_models/$1/seed83{1,2}.pt ;;  # experiments/depth_anything
     *) echo "unknown models: $1" >&2; return 1 ;;

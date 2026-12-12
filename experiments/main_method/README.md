@@ -20,7 +20,7 @@ Nothing privileged is read at test time. The method is the recipe of `configs/ro
 
 | Part | Config | Checkpoint |
 |---|---|---|
-| Road models | `configs/road_contract.yaml` | Not in this repository: `runs/road_models/contract/seed83{1,2,3,4}.pt` after training (90 MB each) |
+| Road models | `configs/road_contract.yaml` | `checkpoints/road_contract_seed83{1,2,3,4}.pt`, without DINOv2's weights, which `torch.hub` downloads |
 | Teacher | `configs/btr_geometry_teacher.yaml` | `checkpoints/btr_geometry_teacher_seed831_600k.pt` |
 | Odometry, STK | `kartbridge.models.odometry` | `checkpoints/odometry_pose253_seed831.pt` |
 | Odometry, Mario Kart Wii | `kartbridge.models.odometry --shift` | `checkpoints/odometry_pose253_shift_seed831.pt` |
@@ -33,8 +33,9 @@ Nothing privileged is read at test time. The method is the recipe of `configs/ro
 |---|---|---|---|
 | `tables` | Recomputes the tables below from the saved results | Nothing beyond `uv sync` | A minute |
 | `train` | Trains the four road models | The dataset release v1 ([docs/setup.md](../../docs/setup.md) section 4) | 8 to 9 hours a seed on a T4 |
-| `evaluate` | The 30 unseen tracks under both off-road rules, the test tracks, and the offline regret | The trained road models, the game data | About 3 hours on a T4 for all of it, two evaluations side by side |
-| `mkw` | Mario Kart Wii: the comparison protocol and the three-lap races | The trained road models, the game ([docs/mario_kart_wii.md](../../docs/mario_kart_wii.md)) | Hours; not timed as a whole |
+| `evaluate` | The 30 unseen tracks under both off-road rules, and the test tracks | The game data; the tracked road models, or your own through `MODELS` | About 3 hours on a T4, two evaluations side by side |
+| `offline` | The offline regret on the rule's frames and on the pipeline's own | The dataset release v1 | Minutes |
+| `mkw` | Mario Kart Wii: the comparison protocol and the three-lap races | The game ([docs/mario_kart_wii.md](../../docs/mario_kart_wii.md)) | Hours; not timed as a whole |
 
 ## Results
 
@@ -117,5 +118,6 @@ The final four scored 13 of 20 (mean progress 0.86) and the baseline 0 of 20 (0.
 | `results/stk/contract_2s/` | The same under the 2 s rule |
 | `results/stk/contract_2seeds/` | Seeds 831 and 832 only, the base of two-seed methods |
 | `results/stk/contract_test/` | The two final test tracks |
+| `results/training/seed83*.json` | Each road model's training report: the recipe, the training frames, and the reading errors on the training tracks' validation frames and on the six built-in unseen tracks |
 | `../mario_kart_wii/results/comparison/contract/`, `../mario_kart_wii/results/race/race_rescue_contract.json` | Mario Kart Wii |
 | `reproduce.sh` | The commands above |

@@ -17,7 +17,7 @@ The kinds ablation trains the main method's recipe (frozen DINOv2 ViT-S/14 on th
 
 ## Configs and checkpoints
 
-The configs are in the table above. The trained road models are not in this repository; the teacher and the odometry are the main method's.
+The configs are in the table above. The kinds ablation's road models are `checkpoints/road_ablation_kinds_seed831.pt` and `seed832.pt`, without DINOv2's weights; the other ablations were not trained. The teacher and the odometry are the main method's.
 
 ## Reproduce
 
@@ -27,7 +27,7 @@ The configs are in the table above. The trained road models are not in this repo
 |---|---|---|---|
 | `tables` | Recomputes the table below from the saved results | Nothing beyond `uv sync` | A minute |
 | `train <ablation>` | Two seeds of `configs/road_ablation_<ablation>.yaml`: `kinds`, `augment` or `encoder` | The dataset release v1 | About 6 hours for both seeds side by side on a T4 (kinds) |
-| `evaluate <ablation>` | The 30 unseen tracks with the two trained seeds, then the paired report against `contract_2seeds` | The trained road models, the game data | About 2.5 hours on a T4 |
+| `evaluate <ablation>` | The 30 unseen tracks with the two trained seeds, then the paired report against `contract_2seeds` | The game data; for `kinds` the tracked road models, for the others their trained ones | About 2.5 hours on a T4 |
 
 ## Results
 
@@ -55,5 +55,6 @@ The configs are in the table above. The trained road models are not in this repo
 | Path | What it holds |
 |---|---|
 | `results/stk/ablation_kinds/` | The 30 unseen tracks, one report per track |
+| `results/training/ablation_kinds/seed83*.json` | Each road model's training report: the recipe, the training frames, and the reading errors on the training tracks' validation frames and on the six built-in unseen tracks |
 | `../main_method/results/stk/contract_2seeds/` | The base: the main method's seeds 831 and 832 |
 | `reproduce.sh` | The commands above |

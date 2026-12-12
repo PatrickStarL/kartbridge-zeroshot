@@ -123,7 +123,7 @@ A road model on all 253 tracks with frames on disk (`frames_on_disk: true` in th
 The 30 unseen tracks, one process per track, the main score and the 2 s rule:
 
 ```bash
-M="runs/road_models/contract/seed831.pt runs/road_models/contract/seed832.pt runs/road_models/contract/seed833.pt runs/road_models/contract/seed834.pt"
+M="checkpoints/road_contract_seed831.pt checkpoints/road_contract_seed832.pt checkpoints/road_contract_seed833.pt checkpoints/road_contract_seed834.pt"
 uv run python -m kartbridge.eval.unseen pipeline --output runs/eval/contract -- \
     --teacher checkpoints/btr_geometry_teacher_seed831_600k.pt --road-model $M --mirror --odometry checkpoints/odometry_pose253_seed831.pt
 uv run python -m kartbridge.eval.unseen pipeline --offroad-seconds beside --output runs/eval/contract_2s -- <the same>
@@ -133,7 +133,7 @@ uv run python -m kartbridge.eval.report --base contract --runs contract=runs/eva
 
 About two to three hours for a pipeline of scratch-trained road models on a T4, more with DINOv2 road models; a pixel policy is faster. A track that crashes the simulator is listed in the folder's `failed.txt`; run the command again to retry it. The report refuses a folder that lacks a track. Once a method is frozen, score it once on the final test tracks with `--split test`.
 
-To compare with the contract's main method without training it, use its saved evaluations in `experiments/main_method/results/stk/`: `contract` is its four seeds, `contract_2seeds` its seeds 831 and 832, the base of a two-seed method. Its four road models (90 MB each) are not in this repository.
+To compare with the contract's main method without training it, use its saved evaluations in `experiments/main_method/results/stk/`: `contract` is its four seeds, `contract_2seeds` its seeds 831 and 832, the base of a two-seed method. Its four road models are `checkpoints/road_contract_seed83*.pt`; for a method of your own, put its road models in `M`.
 
 ```bash
 uv run python -m kartbridge.eval.report --base contract_2seeds \

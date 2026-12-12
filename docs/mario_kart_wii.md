@@ -90,7 +90,7 @@ MKW_MODELS=contract MKW_ROOT=... bash tools/mkw/chain.sh zero_shot races     # a
 | `routes`, `oracle` | The route from the traces `vs` writes, then the teacher on it with the speed in memory (game unit 0.0025 m, section 6.2): a diagnostic | `$MKW_ROOT/routes/`, `oracle.json` | 1.5 h |
 | `summary` | `report.py summary` on every method that has reports, against `$MKW_MODELS` | `summary.json`, `summary.txt` | seconds |
 
-`MKW_MODELS` picks the road models: `final` (the default, the final four), `varied` (the varied four), `dinov2` (DINOv2 on three kinds), `baseline`, or `contract` (the contract's main method, from `runs/road_models/contract/` once trained). The pipeline always uses the teacher and the odometry trained with the camera shift.
+`MKW_MODELS` picks the road models: `final` (the default, the final four), `varied` (the varied four), `dinov2` (DINOv2 on three kinds), `baseline`, or `contract` (the contract's main method). The pipeline always uses the teacher and the odometry trained with the camera shift.
 
 Lanes run side by side, one per copy of Dolphin (`cp -r dolphin0 dolphin<n>`, `MKW_INSTANCE=<n>`); four ran together on an 8-core machine with 6 GB of GPU. A job a lane has started is claimed in `runs/eval/mkw/.claims/` and skipped by the others; a lane started again frees the claims it left. A run that fails is tried once more, and `drive.py` resumes it from the starts it had finished (`<report>.partial.jsonl`), so a crash costs one start.
 

@@ -114,10 +114,10 @@ Each study's `reproduce.sh` runs its steps; [experiments/README.md](experiments/
    uv run python tools/run/tables.py --check
    ```
 
-2. **Evaluate** a tracked checkpoint in the simulator, two to three hours a method on a T4, for example the baseline pipeline on the 30 unseen tracks:
+2. **Evaluate** a tracked checkpoint in the simulator, two to three hours a method on a T4, for example KartBridge itself on the 30 unseen tracks and the test tracks:
 
    ```bash
-   bash experiments/road_reader_variants/reproduce.sh evaluate
+   bash experiments/main_method/reproduce.sh evaluate
    ```
 
 3. **Train** a method from the dataset release, then evaluate it, hours to days a method:

@@ -21,7 +21,7 @@ The game runs in Felk's scripting fork of the Dolphin emulator, paused while a p
 
 ## Configs and checkpoints
 
-The methods' checkpoints are listed in [checkpoints/README.md](../../checkpoints/README.md); `tools/mkw/chain.sh` names them per method (`MKW_MODELS`). The contract's road models are not in this repository.
+The methods' checkpoints are listed in [checkpoints/README.md](../../checkpoints/README.md); `tools/mkw/chain.sh` names them per method (`MKW_MODELS`).
 
 ## Reproduce
 
