@@ -76,9 +76,14 @@ def difference(run, base, draws, level):
 
 def build(folders, base=None, split='unseen'):
     """The report of runs given as {name: folder}: measures per run and per track, and differences from `base`."""
+    names = tracks(split)
+    return report_of({name: outcomes(folder, names) for name, folder in folders.items()}, base, split)
+
+
+def report_of(runs, base=None, split='unseen'):
+    """The report of runs given as {name: (completed, progress)}, arrays of (tracks, starts) in the split's order."""
     interval = load('evaluation')['stk']['interval']
     names = tracks(split)
-    runs = {name: outcomes(folder, names) for name, folder in folders.items()}
     draws = track_draws(len(names), interval)
     report = {'split': split, 'tracks': len(names), 'interval': interval, 'runs': {}, 'per_track': {}}
     for name, (completed, progress) in runs.items():
