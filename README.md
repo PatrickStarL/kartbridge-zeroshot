@@ -1,4 +1,70 @@
-# KartBridge
+# KartBridge: zero-shot driving from SuperTuxKart to Mario Kart Wii
+
+<p align="center"><img src="media/mkw_lap.gif" width="480" alt="KartBridge drives one lap of Mario Circuit in Mario Kart Wii"></p>
+
+*A KartBridge policy, trained only in SuperTuxKart, drives one lap of Mario Circuit in Mario Kart Wii, a game it has never seen. The clip plays at about twice real speed.*
+
+![A driver trained only in SuperTuxKart finishes a Mario Kart Wii lap when it reads the road first](media/teaser.png)
+
+*(a) Six of the 253 SuperTuxKart training tracks. (b) One Mario Kart Wii start on Mario Raceway, never seen in training. KartBridge (top) finishes the lap in 64.0 s. Pixel-based RL (BTR, bottom) leaves the road before the first bend and stops against a wall after 14.6 s.*
+
+## Summary
+
+Pixel-based reinforcement learning can overfit to its training tracks. A Beyond The Rainbow (BTR) agent trained on 253 SuperTuxKart (STK) tracks finishes 37% of the starts on 30 unseen STK tracks. The same algorithm trained on the true road state finishes 99%. Frozen, and following the route of the game's computer-controlled karts, that driver also finishes 71% of the starts in Mario Kart Wii (MKW) without any MKW training. Control transfers between the games; reading the road from pixels is the hard part.
+
+KartBridge therefore separates perception from steering through a shared road state: five centre-line points ahead of the kart and its speed. A small head on frozen DINOv2 features reads the road from the last four frames, a speed estimator reads the speed, and the frozen driver steers from that reading. Trained only in STK, KartBridge finishes 73% of the unseen STK starts and 23% of the MKW starts, against 5% for BTR and 9% for a planner written for MKW.
+
+Road readers that score alike on unseen STK tracks (73–76%) differ widely in MKW (3–28%). Performance in the source simulator alone did not tell which reader would transfer.
+
+![Held-out STK tracks did not separate road readers that differ in Mario Kart Wii](media/transfer.png)
+
+*Starts finished on the unseen STK tracks against starts finished in Mario Kart Wii. Training the reader with 3 of the 6 frame sources and 2 of the 5 augmentations finishes 3 points more STK starts [−2, +9] and 19 points fewer MKW starts [−32, −8].*
+
+## Method
+
+![KartBridge separates visual perception from control through a shared road state](media/method.png)
+
+- **Task, the same for every method.** One decision every 0.1 s: one of five steering levels at full throttle, no brake.
+- **Driver.** BTR's implicit quantile network, trained by RL in STK on the true road state (five centre-line points at 5 to 30 m, and the speed), then frozen.
+- **Road reader.** A head on frozen DINOv2 ViT-S/14 reads the last four frames and regresses the five points. It is trained on simulator labels from six sources of frames: a rule-based driver's laps, the pipeline's own laps, scattered placements, other karts with action delays, the same with opponents, and the pipeline's laps with opponents. Five augmentations are used: mirror, camera shift and zoom, colour mix, kart, and on-screen display. Four seeds are averaged, each frame also read mirrored.
+- **Speed estimator.** A network that reads the kart's speed from the frames.
+- **Zero-shot.** Nothing of Mario Kart Wii is used for training or tuning. The game runs in the Dolphin emulator, paused while a policy decides.
+
+## Results
+
+Starts finished (%) with 95% intervals from resampling tracks; progress is the mean share of the lap. STK: 30 unseen tracks, 20 fixed starts each. MKW: all 32 tracks, 160 starts. All learned methods train on the same 253 tracks. The unseen STK tracks were also used to choose methods during development, so they are a development set.
+
+| Kind | Method | STK finished | STK progress | MKW finished | MKW progress |
+|---|---|---|---|---|---|
+| Reference | Driving straight | 6 [0, 15] | 24 | 0 | 14 |
+| Reference | Random steering | 5 [1, 11] | 21 | 0 | 12 |
+| A* search | Minimap planner (reads MKW's minimap) | – | – | 9 [3, 18] | 27 |
+| Pixel RL | BTR | 37 [24, 51] | 60 | 5 [0, 13] | 16 |
+| Pixel RL | BTR + auxiliary loss | 53 [38, 67] | 75 | 7 [1, 15] | 28 |
+| Imitation | Action student | 46 [30, 62] | 65 | 1 [0, 3] | 17 |
+| Privileged | Oracle driver (true road) | 99 [98, 100] | 100 | 71 [56, 85] | 83 |
+| **Ours** | **KartBridge** | **73 [59, 86]** | **86** | **23 [12, 35]** | **49** |
+
+- On the unseen STK tracks KartBridge finishes 36 points more starts than BTR [+21, +51]. In MKW it leads BTR by 18 points [+9, +28] and the minimap planner by 13 [+2, +26].
+- On the two final STK test tracks, scored once, it finishes 60% of the starts (24 of 40).
+- In three-lap MKW races it finishes 6 of the 32 tracks, one of them after the game's own rescue, at a median of 1.34 times the computer-controlled karts' median time on those six.
+![One Mario Kart Wii start, four policies: only KartBridge finishes](media/same_start.gif)
+
+*One Mario Kart Wii start on Peach Beach, four policies. Top left: an earlier version of KartBridge, trained on 113 more tracks ([docs/RESULTS.md](docs/RESULTS.md)), finishes the lap in 46 s. Top right: pixel BTR trained on 3 tracks. Bottom left: pixel BTR trained on 253 tracks. Bottom right: the minimap planner. A panel fades once its policy fails.*
+
+- Of the 124 MKW starts KartBridge fails, the oracle driver passes the failure point in 118. Its reading 30 m ahead is off by 4.5 m on average on unseen STK tracks and by 6.9 m in MKW.
+
+![Failures in Mario Kart Wii by kind of road](media/failures.png)
+
+*Failures per five laps' length of each kind of road in Mario Kart Wii, with 95% intervals. On single roads, 84% of the distance KartBridge drives, it fails about a quarter as often as BTR. At forks even the oracle driver fails often.*
+
+| Fork: takes the wrong street and turns round | Wide plaza: loses the road | No barrier: falls off the edge |
+|---|---|---|
+| ![Failure at a fork](media/failure_fork.gif) | ![Failure on a wide plaza](media/failure_wide.gif) | ![Failure at a road edge without a barrier](media/failure_edge.gif) |
+
+*An earlier version of KartBridge failing in Mario Kart Wii.*
+
+[docs/RESULTS.md](docs/RESULTS.md) holds every number measured under the shared evaluation, with what it rests on.
 
 ## The shared framework: `stk_algo`
 
@@ -17,72 +83,31 @@
 uv sync --locked && uv run python tools/setup/fetch_assets.py && uv run pytest
 ```
 
-The framework lives in `stk_algo/`, `configs/`, `tools/`, `tests/`, `checkpoints/`, `results/stk_reference/`, `results/mkw_reference/` and the documents above. It does not use the folders below (`kartbridge/`, `baseline_rgb/`, `scripts/`, `third_party/`), which hold the team's earlier experiments as `main` had them. The exploration behind the framework is on the branch `qilin/algo-generalization`.
+It needs Linux on x86-64, Python 3.12 and `uv`; PyTorch is pinned to its CUDA 12.8 build. The framework lives in `stk_algo/`, `configs/`, `tools/`, `tests/`, `checkpoints/`, `results/stk_reference/`, `results/mkw_reference/` and the documents above. The exploration behind the framework, with its 39 records, is in the team's archive, which is not public; the documents cite those records by number.
 
-## The project before the framework
+## Repository
 
-CMU 16-831 课程项目。只在开源的 SuperTuxKart (STK) 中训练赛车策略，用冻结的基础模型把 STK 与马里奥赛车 Wii 的画面都转成深度（及道路/墙面分割），再将 STK 策略零样本测试于马里奥赛车。
-
-## 目录
-
-```
-README.md
-requirements.txt          Python 3.10；torch 的 CUDA 版本需单独安装
-docs/EXPERIMENT_LOG.md    实验命令与逐项结果
-baseline_rgb/             RGB 基线（包 rgb_baseline、config、1.1M 步 checkpoint，自带 README，MIT）
-kartbridge/               深度、外观、域差距、单赛道 BTR 实验代码
-scripts/                  Wii-RL 评测、分割试探、基线评测表转录
-third_party/btr/          BTR 网络与智能体（MIT，VIPTankz/BTR）
-results/                  各实验 csv / md / 图
-figures/                  开题图表与 figure_data.md
-samples/                  五条 STK 赛道预览图（RGB | 逆深度 | 分割真值，`scripts/make_previews.py` 生成）
-```
-
-## 结果
-
-| 实验 | 结果 | 局限 | 位置 |
-|---|---|---|---|
-| Depth Anything V2 对 STK 真值 | 140×75 下 δ<1.25：Small 0.87，Large 0.89；Small 约 179 帧/秒 | 100 帧，5 条赛道 | `results/exp2*` |
-| 外观扰动不变性 | 七种扰动下深度变化量为灰度的 3–46% | 低对比度几乎不影响两种表示 | `results/expA_*` |
-| 马里奥赛车画面的深度 | Small 与 Large 相关 0.997；帧间变化约为灰度的 7% | 无真值；仅 Luigi Circuit | `results/exp3_*` |
-| 单赛道 BTR，灰度 vs 真值深度 | 完赛回合：灰度 0/1390，深度 19/1118 | 单种子；训练计划缩短；用渲染器真值而非 Depth Anything；只说明流程可学 | `results/expB` |
-| RGB 基线（3 训练赛道，1.1M 步，种子 831） | 训练赛道 594/660 次起跑完赛；留出赛道 snowtuxpeak 0/220，进度 1.2–4.5% | 单种子、单留出赛道；成绩表由截图转录，无原始日志；原因未验证 | `results/rgb_baseline_eval.csv` |
-| STK 与马里奥赛车深度图的可分性 | 分类准确率 0.94，两条 STK 赛道间 0.74；遮挡 HUD/车/路/天空、随机平移缩放均不下降 | 马里奥赛车仅一条赛道；原因未知 | `results/exp4_*` |
-| Wii-RL 预训练模型 | 3 次中 2 次跑完三圈 | 单机测试 | `docs/EXPERIMENT_LOG.md` |
-| 分割试探 | 现成街景模型在 STK 上道路 IoU 0.67 / 0.52；在马里奥赛车中把草地与护栏标为路（目视） | 马里奥赛车无真值 | `scripts/seg_probe.py` |
-
-已撤回：“相机几何是深度图差异的主因”（相机参数扫描未生效，无证据）。
-
-pystk2 0.7.4 的 `instance` 分割全为 0，分割真值需用 PySuperTuxKart 1.1.2。
-
-## RGB 基线
-
-BTR 风格 Munchausen IQN，输入 STK RGB（`config.yaml` 与 checkpoint）：
-
-- 观测 12 通道（3×4 帧）140×75；5 个转向动作，0.1 秒一次决策。
-- 奖励：沿赛道进度，出界惩罚并提前终止。
-- 网络：BTR IMPALA（model_size 1）+ 256 维线性层，3.73M 参数；回放 2^14；ColorJitter 0.2。
-- 训练：lighthouse / hacienda / zengarden，按有效转移数平衡，1.1M 决策步。
-- 环境：Linux/WSL2、Python 3.12、uv；在 `baseline_rgb/` 下 `uv sync --locked`，再 `fetch_assets.py`，入口为 `python -m rgb_baseline.train` / `rgb_baseline.infer`。包名与根目录的 `kartbridge` 不同，可共存。
-
-checkpoint 为 `baseline_rgb/ckpt/policy.pt`（7.8 MB，seed 831、1.1M 步）。没有评测脚本、`episodes.jsonl` 与逐 checkpoint 日志，成绩未经独立复核。
-
-## 运行环境
-
-- 下载、采集帧和训练输出统一放在环境变量 `KARTBRIDGE_CACHE` 指定的目录，未设置时为仓库下的 `./cache`（见 `kartbridge/paths.py`）。命令行参数仍可单独覆盖。Wii-RL 目录用 `WIIRL_DIR` 指定，STK 的 Windows DLL 目录用 `KARTBRIDGE_STK_DLLS`。
-- Windows 上 `pysupertuxkart2` 0.7.4 需手动补 DLL，见 `docs/EXPERIMENT_LOG.md` 的“安装”。
-- 16 GB 内存下，BTR 训练与 Depth Anything Large 同时运行会耗尽内存，需依次运行。
-
-## 待办
-
-| 事项 | 说明 |
+| Folder | What it holds |
 |---|---|
-| 统一两套 STK 环境 | 深度实验环境：20 动作、4/60 秒一次决策、检查点奖励；RGB 基线：5 动作、0.1 秒、进度奖励 + 出界终止。Wii-RL 为 4/60 秒，决策间隔需对齐 |
-| 评测日志与脚本 | 补充基线的评测脚本、逐 checkpoint 日志与硬件信息 |
-| 更多留出赛道与种子 | 目前仅 1 条留出赛道、1 个种子 |
-| 分割器 | 在 STK 真值标签上微调小分割模型（如 SegFormer-B0），强外观增强；建议用 BTR 的三条训练赛道生成标签，留出 snowtuxpeak（待确认） |
-| 零样本迁移 | 在 Dolphin 环境接入深度/分割观测，实测 STK 到马里奥赛车 |
+| `stk_algo/`, `configs/`, `tools/`, `tests/` | The framework: environment, data, models, learners, pipeline and evaluation; the contract in `configs/contract/`; setup scripts, long runs and the Mario Kart Wii driver in `tools/mkw/` |
+| `checkpoints/` | The checkpoints the documents cite, each under 8 MB. DINOv2's weights are not included; `torch.hub` downloads them on first use |
+| `results/` | Saved evaluations, per track and per start, and the proposal-era results |
+| `experiments/segmentation/` | Segmentation masks and Depth Anything depth as the road reader's input, as a snapshot (see its README) |
+| `stk_btr/` | Road-mask BTR trained on 1272 generated tracks and tested in Mario Kart Wii, source only |
+| `procgen/` | A procedural STK track generator |
+| `kartbridge/`, `baseline_rgb/`, `scripts/`, `third_party/`, `figures/`, `samples/` | The proposal-era experiments, described in Chinese in [docs/PROPOSAL_ERA.md](docs/PROPOSAL_ERA.md) |
+| `media/` | The figures and clips of this page |
 
-## License
+[docs/BRANCHES.md](docs/BRANCHES.md) says which branch, and so which team member, each part comes from.
+
+## Data, game files and weights
+
+- SuperTuxKart 1.5 and its add-on tracks are downloaded by `tools/setup/fetch_assets.py` and `tools/setup/fetch_addons.py` ([docs/USAGE.md](docs/USAGE.md)).
+- The road readers train on a released collection of labelled STK frames, about 14.5 GB. It is not public; it is available from the authors on request ([docs/USAGE.md](docs/USAGE.md) section 4).
+- Mario Kart Wii needs your own copy of the game. This repository contains no game files, savestates or emulator builds; [docs/MARIO_KART.md](docs/MARIO_KART.md) explains the setup. This project is not affiliated with or endorsed by Nintendo. Mario Kart Wii screenshots appear in the report and the results for research illustration only.
+
+## License and acknowledgements
 
 The code of this repository is under the MIT licence ([LICENSE](LICENSE)). The code, models, games and data it uses or downloads keep their own licences: [THIRD_PARTY.md](THIRD_PARTY.md).
+
+KartBridge builds on [BTR](https://github.com/VIPTankz/BTR) and the Mario Kart Wii environment of [Wii-RL](https://github.com/VIPTankz/Wii-RL), [DINOv2](https://github.com/facebookresearch/dinov2), [SuperTuxKart](https://github.com/supertuxkart/stk-code) through PySuperTuxKart2, and [Felk's scripting fork](https://github.com/Felk/dolphin) of the Dolphin emulator.

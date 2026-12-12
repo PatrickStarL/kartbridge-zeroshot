@@ -20,7 +20,8 @@ def text_of(name):
     """The text a budget counts: a whole document, or for the root README the framework's section only."""
     if name == README_SECTION:
         readme = (ROOT / 'README.md').read_text(encoding='utf-8')
-        return readme[readme.index('## The shared framework'):readme.index('## The project before the framework')]
+        start = readme.index('## The shared framework')
+        return readme[start:readme.index('\n## ', start)]
     return (ROOT / name.strip('`')).read_text(encoding='utf-8')
 
 
