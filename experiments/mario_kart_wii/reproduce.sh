@@ -2,9 +2,9 @@
 # Reproduce experiments/mario_kart_wii: STK-trained methods scored zero-shot in Mario Kart Wii.
 # usage: bash experiments/mario_kart_wii/reproduce.sh tables|drive
 #   tables  recompute the table of the README from the saved starts and races; a minute, no game
-#   drive   every method with the tracked checkpoints, then the races and the CPU karts' route; needs MKW_ROOT,
-#           a copy of the game and Dolphin (docs/mario_kart_wii.md). The contract's own road models need training
-#           first (experiments/main_method/reproduce.sh train); then MKW_MODELS=contract.
+#   drive   every method with the tracked checkpoints (the final four, the main method, the varied four), the
+#           races of the final four and of the main method, the baselines and the CPU karts' route; needs MKW_ROOT,
+#           a copy of the game and Dolphin (docs/mario_kart_wii.md)
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 PY=${PY:-uv run python}
@@ -22,7 +22,8 @@ case ${1:-} in
   drive)
     : "${MKW_ROOT:?set MKW_ROOT to the Mario Kart Wii folder (docs/mario_kart_wii.md)}"
     bash tools/mkw/chain.sh smoke
-    for models in final varied; do MKW_MODELS=$models bash tools/mkw/chain.sh zero_shot; done
+    for models in final contract varied; do MKW_MODELS=$models bash tools/mkw/chain.sh zero_shot; done
+    MKW_MODELS=contract bash tools/mkw/chain.sh race_rescue
     bash tools/mkw/chain.sh references baselines minimap_graph races routes oracle summary
     ;;
   *)

@@ -133,7 +133,7 @@ uv run python -m kartbridge.eval.report --base contract --runs contract=runs/eva
 
 About two to three hours for a pipeline of scratch-trained road models on a T4, more with DINOv2 road models; a pixel policy is faster. A track that crashes the simulator is listed in the folder's `failed.txt`; run the command again to retry it. The report refuses a folder that lacks a track. Once a method is frozen, score it once on the final test tracks with `--split test`.
 
-To compare with the contract's main method without training it, use its saved evaluations in `experiments/main_method/results/stk/`: `contract` is its four seeds, `contract_2seeds` its seeds 831 and 832, the base of a two-seed method. Its four road models are `checkpoints/road_contract_seed83*.pt`; for a method of your own, put its road models in `M`.
+To compare with the contract's main method without training it, use its saved evaluations in `experiments/main_method/results/stk/`: `contract` is its four seeds, `contract_2seeds` its seeds 831 and 832, the base of a two-seed method. Its four road models are `checkpoints/road_contract_seed83*.pt`, and its offline regret is in `experiments/main_method/results/offline_regret/`; for a method of your own, put its road models in `M`.
 
 ```bash
 uv run python -m kartbridge.eval.report --base contract_2seeds \

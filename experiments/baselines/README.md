@@ -49,7 +49,7 @@ In the table above. Every checkpoint holds its config, so evaluation needs no co
 - Pixel BTR and the student complete fewer starts than the baseline pipeline, and the intervals exclude 0. Both rest on one seed and on fewer augmentations than the benchmark allows; pixel BTR under the benchmark has not been trained.
 - The original BTR learner on release v2, trained on the 253 tracks, completes 221 of 600 starts [141, 306] ([mask_readers_v2](../mask_readers_v2/README.md)).
 
-Mario Kart Wii scores of `pixel_rl_clean253` (`btr253`), the original BTR (`btr3`) and the teacher on the CPU karts' route (`oracle`) are in [mario_kart_wii](../mario_kart_wii/README.md).
+Mario Kart Wii scores of `pixel_rl_clean253` (`btr253`), the original BTR on three tracks (`btr3`) and the teacher on the CPU karts' route (`oracle`) are in [mario_kart_wii](../mario_kart_wii/README.md).
 
 ## Limits
 
