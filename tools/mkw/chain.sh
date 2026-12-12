@@ -1,5 +1,5 @@
 #!/bin/bash
-# The Mario Kart Wii scores as stages, each a function that skips what is done. docs/MARIO_KART.md explains them.
+# The Mario Kart Wii scores as stages, each a function that skips what is done. docs/mario_kart_wii.md explains them.
 #   MKW_ROOT=/mnt/d/kartbridge_mkw bash tools/mkw/chain.sh smoke
 #   MKW_ROOT=/mnt/d/kartbridge_mkw bash tools/mkw/chain.sh zero_shot references baselines minimap_graph races
 # Stages (each word of a line is one), all zero-shot: nothing of Mario Kart Wii is used before the test.
@@ -14,9 +14,9 @@
 #                          the same with STK's strict rule (race_*), and one VS race per track for the CPU karts' times.
 #   cpu_times              VS races again where not every CPU kart finished while ours was followed.
 #   routes oracle          diagnostic, privileged: the CPU karts' route from the traced VS races, then the teacher on it.
-#   summary                every method with reports, scored as RESULTS.md section 4 reports it (report.py summary).
+#   summary                every method with reports, scored as experiments/mario_kart_wii/ reports it (report.py summary).
 # Settings, as environment variables:
-#   MKW_ROOT      the folder with dolphin0/, game/mkw.iso and the savestates (docs/MARIO_KART.md); required
+#   MKW_ROOT      the folder with dolphin0/, game/mkw.iso and the savestates (docs/mario_kart_wii.md); required
 #   MKW_INSTANCE  which copy of Dolphin, dolphin<n>/, on port 26400 + n (default 0). Two lanes with different
 #                 instances may run the same stages side by side: a job one has claimed is skipped by the other.
 #   MKW_MODELS    the road models that drive: final (default), varied, dinov2, baseline or contract (models() below)
@@ -25,23 +25,23 @@
 # The reports are tools/mkw/drive.py's; `uv run python tools/mkw/report.py table` reads them all.
 cd "$(dirname "$0")/../.."
 export PATH=$HOME/.local/bin:$PATH
-mkw=${MKW_ROOT:?set MKW_ROOT to the Mario Kart Wii folder (docs/MARIO_KART.md)}
+mkw=${MKW_ROOT:?set MKW_ROOT to the Mario Kart Wii folder (docs/mario_kart_wii.md)}
 instance=${MKW_INSTANCE:-0}
 port=$((26400 + instance))
 base=${MKW_MODELS:-final}
 out=${MKW_OUT:-runs/eval/mkw}
 logfile=${MKW_LOG:-$out/chain.log}
 teacher=checkpoints/btr_geometry_teacher_seed831_600k.pt
-# The odometry trained with the camera shift and zoom: another game's camera (docs/METHODS.md).
+# The odometry trained with the camera shift and zoom: another game's camera (experiments/main_method/README.md).
 odometry=checkpoints/odometry_pose253_shift_seed831.pt
 mkdir -p $out/.claims
 log() { echo "$(date '+%m-%d %T') $*" >> $logfile; }
 models() {
   case $1 in
-    final) echo checkpoints/road_final_280x150_seed83{1,2,3,4}.pt ;;           # record 4.34, outside the contract
-    varied) echo checkpoints/road_varied253_dinov2_seed83{1,2,3,4}.pt ;;       # record 4.29, outside the contract
-    dinov2) echo checkpoints/road_rgb253_combined_dinov2_seed83{1,2,3,4}.pt ;; # record 4.21
-    baseline) echo checkpoints/road_rgb253_combined_seed83{1,2,3,4}.pt ;;      # the baseline, record 4.21
+    final) echo checkpoints/road_final_280x150_seed83{1,2,3,4}.pt ;;           # a reference, outside the contract
+    varied) echo checkpoints/road_varied253_dinov2_seed83{1,2,3,4}.pt ;;       # a reference, outside the contract
+    dinov2) echo checkpoints/road_rgb253_combined_dinov2_seed83{1,2,3,4}.pt ;; # DINOv2 on three kinds
+    baseline) echo checkpoints/road_rgb253_combined_seed83{1,2,3,4}.pt ;;      # the baseline
     contract) echo runs/road_models/contract/seed83{1,2,3,4}.pt ;;             # the contract's main method, once trained
     e1_*) echo runs/road_models/$1/seed83{1,2}.pt ;;                        # experiments/generated_tracks, outside the contract
     depth_anything|dinov2_depth_anything) echo runs/road_models/$1/seed83{1,2}.pt ;;  # experiments/depth_anything
@@ -132,7 +132,7 @@ oracle() {   # diagnostic: the teacher on the CPU karts' route with the speed in
   routes || return 1
   run oracle --states TimeTrialStates --controller oracle --teacher $teacher --routes $mkw/routes
 }
-summary() {   # every method that has reports, as RESULTS.md section 4 reports them
+summary() {   # every method that has reports, as experiments/mario_kart_wii/ reports them
   local names=""
   for name in $base final contract varied dinov2 baseline oracle btr253 btr3 minimap_graph straight random ${MKW_NAME:-}; do
     [ -f $out/tracks_$name.json ] || [ "$name" = oracle -a -f $out/oracle.json ] || continue

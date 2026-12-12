@@ -48,7 +48,7 @@ def rule_action(env, info):
 
 
 # How far from the kart the centerline segments that can hold a visible pixel are searched for the mask labels: the
-# same 250 m experiments/segmentation collected its masks with, so that the two collections label alike.
+# same 250 m experiments/masks_and_depth_stk15 collected its masks with, so that the two collections label alike.
 SEGMENT_RADIUS_M = 250.
 
 
@@ -90,7 +90,7 @@ def record_frame(log, row, env, observation, info, episode):
                          near(starts, ends, widths, karts_now[0].location, SEGMENT_RADIUS_M), karts_now)
         height, width = log['seg'].shape[-2:]
         if masks.shape[-2:] != (height, width):
-            # Area averaging, as experiments/segmentation shrank its masks: a pixel on an edge holds the share of
+            # Area averaging, as experiments/masks_and_depth_stk15 shrank its masks: a pixel on an edge holds the share of
             # each class that covers it, not one class of the two.
             masks = np.stack([np.round(cv2.resize(plane.astype(np.float32) / 255, (width, height),
                                                  interpolation=cv2.INTER_AREA) * 255).astype(np.uint8)

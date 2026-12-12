@@ -1,7 +1,7 @@
 """Planes a frozen model computes from the frames a road model reads, beside them: the road mask of a segmenter.
 
 A derived channel is the reader's own input, not another kind of frames. The observation stays the contract's four
-RGB frames (docs/CONTRACT.md section 5); the frozen model that computes the planes reads those same frames and trains
+RGB frames (docs/benchmark.md section 5); the frozen model that computes the planes reads those same frames and trains
 on nothing outside the contract. A recipe names one (`derived` in configs/road_*.yaml) and the checkpoint carries it,
 so an evaluation needs no path of its own.
 

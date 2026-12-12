@@ -35,7 +35,7 @@ class FrozenMasks(nn.Module):
     """An off-the-shelf SegFormer, frozen and used as it comes, read as the same three planes as our own segmenter.
 
     The weights come from the hub as DINOv2's do, so a channel built on them trains on nothing outside the contract
-    (docs/CONTRACT.md section 5) and needs no collection of this repository: the contract's logs carry no masks. A
+    (docs/benchmark.md section 5) and needs no collection of this repository: the contract's logs carry no masks. A
     segmenter trained on our own frames would need mask labels at collection time, which is a contract change.
     """
 

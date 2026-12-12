@@ -1,8 +1,8 @@
 # Mario Kart Wii: scoring STK-trained methods in another game
 
-This guide sets up Mario Kart Wii from a clone and scores methods trained in STK on it, zero-shot: nothing of the game is used before the test. It is written for a teammate who has the repository and the game image and nothing else. The numbers are in [RESULTS.md](RESULTS.md) section 4. Section 6 separates what we checked from what we chose, so that a wrong choice can be found and changed.
+This guide sets up Mario Kart Wii from a clone and scores methods trained in STK on it, zero-shot: nothing of the game is used before the test. It is written for someone who has the repository and the game image and nothing else. The numbers are in [experiments/mario_kart_wii](../experiments/mario_kart_wii/README.md). Section 6 separates what we checked from what we chose, so that a wrong choice can be found and changed.
 
-Calibrating to the game, adapting to it and the failure analysis are on the exploration branch (record 4.35), not here. The oracle on the CPU karts' route is here, as a diagnostic (section 5).
+Calibrating to the game, adapting to it and the failure analysis are not in this repository. The oracle on the CPU karts' route is here, as a diagnostic (section 5).
 
 ## 1. What runs where
 
@@ -23,7 +23,7 @@ The emulator waits while the driver decides, so a slow model costs time and not 
 | `tools/mkw/dolphin_script.py` | The side inside Dolphin. Python standard library only; `drive.py` copies it into the Dolphin folder |
 | `tools/mkw/states.py` | Walks the menus and saves one savestate per track at its countdown: time trials, and VS races against the CPU karts |
 | `tools/mkw/minimap.py` | The minimap planner, a controller written for this game (section 5) |
-| `tools/mkw/report.py` | Reads the reports: `summary`, every method's scores with intervals as RESULTS.md reports them; a table per track; two reports compared; a race's measures |
+| `tools/mkw/report.py` | Reads the reports: `summary`, every method's scores with intervals as experiments/mario_kart_wii/ reports them; a table per track; two reports compared; a race's measures |
 | `tools/mkw/chain.sh` | Every score as a named stage that skips what is done |
 
 ## 2. What you need
@@ -33,7 +33,7 @@ The emulator waits while the driver decides, so a slow model costs time and not 
 - About 10 GB on a Windows drive: 4.4 GB for the image, 2.5 GB for the savestates, about 1 MB per filmed start.
 - A GPU helps but is not needed. Each driver process takes about 1.6 GB of RAM.
 
-The tracked checkpoints are enough: the teacher (`checkpoints/btr_geometry_teacher_seed831_600k.pt`), the odometry trained with the camera shift (`checkpoints/odometry_pose253_shift_seed831.pt`), and the road models of [METHODS.md](METHODS.md). The DINOv2 road models store no DINOv2 weights; `torch.hub` downloads them on first use.
+The tracked checkpoints are enough: the teacher (`checkpoints/btr_geometry_teacher_seed831_600k.pt`), the odometry trained with the camera shift (`checkpoints/odometry_pose253_shift_seed831.pt`), and the road models listed in [checkpoints/README.md](../checkpoints/README.md). The DINOv2 road models store no DINOv2 weights; `torch.hub` downloads them on first use.
 
 ## 3. Setup
 
@@ -65,7 +65,7 @@ uv run python tools/mkw/states.py --mkw-root $MKW_ROOT --instance 1 --port 26401
 
 Each track prints `saved` or why it was not, and leaves a picture of its start beside the savestate. **Look at the 32 pictures**: the script checks the course id, the number of karts and the item setting in memory, and a picture is the only check that the menus went where they should.
 
-**Plain Linux.** When `wslpath` is missing, `drive.py` starts a native build of Felk's fork instead; its build and savestates are in [MARIO_KART_LINUX.md](MARIO_KART_LINUX.md). Its scores are not mixed with the Windows ones.
+**Plain Linux.** When `wslpath` is missing, `drive.py` starts a native build of Felk's fork instead; its build and savestates are in section 8. Its scores are not mixed with the Windows ones.
 
 ## 4. The stages
 
@@ -90,7 +90,7 @@ MKW_MODELS=contract MKW_ROOT=... bash tools/mkw/chain.sh zero_shot races     # a
 | `routes`, `oracle` | The route from the traces `vs` writes, then the teacher on it with the speed in memory (game unit 0.0025 m, section 6.2): a diagnostic | `$MKW_ROOT/routes/`, `oracle.json` | 1.5 h |
 | `summary` | `report.py summary` on every method that has reports, against `$MKW_MODELS` | `summary.json`, `summary.txt` | seconds |
 
-`MKW_MODELS` picks the road models: `final` (the default, the final four of record 4.34), `varied` (record 4.29), `dinov2` (record 4.21), `baseline`, or `contract` (the contract's main method, from `runs/road_models/contract/` once trained). The pipeline always uses the teacher and the odometry trained with the camera shift.
+`MKW_MODELS` picks the road models: `final` (the default, the final four), `varied` (the varied four), `dinov2` (DINOv2 on three kinds), `baseline`, or `contract` (the contract's main method, from `runs/road_models/contract/` once trained). The pipeline always uses the teacher and the odometry trained with the camera shift.
 
 Lanes run side by side, one per copy of Dolphin (`cp -r dolphin0 dolphin<n>`, `MKW_INSTANCE=<n>`); four ran together on an 8-core machine with 6 GB of GPU. A job a lane has started is claimed in `runs/eval/mkw/.claims/` and skipped by the others; a lane started again frees the claims it left. A run that fails is tried once more, and `drive.py` resumes it from the starts it had finished (`<report>.partial.jsonl`), so a crash costs one start.
 
@@ -98,7 +98,7 @@ Reading the reports:
 
 ```bash
 uv run python tools/mkw/report.py summary --runs final oracle btr253 btr3 minimap_graph straight random --base final \
-    --output runs/eval/mkw/summary.json                                  # the scores RESULTS.md section 4 quotes
+    --output runs/eval/mkw/summary.json                                  # the scores experiments/mario_kart_wii/ quotes
 uv run python tools/mkw/report.py table                                   # one row per track, every report
 uv run python tools/mkw/report.py race --report runs/eval/mkw/race_rescue_final.json --vs runs/eval/mkw/vs_*.json --tracks
 uv run python tools/mkw/report.py compare --other runs/eval/mkw/tracks{,_more}_btr253.json --base runs/eval/mkw/tracks{,_more}_final.json
@@ -116,7 +116,7 @@ uv run python tools/mkw/drive.py --mkw-root $MKW_ROOT --states TimeTrialStates -
 
 ## 5. The task, the score and what counts as zero-shot
 
-The task is STK's ([CONTRACT.md](CONTRACT.md) section 1) as far as it carries over.
+The task is STK's ([benchmark.md](benchmark.md) section 1) as far as it carries over.
 
 | | STK | Mario Kart Wii |
 |---|---|---|
@@ -139,13 +139,13 @@ One race per track is one trial, so read the 32 tracks together, not one track.
 
 **The comparison protocol** is STK's, carried over: one lap from the grid, five starts per track that differ in their first decisions, a start ended by 5 s without progress. `report.py compare` gives the starts that finish a lap and the mean progress, with 95% intervals from redrawing the 32 tracks (the contract's interval). It is there to set a Mario Kart Wii number beside the STK table, and it has three weaknesses here: the five starts share one grid and are close to one trial; a fall ends a start only because the rescue takes longer than 5 s; and one lap cannot be timed against the CPU karts' three.
 
-**Zero-shot** means that nothing of Mario Kart Wii was used before the test: no frames, labels or measured numbers in training or tuning. Every controller here is zero-shot. A controller written for this game by hand is not transfer and is listed apart as a baseline: the minimap planner reads only the frame, finds our icon on the minimap by OpenCV template matching, thins the pixels that looked like track in enough frames to a centreline (scikit-image), makes it a networkx graph, takes out the nodes just driven over so a route only goes forward, finds the path to a node 90 pixels along the track with A*, and steers at a point on it. Until that map has settled, or when no route is found, it steers at the track on rings around the icon. It stores no map and trains no detector: the minimap already shows the whole track and is always on screen. Calibrated and adapted results are not produced here. The oracle is a diagnostic: the teacher on the CPU karts' route with the speed in memory, an upper bound for control with this interface, reported beside the others and never as a result (RESULTS.md section 4; record 4.35 explains where it stops).
+**Zero-shot** means that nothing of Mario Kart Wii was used before the test: no frames, labels or measured numbers in training or tuning. Every controller here is zero-shot. A controller written for this game by hand is not transfer and is listed apart as a baseline: the minimap planner reads only the frame, finds our icon on the minimap by OpenCV template matching, thins the pixels that looked like track in enough frames to a centreline (scikit-image), makes it a networkx graph, takes out the nodes just driven over so a route only goes forward, finds the path to a node 90 pixels along the track with A*, and steers at a point on it. Until that map has settled, or when no route is found, it steers at the track on rings around the icon. It stores no map and trains no detector: the minimap already shows the whole track and is always on screen. Calibrated and adapted results are not produced here. The oracle is a diagnostic: the teacher on the CPU karts' route with the speed in memory, an upper bound for control with this interface, reported beside the others and never as a result ([experiments/mario_kart_wii](../experiments/mario_kart_wii/README.md)).
 
 ## 6. What is checked and what is chosen
 
 ### 6.1 Checked
 
-Each line was tested as said, on the exploration branch's run log dates. Rerun the test if you change the game version, the Dolphin build or the script.
+Each line was tested as said, between 2026-11-20 and 2026-11-30. Rerun the test if you change the game version, the Dolphin build or the script.
 
 | Fact | How it was checked |
 |---|---|
@@ -171,8 +171,8 @@ Each line is a choice of ours that could have been made otherwise, or something 
 | 4 | One race per track is the unit, three laps | The game's race; cheaper than five one-lap starts, which share one grid | Several races per track with different first decisions; one lap | stage `races` |
 | 5 | The five starts of a track are the grid with five perturbations | A time trial has one start. The emulator repeats itself, so five starts are close to one trial | Savestates along the lap, as Wii-RL's eight on Luigi Circuit | `states.py` saves at the countdown only |
 | 6 | The accelerator is released during the countdown | So the kart does not burn out, and the handover is the start of the race | Hold it at the right moment for the start boost | `drive.py`, `run_start` |
-| 7 | The frame is Dolphin's 834x456 output with the HUD, shrunk with the area filter, not cropped | The road models of records 4.29 and 4.34 were trained for a HUD and a bigger kart | Crop or shift the frame so that the horizon sits where STK's does; hide the HUD with a game code | `drive.py`, `shrink` |
-| 8 | The teacher's speed is read by the odometry trained with the camera shift | The road models and the odometry read metres through STK's camera; with the shift both keep one scale when the camera moves (record 4.24) | A constant speed (`--speed`, no `--odometry`) | `chain.sh`, `odometry` |
+| 7 | The frame is Dolphin's 834x456 output with the HUD, shrunk with the area filter, not cropped | The varied and final road models were trained for a HUD and a bigger kart | Crop or shift the frame so that the horizon sits where STK's does; hide the HUD with a game code | `drive.py`, `shrink` |
+| 8 | The teacher's speed is read by the odometry trained with the camera shift | The road models and the odometry read metres through STK's camera; with the shift both keep one scale when the camera moves | A constant speed (`--speed`, no `--odometry`) | `chain.sh`, `odometry` |
 | 9 | Our three-lap time is from a solo time trial and the CPU karts' from a VS race | The game ends a VS race when the CPU karts finish | The two races differ: alone against eleven karts on the road. Both are 150cc without items | stage `races` |
 | 10 | CPU karts on Hard, 150cc | The save's defaults | Easy or Normal CPU karts | `states.py --mode vs`, the Rules screen |
 | 11 | The CPU karts' lap times are read from their race completion | The same field as ours, per kart | Not compared with the game's results screen | `drive.py`, `note_laps` |
@@ -197,3 +197,22 @@ Each line is a choice of ours that could have been made otherwise, or something 
 - **Another kart, character or drift mode.** Change the presses in `states.py`, make a new folder of savestates, and pass it with `--states`. The reports name the folder.
 - **Another version of the game.** The addresses in `dolphin_script.py` are Wii-RL's for RMCP01. Other regions need their own, and none of the checks of 6.1 carries over.
 - **Adding to this guide.** A new fact goes into 6.1 only with its test. Anything picked without one goes into 6.2 with what else was possible.
+
+## 8. Plain Linux
+
+The rest of the setup is section 3. Build Felk's fork natively; its scripting links the system Python. Checked on Ubuntu 24.04 (Qt 6.4, Python 3.12, fork commit `a22afcb`): `smoke` passes, the pipeline finishing Luigi Circuit in 36.1 s of game time. Scores from this build are not mixed with the Windows ones in one table, since the two render differently.
+
+```bash
+# Build dependencies: Dolphin's list for Ubuntu plus python3-dev (Qt 6 base, private and svg, the usual codec and input libraries).
+git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/Felk/dolphin.git $MKW_ROOT/felk-dolphin
+cmake -S $MKW_ROOT/felk-dolphin -B $MKW_ROOT/felk-dolphin/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DLINUX_LOCAL_DEV=true \
+    -DPython3_EXECUTABLE=/usr/bin/python3 -DENABLE_ANALYTICS=OFF -DUSE_DISCORD_PRESENCE=OFF   # outside any conda environment
+ninja -C $MKW_ROOT/felk-dolphin/build && ln -s ../../Data/Sys $MKW_ROOT/felk-dolphin/build/Binaries/Sys
+mkdir $MKW_ROOT/dolphin0 && cp -a <Wii-RL's dolphin0>/User $MKW_ROOT/dolphin0/User      # its settings, as on Windows
+sed -i 's/^GFXBackend = .*/GFXBackend = OGL/' $MKW_ROOT/dolphin0/User/Config/Dolphin.ini
+ln -s ../felk-dolphin/build/Binaries/dolphin-emu $MKW_ROOT/dolphin0/dolphin-emu
+Xvfb :97 -screen 0 1280x1024x24 &  export DISPLAY=:97                                   # or the desktop
+uv run python tools/mkw/states.py --mkw-root $MKW_ROOT --no-menu-state                   # about 75 s a track
+```
+
+`drive.py` starts `dolphin0/dolphin-emu --user dolphin0/User` when `wslpath` is missing. This build does not write a savestate asked for in the menus (one at a race's countdown is written at once), so `--no-menu-state` walks the menus from the start for every track in a new Dolphin. Wii-RL's eight Luigi Circuit savestates come from the Windows build and were not tried here.

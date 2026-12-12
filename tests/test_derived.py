@@ -1,4 +1,4 @@
-"""A derived channel: planes a frozen model computes from the frames, read beside them (docs/CONTRACT.md section 5)."""
+"""A derived channel: planes a frozen model computes from the frames, read beside them (docs/benchmark.md section 5)."""
 import json
 from pathlib import Path
 

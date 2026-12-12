@@ -1,5 +1,5 @@
-# The offline testbed with local targets, the contract's augmentations and the road head (record 4.12 with
-# the augmentations of the contract in place of the mirror and the colour mix alone).
+# The offline testbed with local targets, the contract's augmentations and the road head: the
+# contract's augmentations in place of the mirror and the colour mix alone.
 seed: 831
 source:
   asset_root: assets/stk-1.5

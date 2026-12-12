@@ -1,5 +1,5 @@
-# Not in the contract: record 4.29's road models (checkpoints/road_varied253_dinov2_seed83*.pt), the contract's
-# recipe plus two kinds of frames on the 113 reference-only tracks. Kept to reproduce that record.
+# Not in the contract: the varied road models (checkpoints/road_varied253_dinov2_seed83*.pt), the contract's
+# recipe plus two kinds of frames on the 113 reference-only tracks. Kept to reproduce experiments/road_reader_variants/.
 road_model:
   reference_only: true
   data:

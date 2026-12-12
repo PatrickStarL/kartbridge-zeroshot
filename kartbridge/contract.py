@@ -1,7 +1,7 @@
 """The contract's three files in configs/contract/: the track splits, the dataset and the evaluation.
 
 Every track list, every kind of labelled frames and every scoring rule is read from there, so that two methods
-trained and scored through this package used the same tracks, data and rules (docs/CONTRACT.md).
+trained and scored through this package used the same tracks, data and rules (docs/benchmark.md).
 """
 import json
 from pathlib import Path

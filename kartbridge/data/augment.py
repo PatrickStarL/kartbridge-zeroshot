@@ -1,4 +1,4 @@
-"""The contract's augmentations of labelled frames (configs/contract/dataset.json, docs/CONTRACT.md section 3.3).
+"""The contract's augmentations of labelled frames (configs/contract/dataset.json, docs/benchmark.md section 3.3).
 
 A method lists the augmentations it uses; Augmentations applies them in the contract's order (AUGMENTATIONS). The
 mirror flips the labels with the frames, so it is applied by the caller, which knows its labels: the road ahead for a

@@ -62,7 +62,7 @@ def main():
         print(f'{kind}: {pins[kind]["bytes"] / 1e9:.2f} GB', flush=True)
     print(json.dumps(pins, indent=1))
     print(f'\nPaste the block above into configs/contract/dataset.json under release {args.version}, and write the '
-          f'unpacking and checking of it into docs/CONTRACT.md and docs/USAGE.md.')
+          f'unpacking and checking of it into docs/benchmark.md and docs/setup.md.')
 
 
 if __name__ == '__main__':

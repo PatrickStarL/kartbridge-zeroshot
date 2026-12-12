@@ -4,4 +4,4 @@ libEGL warning: failed to open /dev/dri/card0: Permission denied
 
 ep 0: {'ep': 0, 'start': 0, 'end': 711, 'ret': 6.0, 'laps': 0.707, 'finished': False, 'stuck': True, 'race_time': 47.4}
 ep 1: {'ep': 1, 'start': 711, 'end': 2975, 'ret': 35.0, 'laps': 3.0, 'finished': True, 'stuck': False, 'race_time': 151.0}
-wrote /path/to/stk_btr/src/viewer/hacienda/rollout.mp4 (21.7 MB) and telemetry.json (2975 frames)
+wrote experiments/wiirl_btr_road_mask/src/viewer/hacienda/rollout.mp4 (21.7 MB) and telemetry.json (2975 frames)

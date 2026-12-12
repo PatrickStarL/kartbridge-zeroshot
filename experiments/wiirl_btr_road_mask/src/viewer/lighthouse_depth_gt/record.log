@@ -4,4 +4,4 @@ libEGL warning: failed to open /dev/dri/card0: Permission denied
 
 ep 0: {'ep': 0, 'start': 0, 'end': 1662, 'ret': 35.0, 'laps': 3.001, 'finished': True, 'stuck': False, 'race_time': 110.8}
 ep 1: {'ep': 1, 'start': 1662, 'end': 3326, 'ret': 35.0, 'laps': 3.001, 'finished': True, 'stuck': False, 'race_time': 111.0}
-wrote /path/to/stk_btr/src/viewer/lighthouse_depth_gt_new/rollout.mp4 (28.8 MB) and telemetry.json (3326 frames)
+wrote experiments/wiirl_btr_road_mask/src/viewer/lighthouse_depth_gt_new/rollout.mp4 (28.8 MB) and telemetry.json (3326 frames)

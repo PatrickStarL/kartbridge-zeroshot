@@ -12,7 +12,7 @@ sim/
 *.npz
 *.pt
 *.model
-# assets may be a link to the game data elsewhere (docs/USAGE.md); a trailing slash would match only a folder.
+# assets may be a link to the game data elsewhere (docs/setup.md); a trailing slash would match only a folder.
 /assets
 
 # The checkpoints that the documents cite, and the small probes of experiments/wiirl_btr_road_mask, are tracked.

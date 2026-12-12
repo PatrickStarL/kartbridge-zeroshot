@@ -59,7 +59,7 @@ training:
   update_every: 8
   n_step: 3
   # A horizon of about 3 s instead of 30 s: with the lines above, the value depends on the road just ahead
-  # and no longer on the lap position or the track (record 4.12).
+  # and no longer on the lap position or the track.
   gamma: 0.97
   completion_is_terminal: false
   per_alpha: 0.2

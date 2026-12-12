@@ -1,7 +1,7 @@
 # The road models of the contract's main method: every kind of the contract's frames on the 253 training tracks, all
 # five augmentations, a frozen DINOv2 reading the 140x75 frames scaled up twice. Four seeds (831 to 834) make the
-# method; with the teacher and the odometry they are the pipeline every ablation is compared with. Record 4.29's
-# recipe without its 113 reference-only tracks. Training since 2026-11-28 (docs/RESULTS.md).
+# method; with the teacher and the odometry they are the pipeline every ablation is compared with. The recipe of
+# configs/road_varied_4_29.yaml without its 113 reference-only tracks. Its results are in experiments/main_method/.
 road_model:
   data:
     - {kind: rule, split: train}

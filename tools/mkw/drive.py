@@ -7,7 +7,7 @@ read from memory to this driver over TCP, one decision at a time. Two sets of sa
 (150cc, eleven CPU karts; --states MarioKartSaveStates), and one solo time trial per track at its countdown, made by
 tools/mkw/states.py (--states TimeTrialStates).
 
-The task is the one of STK as far as it carries over (docs/CONTRACT.md section 1): one decision per 0.1 s (6 frames at 60 Hz),
+The task is the one of STK as far as it carries over (docs/benchmark.md section 1): one decision per 0.1 s (6 frames at 60 Hz),
 the five steering levels as the stick at full throttle (the A button held), and success is one lap of progress
 from the handover. Progress is the game's race completion (one per lap), read from memory as the evaluation reads
 STK's distance. A start is one savestate and one of the five perturbations of kartbridge.eval.evaluate; a savestate before
@@ -22,11 +22,11 @@ The controllers read only the frames, as in STK: the pipeline (road models, odom
 kartbridge.pipeline.reader.Pipeline builds it), BTR on pixels, the minimap planner written for this game
 (tools/mkw/minimap.py), or the references, random steering and driving straight. Frames are shrunk from Dolphin's
 output to the road models' size with the area filter STK's frames go through. These are zero-shot: nothing of
-Mario Kart Wii is used before the test (docs/MARIO_KART.md section 5). The oracle, the teacher on the CPU karts'
+Mario Kart Wii is used before the test (docs/mario_kart_wii.md section 5). The oracle, the teacher on the CPU karts'
 route read from memory, is a diagnostic upper bound and is reported apart.
 
 Dolphin runs on the Windows host of WSL (Dolphin.exe); its window opens on the desktop while it runs. Setting up
-the folder that --mkw-root names: docs/MARIO_KART.md section 3. On plain Linux, a native build of the same fork
+the folder that --mkw-root names: docs/mario_kart_wii.md section 3. On plain Linux, a native build of the same fork
 runs instead (dolphin-emu in that folder, its settings in User/ beside it) on the display that DISPLAY names.
 
 uv run python tools/mkw/drive.py --mkw-root $MKW_ROOT --states TimeTrialStates --controller pipeline \

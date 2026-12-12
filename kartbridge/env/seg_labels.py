@@ -14,7 +14,7 @@ unprojected and placed:
 The kart being driven keeps its own plane because that is a pose signal of its own: it is always at the bottom of
 the frame, and a reader trained where it shares a plane with opponents loses it.
 
-`KART_MARGIN_M`, `KART_BELOW_M` and `KART_UP` grow a kart's box the way experiments/segmentation found them, against
+`KART_MARGIN_M`, `KART_BELOW_M` and `KART_UP` grow a kart's box the way experiments/masks_and_depth_stk15 found them, against
 the old game's instance labels.
 """
 import numpy as np

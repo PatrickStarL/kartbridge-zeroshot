@@ -1,4 +1,4 @@
-"""The scoring rules of the protocol (docs/CONTRACT.md section 4), checked without the simulator."""
+"""The scoring rules of the protocol (docs/benchmark.md section 4), checked without the simulator."""
 from pathlib import Path
 
 import pytest

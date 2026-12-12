@@ -21,7 +21,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[2]
 SPLITS = ROOT / 'configs' / 'contract' / 'splits.json'
 # The splits whose add-on tracks are downloaded by default; --reference-only adds the tracks that only the
-# reference recipes of records 4.29 and 4.34 train on.
+# reference recipes configs/road_varied_4_29.yaml and road_final_280x150.yaml train on.
 DEFAULT_SPLITS = ('train', 'unseen_addon')
 
 
@@ -90,7 +90,7 @@ def main():
     parser.add_argument('--builtin', type=Path, default=ROOT / 'assets/stk-1.5')
     parser.add_argument('--tracks', nargs='+', help='Only these tracks of the contract')
     parser.add_argument('--reference-only', action='store_true',
-                        help='Also the 113 tracks that only the reference recipes of records 4.29 and 4.34 use')
+                        help='Also the 113 tracks that only the reference recipes (road_varied_4_29, road_final_280x150) use')
     args = parser.parse_args()
     splits = json.loads(SPLITS.read_text())
     pins = wanted_tracks(splits, args.tracks, args.reference_only)

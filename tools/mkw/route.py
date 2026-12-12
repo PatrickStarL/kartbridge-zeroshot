@@ -6,10 +6,10 @@ Kart Wii has no centerline we can read, but its CPU karts drive every track: the
 by race completion, from the traces of VS races (tools/mkw/drive.py --race --follow --trace; chain.sh stage vs).
 Our kart's race completion places it on the route; its position and rotation turn the route ahead into its frame.
 The route is privileged, read from memory: it drives the oracle, a diagnostic upper bound for control, never a
-zero-shot result (docs/MARIO_KART.md section 5).
+zero-shot result (docs/mario_kart_wii.md section 5).
 
-A game unit is SCALE metres and the kart's right is SIGN: fitted on the exploration branch, where the road models'
-own readings were closest to the route over the 32 tracks (record 4.35; docs/MARIO_KART.md section 6.2).
+A game unit is SCALE metres and the kart's right is SIGN: fitted where the road models' own readings were
+closest to the route over the 32 tracks (docs/mario_kart_wii.md section 6.2).
 
 uv run python tools/mkw/route.py build --traces $MKW_ROOT/traces/vs_final --output $MKW_ROOT/routes
 """

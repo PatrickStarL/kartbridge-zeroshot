@@ -1,5 +1,5 @@
 # The offline testbed with local targets: a discount of 0.97, progress per metre, a completed lap does not end
-# the value (record 4.12, here on the contract's logs). The teacher and the pixel runs use these targets.
+# the value, on the contract's logs. The teacher and the pixel runs use these targets.
 seed: 831
 source:
   asset_root: assets/stk-1.5

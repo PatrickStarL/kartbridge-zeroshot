@@ -1,4 +1,4 @@
-# The student: the teacher distilled into a network that reads frames, on its own states (record 4.19), under the
+# The student: the teacher distilled into a network that reads frames, on its own states, under the
 # contract's augmentations and conditions. The tracked results of the first student predate the contract.
 seed: 831
 source:

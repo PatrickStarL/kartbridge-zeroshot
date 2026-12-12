@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read the Mario Kart Wii reports of tools/mkw/drive.py: the methods' scores, a table per track, two reports compared.
 
-summary   the standard report of one or more methods, the one RESULTS.md section 4 and the slides quote: on the 32
+summary   the standard report of one or more methods, the one experiments/mario_kart_wii/ quotes: on the 32
           tracks and on the game's easier and harder 16, the starts that finish a lap and the mean progress, each
           with a 95% interval from redrawing the tracks; how the other starts ended; the race's four measures when
           the method has a race report; and every method minus --base (and its multiple of --base's finished starts)
@@ -16,7 +16,7 @@ compare   one report (or a folder of per-track reports) against a base on the tr
           with 95% intervals from redrawing the tracks (configs/contract/evaluation.json, mkw.interval). A track's five
           starts are close to one trial, so the tracks are what is redrawn. --group takes the game's easier or harder
           16 tracks only.
-race      the main score (docs/MARIO_KART.md section 5): one three-lap time trial per track under the game's rules.
+race      the main score (docs/mario_kart_wii.md section 5): one three-lap time trial per track under the game's rules.
           Four measures: tracks finished, the mean share of the race covered, rescues per race (finished tracks
           split into those without and with a rescue), and on finished tracks the time over the CPU karts' median
           time on that track (--vs, a report of VS races).
@@ -149,7 +149,7 @@ def cpu_times(paths):
 
 
 def race_measures(episodes, cpu):
-    """The race's four measures (docs/MARIO_KART.md section 5) from one race per track."""
+    """The race's four measures (docs/mario_kart_wii.md section 5) from one race per track."""
     finished = [e for e in episodes if e['finished_race']]
     ratios = [e['seconds'] / cpu[e['savestate']] for e in finished if e['savestate'] in cpu]
     return {'tracks': len(episodes), 'finished': len(finished),

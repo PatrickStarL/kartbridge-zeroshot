@@ -1,4 +1,4 @@
-"""The contract's files agree with each other and with every config that trains on them (docs/CONTRACT.md)."""
+"""The contract's files agree with each other and with every config that trains on them (docs/benchmark.md)."""
 from pathlib import Path
 
 import yaml

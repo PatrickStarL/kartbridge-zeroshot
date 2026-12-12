@@ -6,4 +6,4 @@ xFormers not available
 xFormers not available
 ep 0: {'ep': 0, 'start': 0, 'end': 271, 'ret': 0.0, 'laps': 0.102, 'finished': False, 'stuck': True, 'race_time': 18.1}
 ep 1: {'ep': 1, 'start': 271, 'end': 536, 'ret': 0.0, 'laps': 0.159, 'finished': False, 'stuck': True, 'race_time': 17.7}
-wrote /path/to/stk_btr/src/viewer/cross/lighthouse_depth_da_on_zengarden/rollout.mp4 (4.2 MB) and telemetry.json (536 frames)
+wrote experiments/wiirl_btr_road_mask/src/viewer/cross/lighthouse_depth_da_on_zengarden/rollout.mp4 (4.2 MB) and telemetry.json (536 frames)

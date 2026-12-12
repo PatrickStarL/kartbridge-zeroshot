@@ -83,7 +83,7 @@ class RoadNet(nn.Module):
     def __init__(self, config, in_channels):
         super().__init__()
         network = config['network']
-        # Checkpoints of the exploration branch may carry these keys; only their defaults are read here.
+        # Older checkpoints may carry these keys; only their defaults are read here.
         if network.get('keypoints') or network.get('paths') or network.get('pool', 'max') != 'max':
             raise ValueError('this road model uses keypoints, paths or attention pooling, which are not kept here')
         self.input_scale = network.get('input_scale', 1.0)

@@ -1,5 +1,5 @@
 {
- "about": "The tracks of the contract (docs/CONTRACT.md section 2). Every method trains on a split named here and is scored on the unseen and test splits; no other track list exists in the repository.",
+ "about": "The tracks of the contract (docs/benchmark.md section 2). Every method trains on a split named here and is scored on the unseen and test splits; no other track list exists in the repository.",
  "splits": {
   "train": [
    "a-e-a-arena",
@@ -438,9 +438,9 @@
    "unseen_addon"
   ]
  },
- "version_rule": "protected_versions lists the add-on tracks judged to be older or edited versions of an unseen or test track, by name and lap length (record 4.15). No other split holds an unseen or test track or such a version (tests/test_contract.py). Lap length alone is not a test of a version: 19 training tracks lie within 0.5% of an unseen or test track's lap length by chance.",
+ "version_rule": "protected_versions lists the add-on tracks judged to be older or edited versions of an unseen or test track, by name and lap length. No other split holds an unseen or test track or such a version (tests/test_contract.py). Lap length alone is not a test of a version: 19 training tracks lie within 0.5% of an unseen or test track's lap length by chance.",
  "same_series": {
-  "about": "Unseen add-on tracks with a numbered track of the same name in the training split: other tracks, probably by the same author and with the same look. A known limitation, kept as it was trained (docs/CONTRACT.md section 2).",
+  "about": "Unseen add-on tracks with a numbered track of the same name in the training split: other tracks, probably by the same author and with the same look. A known limitation, kept as it was trained (docs/benchmark.md section 2).",
   "pairs": {
    "bebelious-circuit-1": [
     "bebelious-circuit-2"

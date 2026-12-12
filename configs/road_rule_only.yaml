@@ -1,4 +1,4 @@
-# The road models trained on the rule's frames only (checkpoints/road_rgb253_seed83*.pt, record 4.21). They drive the
+# The road models trained on the rule's frames only (checkpoints/road_rgb253_seed83*.pt). They drive the
 # contract's kind own (configs/contract/dataset.json, collector rule_only_four), so they are part of the dataset.
 road_model:
   data:

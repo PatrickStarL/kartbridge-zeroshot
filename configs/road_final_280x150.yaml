@@ -1,6 +1,7 @@
-# Not in the contract: the final four of record 4.34 (checkpoints/road_final_280x150_seed83*.pt), record 4.29's
-# recipe on frames collected at 280x150 (kartbridge.data.collect --width 280 --height 150 --root <a folder of its own>),
-# DINOv2 reading them at their own size. Kept to reproduce that record.
+# Not in the contract: the final four (checkpoints/road_final_280x150_seed83*.pt), the recipe of
+# configs/road_varied_4_29.yaml on frames collected at 280x150 (kartbridge.data.collect --width 280 --height 150
+# --root <a folder of its own>), DINOv2 reading them at their own size. Kept to reproduce
+# experiments/road_reader_variants/.
 road_model:
   reference_only: true
   data:

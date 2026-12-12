@@ -1,4 +1,4 @@
-"""Score a frozen policy on one track with the fixed 20-start protocol (docs/CONTRACT.md section 4).
+"""Score a frozen policy on one track with the fixed 20-start protocol (docs/benchmark.md section 4).
 
 The checkpoint is a BTR policy (`online`), a road model steering with the rule (`road_model`) or a student
 (`student`); random steering and driving straight are the two references, scored from the same physical states.

@@ -1,5 +1,5 @@
 # The offline testbed with the learner as BTR has it: a discount of 0.997, progress per lap fraction, a
-# completed lap ends the value, the colour jitter (record 4.12, here on the contract's logs).
+# completed lap ends the value, the colour jitter, on the contract's logs.
 seed: 831
 source:
   asset_root: assets/stk-1.5

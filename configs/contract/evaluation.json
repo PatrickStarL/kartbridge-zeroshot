@@ -1,5 +1,5 @@
 {
- "about": "How every method is scored and reported (docs/CONTRACT.md section 4). kartbridge.eval.unseen runs the starts, kartbridge.eval.report computes the measures below from the saved reports.",
+ "about": "How every method is scored and reported (docs/benchmark.md section 4). kartbridge.eval.unseen runs the starts, kartbridge.eval.report computes the measures below from the saved reports.",
  "stk": {
   "asset_root": "runs/data/addons/stk-1.5",
   "driving": {
@@ -74,7 +74,7 @@
    "seed": 0
   },
   "groups": {
-   "about": "The game's first two cups of each series are the easier 16, the other two the harder 16 (docs/MARIO_KART.md section 5).",
+   "about": "The game's first two cups of each series are the easier 16, the other two the harder 16 (docs/mario_kart_wii.md section 5).",
    "easier": [
     "luigi_circuit",
     "moo_moo_meadows",

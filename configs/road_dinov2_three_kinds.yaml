@@ -1,4 +1,4 @@
-# The frozen-DINOv2 road models of record 4.21 (checkpoints/road_rgb253_combined_dinov2_seed83*.pt): three of the
+# The frozen-DINOv2 road models on three kinds (checkpoints/road_rgb253_combined_dinov2_seed83*.pt): three of the
 # contract's kinds and two of its augmentations, DINOv2 reading the 140x75 frames scaled up twice. They drive the
 # contract's kind own_traffic (collector dinov2_three_kinds_four).
 road_model:

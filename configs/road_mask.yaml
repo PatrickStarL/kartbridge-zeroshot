@@ -1,6 +1,6 @@
-# Layer 1 of the table: the contract's main method's data, with the segmenter's masks beside every frame.
+# The contract's main method's data, with the segmenter's masks beside every frame.
 # The observation is still the four RGB frames; the masks (track, self, other, sky) are computed from them at run time
-# by our frozen segmenter (docs/CONTRACT.md section 5), so this is a change of the reader, not of the data.
+# by our frozen segmenter (docs/benchmark.md section 5), so this is a change of the reader, not of the data.
 #
 # The segmenter is SegFormer-B0 trained on the contract's training tracks alone, on the geometric masks the collector
 # records (kartbridge.models.segmenter_train, configs/seg_contract.yaml). Cross-fitted: while the road model trains, a

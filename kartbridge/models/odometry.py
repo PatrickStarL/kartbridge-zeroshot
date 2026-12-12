@@ -4,7 +4,7 @@ The motion from one decision to the next is given in the kart's frame at the fir
 the right, the turn of the heading in radians (positive to the right), and the speed at the second one. The labels
 come from the pose the contract's logs record (privileged, so labels only); the network reads the stack of four
 frames and nothing else, so that it can run where the game gives no pose. It is the trunk of the road model with its
-own head. The pipeline gives the teacher the speed it reads (docs/METHODS.md).
+own head. The pipeline gives the teacher the speed it reads (experiments/main_method/README.md).
 
 uv run python -m kartbridge.models.odometry --output runs/odometry/seed831.pt     # checkpoints/odometry_pose253_seed831.pt
 uv run python -m kartbridge.models.odometry --shift --output runs/odometry/shift_seed831.pt   # for another camera

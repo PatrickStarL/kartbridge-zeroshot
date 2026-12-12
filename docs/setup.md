@@ -1,10 +1,10 @@
-# Using the framework
+# Setup and commands
 
-From a clone to a scored method: the environment, the game data, a quick check on two tracks, the contract's dataset, training each method, and scoring it. What the rules are is in [CONTRACT.md](CONTRACT.md); what each method is, in [METHODS.md](METHODS.md). Run every command from the repository root.
+From a clone to a scored method: the environment, the game data, a quick check on two tracks, the benchmark's dataset, training each method, and scoring it. The rules are in [benchmark.md](benchmark.md); each method, with the commands that reproduce its results, is in [experiments/](../experiments/README.md). Run every command from the repository root.
 
 ## 1. Environment
 
-x86_64 Linux or WSL2, [uv](https://docs.astral.sh/uv/), 16 GB of RAM. Training needs an NVIDIA GPU; evaluation also runs on the CPU with `--device cpu` where a command has it, slowly. We used an RTX 3060 Laptop with 6 GB and an AWS `g4dn.xlarge` (4 vCPUs, 16 GB, one T4). The simulator renders through EGL on the NVIDIA driver and needs no display. On WSL with an integrated GPU beside the NVIDIA one, set `export MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA` in every shell: otherwise the simulator may render on the integrated GPU, much slower and with slightly different frames (found by a teammate on 2026-11-27). Each start of it prints lines such as `MESA: error: ZINK: failed to choose pdev`, `libEGL warning: egl: failed to create dri2 screen` and `queue ... destroyed while proxies still attached`; they are harmless.
+x86_64 Linux or WSL2, [uv](https://docs.astral.sh/uv/), 16 GB of RAM. Training needs an NVIDIA GPU; evaluation also runs on the CPU with `--device cpu` where a command has it, slowly. We used an RTX 3060 Laptop with 6 GB and an AWS `g4dn.xlarge` (4 vCPUs, 16 GB, one T4). The simulator renders through EGL on the NVIDIA driver and needs no display. On WSL with an integrated GPU beside the NVIDIA one, set `export MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA` in every shell: otherwise the simulator may render on the integrated GPU, much slower and with slightly different frames. Each start of it prints lines such as `MESA: error: ZINK: failed to choose pdev`, `libEGL warning: egl: failed to create dri2 screen` and `queue ... destroyed while proxies still attached`; they are harmless.
 
 ```bash
 uv sync --locked                          # Python 3.12, PyTorch 2.7.1 + CUDA 12.8, PySuperTuxKart2 0.7.4
@@ -77,11 +77,11 @@ uv run python -m kartbridge.eval.report --split btr_original --runs baseline=run
 
 Every command writes where its `--output` (or `--root`) says; `kartbridge.data.check` exits with an error when a log breaks a rule, and `kartbridge.eval.report` prints its measures and writes a file only with `--output`. `kartbridge.eval.unseen` prints a line when a track is done, about six minutes a track here; a track's log fills when its process ends, and `ps` shows it running meanwhile.
 
-What to expect from the last two commands: the baseline pipeline completes about 40 of the 60 starts, all 20 on lighthouse and zengarden and none on hacienda, where it stops at about 0.45 of the lap. Its saved evaluation on the exploration branch did the same (`results/stk_reference/baseline/`, CONTRACT.md 4.1 on run-to-run variation). The student has trained for a few thousand decisions only, so its score means nothing: two runs completed 9 and 0 of lighthouse's 20 starts. Driving straight completes none.
+What to expect from the last two commands: the baseline pipeline completes about 40 of the 60 starts, all 20 on lighthouse and zengarden and none on hacienda, where it stops at about 0.45 of the lap. Its saved evaluation did the same (`experiments/road_reader_variants/results/stk/baseline/`; [benchmark.md](benchmark.md) 4.1 on run-to-run variation). The student has trained for a few thousand decisions only, so its score means nothing: two runs completed 9 and 0 of lighthouse's 20 starts. Driving straight completes none.
 
-## 4. The contract's dataset
+## 4. The benchmark's dataset
 
-Train on the released collection, v1 (CONTRACT.md section 3.1): six archives, about 14.5 GB. It is not public; it is available from the authors on request. Put the six files into one folder, then check and unpack them. Unpacking needs the `zstd` command (`sudo apt install zstd`) and about 22 GB. For v2, the kinds with masks: `--release v2`, checked without `--without-masks`.
+Train on the released collection, v1 ([benchmark.md](benchmark.md) section 3.1): six archives, about 14.5 GB. It is not public; it is available from the authors on request. Put the six files into one folder, then check and unpack them. Unpacking needs the `zstd` command (`sudo apt install zstd`) and about 22 GB. For v2, the kinds with masks: `--release v2`, checked without `--without-masks`.
 
 ```bash
 uv run python tools/setup/unpack_dataset.py --archives ~/kartbridge_dataset_v1          # checks size and SHA-256 first
@@ -109,12 +109,12 @@ Every command writes its checkpoint with the config inside it, and a report besi
 
 | What | Command | Time |
 |---|---|---|
-| Road models of a recipe, four seeds | `for seed in 831 832 833 834; do uv run python -m kartbridge.models.road_model --recipe configs/road_contract.yaml --seed $seed --output runs/road_models/contract/seed$seed.pt; done` | On a T4: from scratch on the rule's frames, about 40 minutes a seed (record 4.21); frozen DINOv2 on record 4.34's frames, 8 to 9 hours a seed |
+| Road models of a recipe, four seeds | `for seed in 831 832 833 834; do uv run python -m kartbridge.models.road_model --recipe configs/road_contract.yaml --seed $seed --output runs/road_models/contract/seed$seed.pt; done` | On a T4: from scratch on the rule's frames, about 40 minutes a seed; frozen DINOv2 on the final four's frames, 8 to 9 hours a seed |
 | The teacher | `EXTRA="--steps 600000" bash tools/run/night_run.sh btr_geometry_teacher 831 runs/teacher/seed831` | About 1.5 hours, no rendering |
 | The odometry | `uv run python -m kartbridge.models.odometry --output runs/odometry/seed831.pt`, and with `--shift` for another game | Not timed here |
 | Pixel BTR under the contract | `bash tools/run/night_run.sh btr_rgb_contract 831 runs/rl/contract_seed831`, and seed 832; the original learner: `btr_rgb_contract_original` | About 17 hours a seed on a T4 for 3M decisions |
 | The student | `MODULE=kartbridge.rl.distill CHECKPOINT=student.pt EXTRA="--teacher checkpoints/btr_geometry_teacher_seed831_600k.pt" bash tools/run/night_run.sh distill_student 831 runs/student/contract_seed831` | Not timed here; the first student was stopped at 856k of 1.5M decisions |
-| The offline testbed | `uv run python -m kartbridge.rl.offline --config configs/offline_local.yaml --seed 831 --output runs/offline/local_seed831` | About 15 minutes on 13 tracks' logs held in memory (record 4.12); not timed on the contract's logs read from disk |
+| The offline testbed | `uv run python -m kartbridge.rl.offline --config configs/offline_local.yaml --seed 831 --output runs/offline/local_seed831` | About 15 minutes on 13 tracks' logs held in memory; not timed on the contract's logs read from disk |
 
 A road model on all 253 tracks with frames on disk (`frames_on_disk: true` in the recipe) needs little RAM; held in memory, three kinds of frames take about 11 GB. A training run holds about 6.5 GB of RAM and a simulator about 2.5 GB.
 
@@ -133,13 +133,14 @@ uv run python -m kartbridge.eval.report --base contract --runs contract=runs/eva
 
 About two to three hours for a pipeline of scratch-trained road models on a T4, more with DINOv2 road models; a pixel policy is faster. A track that crashes the simulator is listed in the folder's `failed.txt`; run the command again to retry it. The report refuses a folder that lacks a track. Once a method is frozen, score it once on the final test tracks with `--split test`.
 
-To compare with the contract's main method without training it, copy its runs into `runs/` (available from the authors on request): four road models (`road_models/contract/`, 90 MB each), the evaluations (`eval/contract_2seeds` is seeds 831 and 832, the base of a two-seed ablation) and the offline regret.
+To compare with the contract's main method without training it, use its saved evaluations in `experiments/main_method/results/stk/`: `contract` is its four seeds, `contract_2seeds` its seeds 831 and 832, the base of a two-seed method. Its four road models (90 MB each) are not in this repository.
 
 ```bash
-uv run python -m kartbridge.eval.report --base contract_2seeds --runs contract_2seeds=runs/eval/contract_2seeds pixel_seed831=runs/eval/pixel_contract_seed831
+uv run python -m kartbridge.eval.report --base contract_2seeds \
+    --runs contract_2seeds=experiments/main_method/results/stk/contract_2seeds pixel_seed831=runs/eval/pixel_contract_seed831
 ```
 
-Its Mario Kart Wii starts and races are tracked in `results/mkw_reference/` (RESULTS.md section 5).
+Its Mario Kart Wii starts and races are in [experiments/mario_kart_wii](../experiments/mario_kart_wii/README.md).
 
 Offline, before a closed loop:
 
@@ -152,7 +153,7 @@ uv run python -m kartbridge.eval.q_probe --checkpoint runs/offline/local_seed831
     --output runs/studies/q_probe/local_seed831.json
 ```
 
-The offline regret takes a minute or two per set of models with a GPU that holds its batches; on a 6 GB laptop GPU the frozen-DINOv2 models are much slower. An offline gain does not always survive the closed loop, and the pipeline's own frames (`own`) follow the closed loop more closely than the rule's (record 4.21), so read both before a closed loop and decide in the closed loop.
+The offline regret takes a minute or two per set of models with a GPU that holds its batches; on a 6 GB laptop GPU the frozen-DINOv2 models are much slower. An offline gain does not always survive the closed loop, and the pipeline's own frames (`own`) follow the closed loop more closely than the rule's, so read both before a closed loop and decide in the closed loop.
 
 Watch one episode, or save it as a film:
 
@@ -160,7 +161,7 @@ Watch one episode, or save it as a film:
 uv run python -m kartbridge.eval.watch --checkpoint checkpoints/btr_rgb_seed831_1100k.pt --track lighthouse --video runs/studies/btr.mp4
 ```
 
-Mario Kart Wii: [MARIO_KART.md](MARIO_KART.md).
+Mario Kart Wii: [mario_kart_wii.md](mario_kart_wii.md).
 
 ## 7. Where things go
 
@@ -171,7 +172,7 @@ Mario Kart Wii: [MARIO_KART.md](MARIO_KART.md).
 | `runs/road_models/`, `runs/odometry/`, `runs/teacher/`, `runs/rl/`, `runs/student/`, `runs/offline/` | Trained models, one folder per run, named by what the run is |
 | `runs/eval/` | Closed-loop reports, one folder per method and split |
 | `runs/studies/` | Offline scores and films |
-| `checkpoints/` | Only the checkpoints the documents cite |
-| `results/` | Copies of the reports that [RESULTS.md](RESULTS.md) reports |
+| `checkpoints/` | Only the checkpoints the documents cite ([checkpoints/README.md](../checkpoints/README.md)) |
+| `experiments/<study>/results/` | Copies of the reports each study quotes; `experiments/tables.json` recomputes its tables |
 
 `runs/` and `assets/` are not tracked. A run's folder name says what it is (`runs/rl/contract_seed831`), not a code.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the contract dataset's downloaded archives against configs/contract/dataset.json and unpack them.
 
-Download the archives of the release first (docs/USAGE.md section 4); unpacking needs the `zstd` command.
+Download the archives of the release first (docs/setup.md section 4); unpacking needs the `zstd` command.
 uv run python tools/setup/unpack_dataset.py --archives ~/Downloads/kartbridge_dataset_v1
 uv run python tools/setup/unpack_dataset.py --archives <folder> --kinds rule own      # some kinds only
 uv run python tools/setup/unpack_dataset.py --release v2 --archives ~/Downloads/kartbridge_dataset_v2   # with masks
