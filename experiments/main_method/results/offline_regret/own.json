@@ -1,0 +1,3163 @@
+{
+  "teacher": "checkpoints/btr_geometry_teacher_seed831_600k.pt",
+  "groups": {
+    "builtin_heldout": {
+      "tracks": 6,
+      "frames": 1964,
+      "straight": {
+        "regret": 0.5213011503219604,
+        "agree": 0.27342158859470467
+      },
+      "teacher_at_14_m_per_s": {
+        "regret": 0.02255614474415779,
+        "agree": 0.9017311608961304
+      },
+      "seed831.pt": {
+        "regret": 0.13850723206996918,
+        "agree": 0.6145621181262729,
+        "teacher_on_its_road": {
+          "regret": 0.13850723206996918,
+          "agree": 0.6145621181262729
+        },
+        "read": {
+          "5m": {
+            "r2": 0.5734076499938965,
+            "slope_prediction_on_truth": 0.6838688474475747,
+            "slope_truth_on_prediction": 0.863562594615115,
+            "mae_m": 1.0855211019515991
+          },
+          "10m": {
+            "r2": 0.6082844734191895,
+            "slope_prediction_on_truth": 0.6914094497437153,
+            "slope_truth_on_prediction": 0.8963234712440185,
+            "mae_m": 1.4955083131790161
+          },
+          "12.5m": {
+            "r2": 0.6386876702308655,
+            "slope_prediction_on_truth": 0.6923320217303573,
+            "slope_truth_on_prediction": 0.9305358692723543,
+            "mae_m": 1.7359248399734497
+          },
+          "20m": {
+            "r2": 0.7072927951812744,
+            "slope_prediction_on_truth": 0.6993815674859684,
+            "slope_truth_on_prediction": 1.0146238732697999,
+            "mae_m": 2.6445138454437256
+          },
+          "30m": {
+            "r2": 0.7495319843292236,
+            "slope_prediction_on_truth": 0.7110253503716158,
+            "slope_truth_on_prediction": 1.0588063945825756,
+            "mae_m": 4.314206600189209
+          }
+        }
+      },
+      "seed832.pt": {
+        "regret": 0.13193386793136597,
+        "agree": 0.634928716904277,
+        "teacher_on_its_road": {
+          "regret": 0.13193386793136597,
+          "agree": 0.634928716904277
+        },
+        "read": {
+          "5m": {
+            "r2": 0.5897141695022583,
+            "slope_prediction_on_truth": 0.6064819380379363,
+            "slope_truth_on_prediction": 0.9740623322764709,
+            "mae_m": 1.0575695037841797
+          },
+          "10m": {
+            "r2": 0.6421068906784058,
+            "slope_prediction_on_truth": 0.6424693674468803,
+            "slope_truth_on_prediction": 1.0044398999444824,
+            "mae_m": 1.4082821607589722
+          },
+          "12.5m": {
+            "r2": 0.6722004413604736,
+            "slope_prediction_on_truth": 0.6586080479729668,
+            "slope_truth_on_prediction": 1.0241247762210803,
+            "mae_m": 1.6160776615142822
+          },
+          "20m": {
+            "r2": 0.7344752550125122,
+            "slope_prediction_on_truth": 0.701894810958146,
+            "slope_truth_on_prediction": 1.0498412393913912,
+            "mae_m": 2.4417598247528076
+          },
+          "30m": {
+            "r2": 0.7692738771438599,
+            "slope_prediction_on_truth": 0.7343245870348436,
+            "slope_truth_on_prediction": 1.0519933772649623,
+            "mae_m": 4.055089473724365
+          }
+        }
+      },
+      "seed833.pt": {
+        "regret": 0.1501607745885849,
+        "agree": 0.6033604887983707,
+        "teacher_on_its_road": {
+          "regret": 0.1501607745885849,
+          "agree": 0.6033604887983707
+        },
+        "read": {
+          "5m": {
+            "r2": 0.6119085550308228,
+            "slope_prediction_on_truth": 0.6338945277809122,
+            "slope_truth_on_prediction": 0.9757585207509658,
+            "mae_m": 1.0876492261886597
+          },
+          "10m": {
+            "r2": 0.6420758962631226,
+            "slope_prediction_on_truth": 0.6406040090611103,
+            "slope_truth_on_prediction": 1.0147782686145481,
+            "mae_m": 1.504789113998413
+          },
+          "12.5m": {
+            "r2": 0.6670289635658264,
+            "slope_prediction_on_truth": 0.6589481212636596,
+            "slope_truth_on_prediction": 1.0248118541300544,
+            "mae_m": 1.7379475831985474
+          },
+          "20m": {
+            "r2": 0.72788405418396,
+            "slope_prediction_on_truth": 0.6966488580390248,
+            "slope_truth_on_prediction": 1.059090247634007,
+            "mae_m": 2.5807085037231445
+          },
+          "30m": {
+            "r2": 0.7577527165412903,
+            "slope_prediction_on_truth": 0.7150506216845119,
+            "slope_truth_on_prediction": 1.082777939638626,
+            "mae_m": 4.245371341705322
+          }
+        }
+      },
+      "seed834.pt": {
+        "regret": 0.1468094140291214,
+        "agree": 0.6140529531568228,
+        "teacher_on_its_road": {
+          "regret": 0.1468094140291214,
+          "agree": 0.6140529531568228
+        },
+        "read": {
+          "5m": {
+            "r2": 0.557847261428833,
+            "slope_prediction_on_truth": 0.7268564823018977,
+            "slope_truth_on_prediction": 0.8357894805213925,
+            "mae_m": 1.1131658554077148
+          },
+          "10m": {
+            "r2": 0.601082444190979,
+            "slope_prediction_on_truth": 0.748055930944039,
+            "slope_truth_on_prediction": 0.8569218743542343,
+            "mae_m": 1.5107622146606445
+          },
+          "12.5m": {
+            "r2": 0.6272854804992676,
+            "slope_prediction_on_truth": 0.7519185188312,
+            "slope_truth_on_prediction": 0.875953395296351,
+            "mae_m": 1.7442305088043213
+          },
+          "20m": {
+            "r2": 0.7090235352516174,
+            "slope_prediction_on_truth": 0.7539152947178611,
+            "slope_truth_on_prediction": 0.9472360145155599,
+            "mae_m": 2.5779857635498047
+          },
+          "30m": {
+            "r2": 0.7564110159873962,
+            "slope_prediction_on_truth": 0.7701448643223746,
+            "slope_truth_on_prediction": 0.9835886559947049,
+            "mae_m": 4.241529941558838
+          }
+        }
+      },
+      "mean of 4 road models": {
+        "regret": 0.12359070032835007,
+        "agree": 0.6471486761710794,
+        "teacher_on_its_road": {
+          "regret": 0.12359070032835007,
+          "agree": 0.6471486761710794
+        },
+        "read": {
+          "5m": {
+            "r2": 0.6679438352584839,
+            "slope_prediction_on_truth": 0.6627754501279195,
+            "slope_truth_on_prediction": 1.010410061774371,
+            "mae_m": 0.952457070350647
+          },
+          "10m": {
+            "r2": 0.6874927282333374,
+            "slope_prediction_on_truth": 0.6806346906114957,
+            "slope_truth_on_prediction": 1.0136597859378027,
+            "mae_m": 1.3088701963424683
+          },
+          "12.5m": {
+            "r2": 0.7076570987701416,
+            "slope_prediction_on_truth": 0.6904516781274722,
+            "slope_truth_on_prediction": 1.0279541067625142,
+            "mae_m": 1.5126969814300537
+          },
+          "20m": {
+            "r2": 0.7596793174743652,
+            "slope_prediction_on_truth": 0.7129601342387092,
+            "slope_truth_on_prediction": 1.0712927342536873,
+            "mae_m": 2.3005738258361816
+          },
+          "30m": {
+            "r2": 0.7923153638839722,
+            "slope_prediction_on_truth": 0.7326363551500197,
+            "slope_truth_on_prediction": 1.0914571318500665,
+            "mae_m": 3.801300048828125
+          }
+        }
+      }
+    },
+    "heldout_addons": {
+      "tracks": 24,
+      "frames": 1137,
+      "straight": {
+        "regret": 0.6418022513389587,
+        "agree": 0.24274406332453827
+      },
+      "teacher_at_14_m_per_s": {
+        "regret": 0.012041074223816395,
+        "agree": 0.9102902374670184
+      },
+      "seed831.pt": {
+        "regret": 0.17249560356140137,
+        "agree": 0.6165347405452947,
+        "teacher_on_its_road": {
+          "regret": 0.17249560356140137,
+          "agree": 0.6165347405452947
+        },
+        "read": {
+          "5m": {
+            "r2": 0.5101954936981201,
+            "slope_prediction_on_truth": 0.6989333662693726,
+            "slope_truth_on_prediction": 0.7889992631978351,
+            "mae_m": 1.2599505186080933
+          },
+          "10m": {
+            "r2": 0.6977241039276123,
+            "slope_prediction_on_truth": 0.7384696917661627,
+            "slope_truth_on_prediction": 0.9545157571472943,
+            "mae_m": 1.6287003755569458
+          },
+          "12.5m": {
+            "r2": 0.7499681711196899,
+            "slope_prediction_on_truth": 0.7489430586426786,
+            "slope_truth_on_prediction": 1.009442494073846,
+            "mae_m": 1.8284690380096436
+          },
+          "20m": {
+            "r2": 0.7889999151229858,
+            "slope_prediction_on_truth": 0.7456096837487818,
+            "slope_truth_on_prediction": 1.0816044085654561,
+            "mae_m": 2.8267452716827393
+          },
+          "30m": {
+            "r2": 0.7427514791488647,
+            "slope_prediction_on_truth": 0.7257323709960195,
+            "slope_truth_on_prediction": 1.0513372551478133,
+            "mae_m": 5.050316333770752
+          }
+        }
+      },
+      "seed832.pt": {
+        "regret": 0.1563185453414917,
+        "agree": 0.5998240985048373,
+        "teacher_on_its_road": {
+          "regret": 0.1563185453414917,
+          "agree": 0.5998240985048373
+        },
+        "read": {
+          "5m": {
+            "r2": 0.6379186511039734,
+            "slope_prediction_on_truth": 0.7075374421948437,
+            "slope_truth_on_prediction": 0.9135944700673838,
+            "mae_m": 1.1356127262115479
+          },
+          "10m": {
+            "r2": 0.7436294555664062,
+            "slope_prediction_on_truth": 0.7246014830997244,
+            "slope_truth_on_prediction": 1.0403613069914974,
+            "mae_m": 1.5113208293914795
+          },
+          "12.5m": {
+            "r2": 0.7762558460235596,
+            "slope_prediction_on_truth": 0.7333136181934011,
+            "slope_truth_on_prediction": 1.074066213101557,
+            "mae_m": 1.7368375062942505
+          },
+          "20m": {
+            "r2": 0.8009824752807617,
+            "slope_prediction_on_truth": 0.7471608947134998,
+            "slope_truth_on_prediction": 1.086589308052165,
+            "mae_m": 2.6824605464935303
+          },
+          "30m": {
+            "r2": 0.755501389503479,
+            "slope_prediction_on_truth": 0.7452260615735737,
+            "slope_truth_on_prediction": 1.0260983461594129,
+            "mae_m": 4.770862102508545
+          }
+        }
+      },
+      "seed833.pt": {
+        "regret": 0.18396200239658356,
+        "agree": 0.5769569041336852,
+        "teacher_on_its_road": {
+          "regret": 0.18396200239658356,
+          "agree": 0.5769569041336852
+        },
+        "read": {
+          "5m": {
+            "r2": 0.6224970817565918,
+            "slope_prediction_on_truth": 0.7008136663843909,
+            "slope_truth_on_prediction": 0.9097545984539491,
+            "mae_m": 1.2034351825714111
+          },
+          "10m": {
+            "r2": 0.7382921576499939,
+            "slope_prediction_on_truth": 0.7379207935610933,
+            "slope_truth_on_prediction": 1.0100361115974983,
+            "mae_m": 1.5589770078659058
+          },
+          "12.5m": {
+            "r2": 0.7756381034851074,
+            "slope_prediction_on_truth": 0.75353376288663,
+            "slope_truth_on_prediction": 1.0368767639505065,
+            "mae_m": 1.7500613927841187
+          },
+          "20m": {
+            "r2": 0.7983660697937012,
+            "slope_prediction_on_truth": 0.7660804010009566,
+            "slope_truth_on_prediction": 1.0460499401462842,
+            "mae_m": 2.718766927719116
+          },
+          "30m": {
+            "r2": 0.7377176284790039,
+            "slope_prediction_on_truth": 0.7365269050865183,
+            "slope_truth_on_prediction": 1.004454463087147,
+            "mae_m": 4.9643988609313965
+          }
+        }
+      },
+      "seed834.pt": {
+        "regret": 0.15607166290283203,
+        "agree": 0.6297273526824978,
+        "teacher_on_its_road": {
+          "regret": 0.15607166290283203,
+          "agree": 0.6297273526824978
+        },
+        "read": {
+          "5m": {
+            "r2": 0.5641818046569824,
+            "slope_prediction_on_truth": 0.8003151644175058,
+            "slope_truth_on_prediction": 0.7823972702983452,
+            "mae_m": 1.217487096786499
+          },
+          "10m": {
+            "r2": 0.7051005363464355,
+            "slope_prediction_on_truth": 0.8062702901189587,
+            "slope_truth_on_prediction": 0.9004063285230947,
+            "mae_m": 1.6184929609298706
+          },
+          "12.5m": {
+            "r2": 0.7446622848510742,
+            "slope_prediction_on_truth": 0.8026431780063258,
+            "slope_truth_on_prediction": 0.9448486349267958,
+            "mae_m": 1.8652446269989014
+          },
+          "20m": {
+            "r2": 0.7793948650360107,
+            "slope_prediction_on_truth": 0.7810282924542871,
+            "slope_truth_on_prediction": 1.0058330730800789,
+            "mae_m": 2.8382461071014404
+          },
+          "30m": {
+            "r2": 0.7411850690841675,
+            "slope_prediction_on_truth": 0.7642811821082354,
+            "slope_truth_on_prediction": 0.9791715217266709,
+            "mae_m": 4.9349470138549805
+          }
+        }
+      },
+      "mean of 4 road models": {
+        "regret": 0.15653663873672485,
+        "agree": 0.6270888302550571,
+        "teacher_on_its_road": {
+          "regret": 0.15653663873672485,
+          "agree": 0.6270888302550571
+        },
+        "read": {
+          "5m": {
+            "r2": 0.659014105796814,
+            "slope_prediction_on_truth": 0.7268999079294408,
+            "slope_truth_on_prediction": 0.9165906180352746,
+            "mae_m": 1.0815486907958984
+          },
+          "10m": {
+            "r2": 0.7694469690322876,
+            "slope_prediction_on_truth": 0.7518155670044936,
+            "slope_truth_on_prediction": 1.0287425069679068,
+            "mae_m": 1.4318289756774902
+          },
+          "12.5m": {
+            "r2": 0.8009822964668274,
+            "slope_prediction_on_truth": 0.7596084059091479,
+            "slope_truth_on_prediction": 1.0628658020807815,
+            "mae_m": 1.6333673000335693
+          },
+          "20m": {
+            "r2": 0.8210256099700928,
+            "slope_prediction_on_truth": 0.7599698160146293,
+            "slope_truth_on_prediction": 1.0947888696468673,
+            "mae_m": 2.540433883666992
+          },
+          "30m": {
+            "r2": 0.7722001671791077,
+            "slope_prediction_on_truth": 0.7429416306625148,
+            "slope_truth_on_prediction": 1.0522904751120568,
+            "mae_m": 4.601223468780518
+          }
+        }
+      }
+    },
+    "student_train_tracks": {
+      "tracks": 60,
+      "frames": 2849,
+      "straight": {
+        "regret": 0.6617790460586548,
+        "agree": 0.22148122148122149
+      },
+      "teacher_at_14_m_per_s": {
+        "regret": 0.02806886099278927,
+        "agree": 0.9080379080379081
+      },
+      "seed831.pt": {
+        "regret": 0.1515454649925232,
+        "agree": 0.6184626184626184,
+        "teacher_on_its_road": {
+          "regret": 0.1515454649925232,
+          "agree": 0.6184626184626184
+        },
+        "read": {
+          "5m": {
+            "r2": 0.5491431355476379,
+            "slope_prediction_on_truth": 0.594968809953446,
+            "slope_truth_on_prediction": 0.9290934141851234,
+            "mae_m": 1.372562050819397
+          },
+          "10m": {
+            "r2": 0.6620230674743652,
+            "slope_prediction_on_truth": 0.6772921861474179,
+            "slope_truth_on_prediction": 0.9788353538726117,
+            "mae_m": 1.6620687246322632
+          },
+          "12.5m": {
+            "r2": 0.6905570030212402,
+            "slope_prediction_on_truth": 0.692172459986114,
+            "slope_truth_on_prediction": 0.9984017490953891,
+            "mae_m": 1.8551262617111206
+          },
+          "20m": {
+            "r2": 0.7416812181472778,
+            "slope_prediction_on_truth": 0.7134761245468279,
+            "slope_truth_on_prediction": 1.0426668933778689,
+            "mae_m": 2.7332353591918945
+          },
+          "30m": {
+            "r2": 0.7561160326004028,
+            "slope_prediction_on_truth": 0.7238195589218026,
+            "slope_truth_on_prediction": 1.0480833391163196,
+            "mae_m": 4.398883819580078
+          }
+        }
+      },
+      "seed832.pt": {
+        "regret": 0.15150310099124908,
+        "agree": 0.636012636012636,
+        "teacher_on_its_road": {
+          "regret": 0.15150310099124908,
+          "agree": 0.636012636012636
+        },
+        "read": {
+          "5m": {
+            "r2": 0.5544991493225098,
+            "slope_prediction_on_truth": 0.556497963318726,
+            "slope_truth_on_prediction": 0.9990101990516537,
+            "mae_m": 1.3522363901138306
+          },
+          "10m": {
+            "r2": 0.6525212526321411,
+            "slope_prediction_on_truth": 0.6336477214372349,
+            "slope_truth_on_prediction": 1.0314509287017772,
+            "mae_m": 1.6808195114135742
+          },
+          "12.5m": {
+            "r2": 0.6770505905151367,
+            "slope_prediction_on_truth": 0.6545919357411822,
+            "slope_truth_on_prediction": 1.036489908621753,
+            "mae_m": 1.9063142538070679
+          },
+          "20m": {
+            "r2": 0.7269083261489868,
+            "slope_prediction_on_truth": 0.6999415679955016,
+            "slope_truth_on_prediction": 1.0425933292535057,
+            "mae_m": 2.8178303241729736
+          },
+          "30m": {
+            "r2": 0.7443060874938965,
+            "slope_prediction_on_truth": 0.725884146514112,
+            "slope_truth_on_prediction": 1.0291231556950236,
+            "mae_m": 4.5646843910217285
+          }
+        }
+      },
+      "seed833.pt": {
+        "regret": 0.18617689609527588,
+        "agree": 0.5977535977535977,
+        "teacher_on_its_road": {
+          "regret": 0.18617689609527588,
+          "agree": 0.5977535977535977
+        },
+        "read": {
+          "5m": {
+            "r2": 0.5415579676628113,
+            "slope_prediction_on_truth": 0.5530812525103865,
+            "slope_truth_on_prediction": 0.9970071684445656,
+            "mae_m": 1.4103693962097168
+          },
+          "10m": {
+            "r2": 0.6406521797180176,
+            "slope_prediction_on_truth": 0.644886966407542,
+            "slope_truth_on_prediction": 1.0104437952662302,
+            "mae_m": 1.7690430879592896
+          },
+          "12.5m": {
+            "r2": 0.6714128255844116,
+            "slope_prediction_on_truth": 0.6720006907517996,
+            "slope_truth_on_prediction": 1.013419767553286,
+            "mae_m": 1.9846612215042114
+          },
+          "20m": {
+            "r2": 0.7306257486343384,
+            "slope_prediction_on_truth": 0.720688039663176,
+            "slope_truth_on_prediction": 1.0218643522666278,
+            "mae_m": 2.858614206314087
+          },
+          "30m": {
+            "r2": 0.7494121789932251,
+            "slope_prediction_on_truth": 0.7314426046175239,
+            "slope_truth_on_prediction": 1.0329230145204702,
+            "mae_m": 4.641129016876221
+          }
+        }
+      },
+      "seed834.pt": {
+        "regret": 0.16052715480327606,
+        "agree": 0.6202176202176202,
+        "teacher_on_its_road": {
+          "regret": 0.16052715480327606,
+          "agree": 0.6202176202176202
+        },
+        "read": {
+          "5m": {
+            "r2": 0.5679047107696533,
+            "slope_prediction_on_truth": 0.6080204135097402,
+            "slope_truth_on_prediction": 0.9477153838373669,
+            "mae_m": 1.349585771560669
+          },
+          "10m": {
+            "r2": 0.6488686800003052,
+            "slope_prediction_on_truth": 0.6651284259748499,
+            "slope_truth_on_prediction": 0.9824669480544647,
+            "mae_m": 1.7092092037200928
+          },
+          "12.5m": {
+            "r2": 0.6723660826683044,
+            "slope_prediction_on_truth": 0.677645981325115,
+            "slope_truth_on_prediction": 0.9967726346160789,
+            "mae_m": 1.94426429271698
+          },
+          "20m": {
+            "r2": 0.7252230644226074,
+            "slope_prediction_on_truth": 0.7012985551230446,
+            "slope_truth_on_prediction": 1.0360724951678149,
+            "mae_m": 2.8171868324279785
+          },
+          "30m": {
+            "r2": 0.7455552816390991,
+            "slope_prediction_on_truth": 0.7239327342104678,
+            "slope_truth_on_prediction": 1.0332710351741095,
+            "mae_m": 4.561061859130859
+          }
+        }
+      },
+      "mean of 4 road models": {
+        "regret": 0.13806559145450592,
+        "agree": 0.6437346437346437,
+        "teacher_on_its_road": {
+          "regret": 0.13806559145450592,
+          "agree": 0.6437346437346437
+        },
+        "read": {
+          "5m": {
+            "r2": 0.5961311459541321,
+            "slope_prediction_on_truth": 0.5781421097192709,
+            "slope_truth_on_prediction": 1.0331555810546098,
+            "mae_m": 1.252906084060669
+          },
+          "10m": {
+            "r2": 0.6830043792724609,
+            "slope_prediction_on_truth": 0.6552388252498018,
+            "slope_truth_on_prediction": 1.0450847170618502,
+            "mae_m": 1.5686131715774536
+          },
+          "12.5m": {
+            "r2": 0.7056548595428467,
+            "slope_prediction_on_truth": 0.6741027675140913,
+            "slope_truth_on_prediction": 1.0501382384391986,
+            "mae_m": 1.7752718925476074
+          },
+          "20m": {
+            "r2": 0.7534332871437073,
+            "slope_prediction_on_truth": 0.7088510706201236,
+            "slope_truth_on_prediction": 1.0685921923010684,
+            "mae_m": 2.620502233505249
+          },
+          "30m": {
+            "r2": 0.7709399461746216,
+            "slope_prediction_on_truth": 0.7262697606723527,
+            "slope_truth_on_prediction": 1.0678396574436209,
+            "mae_m": 4.266973972320557
+          }
+        }
+      }
+    }
+  },
+  "tracks": {
+    "scotland": {
+      "group": "builtin_heldout",
+      "frames": 361,
+      "straight": {
+        "regret": 0.5719246864318848,
+        "agree": 0.19667590027700832
+      },
+      "seed831.pt": {
+        "regret": 0.0745345801115036,
+        "agree": 0.7063711911357341
+      },
+      "seed832.pt": {
+        "regret": 0.08399692922830582,
+        "agree": 0.703601108033241
+      },
+      "seed833.pt": {
+        "regret": 0.07587802410125732,
+        "agree": 0.6980609418282548
+      },
+      "seed834.pt": {
+        "regret": 0.09889650344848633,
+        "agree": 0.6814404432132964
+      },
+      "mean of 4 road models": {
+        "regret": 0.0680469200015068,
+        "agree": 0.7479224376731302
+      }
+    },
+    "snowtuxpeak": {
+      "group": "builtin_heldout",
+      "frames": 290,
+      "straight": {
+        "regret": 0.5463036894798279,
+        "agree": 0.3896551724137931
+      },
+      "seed831.pt": {
+        "regret": 0.20260120928287506,
+        "agree": 0.6448275862068965
+      },
+      "seed832.pt": {
+        "regret": 0.2086341381072998,
+        "agree": 0.6482758620689655
+      },
+      "seed833.pt": {
+        "regret": 0.2328680157661438,
+        "agree": 0.5620689655172414
+      },
+      "seed834.pt": {
+        "regret": 0.22911189496517181,
+        "agree": 0.593103448275862
+      },
+      "mean of 4 road models": {
+        "regret": 0.19952218234539032,
+        "agree": 0.6551724137931034
+      }
+    },
+    "lighthouse": {
+      "group": "builtin_heldout",
+      "frames": 308,
+      "straight": {
+        "regret": 0.6096346974372864,
+        "agree": 0.2532467532467532
+      },
+      "seed831.pt": {
+        "regret": 0.13020138442516327,
+        "agree": 0.5681818181818182
+      },
+      "seed832.pt": {
+        "regret": 0.12337325513362885,
+        "agree": 0.5714285714285714
+      },
+      "seed833.pt": {
+        "regret": 0.13404202461242676,
+        "agree": 0.577922077922078
+      },
+      "seed834.pt": {
+        "regret": 0.12713570892810822,
+        "agree": 0.5941558441558441
+      },
+      "mean of 4 road models": {
+        "regret": 0.11693347245454788,
+        "agree": 0.5746753246753247
+      }
+    },
+    "hacienda": {
+      "group": "builtin_heldout",
+      "frames": 303,
+      "straight": {
+        "regret": 0.4510899782180786,
+        "agree": 0.20462046204620463
+      },
+      "seed831.pt": {
+        "regret": 0.1996156871318817,
+        "agree": 0.5016501650165016
+      },
+      "seed832.pt": {
+        "regret": 0.16282255947589874,
+        "agree": 0.5874587458745875
+      },
+      "seed833.pt": {
+        "regret": 0.1692967712879181,
+        "agree": 0.5874587458745875
+      },
+      "seed834.pt": {
+        "regret": 0.17132791876792908,
+        "agree": 0.6105610561056105
+      },
+      "mean of 4 road models": {
+        "regret": 0.1505698710680008,
+        "agree": 0.5907590759075908
+      }
+    },
+    "zengarden": {
+      "group": "builtin_heldout",
+      "frames": 360,
+      "straight": {
+        "regret": 0.4542990028858185,
+        "agree": 0.3277777777777778
+      },
+      "seed831.pt": {
+        "regret": 0.124561607837677,
+        "agree": 0.6083333333333333
+      },
+      "seed832.pt": {
+        "regret": 0.09747113287448883,
+        "agree": 0.6444444444444445
+      },
+      "seed833.pt": {
+        "regret": 0.19198282063007355,
+        "agree": 0.5222222222222223
+      },
+      "seed834.pt": {
+        "regret": 0.12714767456054688,
+        "agree": 0.5916666666666667
+      },
+      "mean of 4 road models": {
+        "regret": 0.12370706349611282,
+        "agree": 0.6111111111111112
+      }
+    },
+    "abyss": {
+      "group": "builtin_heldout",
+      "frames": 342,
+      "straight": {
+        "regret": 0.49984580278396606,
+        "agree": 0.2777777777777778
+      },
+      "seed831.pt": {
+        "regret": 0.11970508843660355,
+        "agree": 0.6403508771929824
+      },
+      "seed832.pt": {
+        "regret": 0.13411551713943481,
+        "agree": 0.6403508771929824
+      },
+      "seed833.pt": {
+        "regret": 0.11197780817747116,
+        "agree": 0.6608187134502924
+      },
+      "seed834.pt": {
+        "regret": 0.1442873775959015,
+        "agree": 0.6052631578947368
+      },
+      "mean of 4 road models": {
+        "regret": 0.09980419278144836,
+        "agree": 0.6871345029239766
+      }
+    },
+    "around-the-abandoned-house_1": {
+      "group": "heldout_addons",
+      "frames": 56,
+      "straight": {
+        "regret": 0.28584030270576477,
+        "agree": 0.16071428571428573
+      },
+      "seed831.pt": {
+        "regret": 0.16987939178943634,
+        "agree": 0.5178571428571429
+      },
+      "seed832.pt": {
+        "regret": 0.2116677463054657,
+        "agree": 0.4107142857142857
+      },
+      "seed833.pt": {
+        "regret": 0.18302671611309052,
+        "agree": 0.5
+      },
+      "seed834.pt": {
+        "regret": 0.09782344847917557,
+        "agree": 0.5892857142857143
+      },
+      "mean of 4 road models": {
+        "regret": 0.17566120624542236,
+        "agree": 0.5535714285714286
+      }
+    },
+    "baseball-field": {
+      "group": "heldout_addons",
+      "frames": 60,
+      "straight": {
+        "regret": 0.5512228012084961,
+        "agree": 0.3333333333333333
+      },
+      "seed831.pt": {
+        "regret": 0.17438741028308868,
+        "agree": 0.55
+      },
+      "seed832.pt": {
+        "regret": 0.10111700743436813,
+        "agree": 0.6333333333333333
+      },
+      "seed833.pt": {
+        "regret": 0.20411215722560883,
+        "agree": 0.4166666666666667
+      },
+      "seed834.pt": {
+        "regret": 0.2034589946269989,
+        "agree": 0.4
+      },
+      "mean of 4 road models": {
+        "regret": 0.13127264380455017,
+        "agree": 0.55
+      }
+    },
+    "battery-jumpscare": {
+      "group": "heldout_addons",
+      "frames": 60,
+      "straight": {
+        "regret": 0.37465494871139526,
+        "agree": 0.26666666666666666
+      },
+      "seed831.pt": {
+        "regret": 0.23737691342830658,
+        "agree": 0.36666666666666664
+      },
+      "seed832.pt": {
+        "regret": 0.193794384598732,
+        "agree": 0.43333333333333335
+      },
+      "seed833.pt": {
+        "regret": 0.11713172495365143,
+        "agree": 0.6166666666666667
+      },
+      "seed834.pt": {
+        "regret": 0.2598283588886261,
+        "agree": 0.43333333333333335
+      },
+      "mean of 4 road models": {
+        "regret": 0.2306446135044098,
+        "agree": 0.4166666666666667
+      }
+    },
+    "bebelious-circuit-1": {
+      "group": "heldout_addons",
+      "frames": 60,
+      "straight": {
+        "regret": 0.6081134080886841,
+        "agree": 0.15
+      },
+      "seed831.pt": {
+        "regret": 0.09682001173496246,
+        "agree": 0.6333333333333333
+      },
+      "seed832.pt": {
+        "regret": 0.04599142074584961,
+        "agree": 0.7333333333333333
+      },
+      "seed833.pt": {
+        "regret": 0.06742879003286362,
+        "agree": 0.6333333333333333
+      },
+      "seed834.pt": {
+        "regret": 0.06176748499274254,
+        "agree": 0.75
+      },
+      "mean of 4 road models": {
+        "regret": 0.0430537685751915,
+        "agree": 0.75
+      }
+    },
+    "charmey": {
+      "group": "heldout_addons",
+      "frames": 20,
+      "straight": {
+        "regret": 1.4534629583358765,
+        "agree": 0.05
+      },
+      "seed831.pt": {
+        "regret": 0.1614512950181961,
+        "agree": 0.8
+      },
+      "seed832.pt": {
+        "regret": 0.03150060027837753,
+        "agree": 0.85
+      },
+      "seed833.pt": {
+        "regret": 0.10424866527318954,
+        "agree": 0.85
+      },
+      "seed834.pt": {
+        "regret": 0.0887032225728035,
+        "agree": 0.8
+      },
+      "mean of 4 road models": {
+        "regret": 0.0652761310338974,
+        "agree": 0.85
+      }
+    },
+    "cyberpark-x-3": {
+      "group": "heldout_addons",
+      "frames": 38,
+      "straight": {
+        "regret": 1.4803032875061035,
+        "agree": 0.10526315789473684
+      },
+      "seed831.pt": {
+        "regret": 0.06816864013671875,
+        "agree": 0.8947368421052632
+      },
+      "seed832.pt": {
+        "regret": 0.290544718503952,
+        "agree": 0.7368421052631579
+      },
+      "seed833.pt": {
+        "regret": 0.1041673868894577,
+        "agree": 0.8157894736842105
+      },
+      "seed834.pt": {
+        "regret": 0.29144248366355896,
+        "agree": 0.7105263157894737
+      },
+      "mean of 4 road models": {
+        "regret": 0.15304844081401825,
+        "agree": 0.7894736842105263
+      }
+    },
+    "dangerous-mini-plateau": {
+      "group": "heldout_addons",
+      "frames": 15,
+      "straight": {
+        "regret": 0.6073610782623291,
+        "agree": 0.2
+      },
+      "seed831.pt": {
+        "regret": 0.27038052678108215,
+        "agree": 0.26666666666666666
+      },
+      "seed832.pt": {
+        "regret": 0.19506536424160004,
+        "agree": 0.6
+      },
+      "seed833.pt": {
+        "regret": 0.1063380017876625,
+        "agree": 0.6
+      },
+      "seed834.pt": {
+        "regret": 0.0750560611486435,
+        "agree": 0.6
+      },
+      "mean of 4 road models": {
+        "regret": 0.16440533101558685,
+        "agree": 0.5333333333333333
+      }
+    },
+    "dani-s-race-karting": {
+      "group": "heldout_addons",
+      "frames": 60,
+      "straight": {
+        "regret": 0.4128481447696686,
+        "agree": 0.2833333333333333
+      },
+      "seed831.pt": {
+        "regret": 0.05854444578289986,
+        "agree": 0.65
+      },
+      "seed832.pt": {
+        "regret": 0.06125224381685257,
+        "agree": 0.6
+      },
+      "seed833.pt": {
+        "regret": 0.12791165709495544,
+        "agree": 0.4666666666666667
+      },
+      "seed834.pt": {
+        "regret": 0.1306154429912567,
+        "agree": 0.55
+      },
+      "mean of 4 road models": {
+        "regret": 0.07730524241924286,
+        "agree": 0.6166666666666667
+      }
+    },
+    "grand-coastia--not-complete--": {
+      "group": "heldout_addons",
+      "frames": 60,
+      "straight": {
+        "regret": 0.8766056299209595,
+        "agree": 0.2
+      },
+      "seed831.pt": {
+        "regret": 0.19098620116710663,
+        "agree": 0.7166666666666667
+      },
+      "seed832.pt": {
+        "regret": 0.24844984710216522,
+        "agree": 0.6666666666666666
+      },
+      "seed833.pt": {
+        "regret": 0.24029000103473663,
+        "agree": 0.6833333333333333
+      },
+      "seed834.pt": {
+        "regret": 0.24088136851787567,
+        "agree": 0.7333333333333333
+      },
+      "mean of 4 road models": {
+        "regret": 0.2638437747955322,
+        "agree": 0.6833333333333333
+      }
+    },
+    "inuksuk--alpine-": {
+      "group": "heldout_addons",
+      "frames": 49,
+      "straight": {
+        "regret": 0.47474125027656555,
+        "agree": 0.3877551020408163
+      },
+      "seed831.pt": {
+        "regret": 0.13206011056900024,
+        "agree": 0.3673469387755102
+      },
+      "seed832.pt": {
+        "regret": 0.12402680516242981,
+        "agree": 0.42857142857142855
+      },
+      "seed833.pt": {
+        "regret": 0.15378232300281525,
+        "agree": 0.3469387755102041
+      },
+      "seed834.pt": {
+        "regret": 0.09102005511522293,
+        "agree": 0.5306122448979592
+      },
+      "mean of 4 road models": {
+        "regret": 0.12019167095422745,
+        "agree": 0.40816326530612246
+      }
+    },
+    "jungle-cave": {
+      "group": "heldout_addons",
+      "frames": 29,
+      "straight": {
+        "regret": 1.0430152416229248,
+        "agree": 0.10344827586206896
+      },
+      "seed831.pt": {
+        "regret": 0.2233419120311737,
+        "agree": 0.7241379310344828
+      },
+      "seed832.pt": {
+        "regret": 0.1991940587759018,
+        "agree": 0.6896551724137931
+      },
+      "seed833.pt": {
+        "regret": 0.3723948001861572,
+        "agree": 0.5862068965517241
+      },
+      "seed834.pt": {
+        "regret": 0.23307931423187256,
+        "agree": 0.6896551724137931
+      },
+      "mean of 4 road models": {
+        "regret": 0.2599742114543915,
+        "agree": 0.6551724137931034
+      }
+    },
+    "jungle_1": {
+      "group": "heldout_addons",
+      "frames": 45,
+      "straight": {
+        "regret": 0.34235164523124695,
+        "agree": 0.28888888888888886
+      },
+      "seed831.pt": {
+        "regret": 0.04681706055998802,
+        "agree": 0.7777777777777778
+      },
+      "seed832.pt": {
+        "regret": 0.03670923039317131,
+        "agree": 0.8
+      },
+      "seed833.pt": {
+        "regret": 0.18258631229400635,
+        "agree": 0.5777777777777777
+      },
+      "seed834.pt": {
+        "regret": 0.06286924332380295,
+        "agree": 0.7777777777777778
+      },
+      "mean of 4 road models": {
+        "regret": 0.06949377059936523,
+        "agree": 0.7555555555555555
+      }
+    },
+    "lacer-trac": {
+      "group": "heldout_addons",
+      "frames": 47,
+      "straight": {
+        "regret": 1.0460618734359741,
+        "agree": 0.10638297872340426
+      },
+      "seed831.pt": {
+        "regret": 0.3414599597454071,
+        "agree": 0.574468085106383
+      },
+      "seed832.pt": {
+        "regret": 0.30494198203086853,
+        "agree": 0.6595744680851063
+      },
+      "seed833.pt": {
+        "regret": 0.3664685785770416,
+        "agree": 0.5106382978723404
+      },
+      "seed834.pt": {
+        "regret": 0.33424198627471924,
+        "agree": 0.5957446808510638
+      },
+      "mean of 4 road models": {
+        "regret": 0.3019571006298065,
+        "agree": 0.6382978723404256
+      }
+    },
+    "metal-island-2": {
+      "group": "heldout_addons",
+      "frames": 60,
+      "straight": {
+        "regret": 1.109764575958252,
+        "agree": 0.11666666666666667
+      },
+      "seed831.pt": {
+        "regret": 0.29123786091804504,
+        "agree": 0.55
+      },
+      "seed832.pt": {
+        "regret": 0.28213730454444885,
+        "agree": 0.6
+      },
+      "seed833.pt": {
+        "regret": 0.13940244913101196,
+        "agree": 0.7166666666666667
+      },
+      "seed834.pt": {
+        "regret": 0.26011893153190613,
+        "agree": 0.6166666666666667
+      },
+      "mean of 4 road models": {
+        "regret": 0.22515098750591278,
+        "agree": 0.6333333333333333
+      }
+    },
+    "monandgo": {
+      "group": "heldout_addons",
+      "frames": 42,
+      "straight": {
+        "regret": 0.4413413107395172,
+        "agree": 0.19047619047619047
+      },
+      "seed831.pt": {
+        "regret": 0.13124144077301025,
+        "agree": 0.5714285714285714
+      },
+      "seed832.pt": {
+        "regret": 0.1431906670331955,
+        "agree": 0.47619047619047616
+      },
+      "seed833.pt": {
+        "regret": 0.15125304460525513,
+        "agree": 0.5952380952380952
+      },
+      "seed834.pt": {
+        "regret": 0.060015689581632614,
+        "agree": 0.5714285714285714
+      },
+      "mean of 4 road models": {
+        "regret": 0.08961473405361176,
+        "agree": 0.6666666666666666
+      }
+    },
+    "motorsport-land": {
+      "group": "heldout_addons",
+      "frames": 60,
+      "straight": {
+        "regret": 0.06073436513543129,
+        "agree": 0.65
+      },
+      "seed831.pt": {
+        "regret": 0.01973903924226761,
+        "agree": 0.7833333333333333
+      },
+      "seed832.pt": {
+        "regret": 0.09781001508235931,
+        "agree": 0.2
+      },
+      "seed833.pt": {
+        "regret": 0.10164973139762878,
+        "agree": 0.31666666666666665
+      },
+      "seed834.pt": {
+        "regret": 0.0462166927754879,
+        "agree": 0.5166666666666667
+      },
+      "mean of 4 road models": {
+        "regret": 0.05892551690340042,
+        "agree": 0.4166666666666667
+      }
+    },
+    "night-by-the-sea": {
+      "group": "heldout_addons",
+      "frames": 57,
+      "straight": {
+        "regret": 1.253146767616272,
+        "agree": 0.14035087719298245
+      },
+      "seed831.pt": {
+        "regret": 0.3049636781215668,
+        "agree": 0.6666666666666666
+      },
+      "seed832.pt": {
+        "regret": 0.21951276063919067,
+        "agree": 0.631578947368421
+      },
+      "seed833.pt": {
+        "regret": 0.4828871488571167,
+        "agree": 0.543859649122807
+      },
+      "seed834.pt": {
+        "regret": 0.28336504101753235,
+        "agree": 0.6842105263157895
+      },
+      "mean of 4 road models": {
+        "regret": 0.2912576198577881,
+        "agree": 0.6491228070175439
+      }
+    },
+    "roving-city": {
+      "group": "heldout_addons",
+      "frames": 60,
+      "straight": {
+        "regret": 0.3430882394313812,
+        "agree": 0.08333333333333333
+      },
+      "seed831.pt": {
+        "regret": 0.08637433499097824,
+        "agree": 0.55
+      },
+      "seed832.pt": {
+        "regret": 0.07433745265007019,
+        "agree": 0.5666666666666667
+      },
+      "seed833.pt": {
+        "regret": 0.08038800209760666,
+        "agree": 0.5833333333333334
+      },
+      "seed834.pt": {
+        "regret": 0.06103014200925827,
+        "agree": 0.65
+      },
+      "mean of 4 road models": {
+        "regret": 0.07088826596736908,
+        "agree": 0.6166666666666667
+      }
+    },
+    "rt2-sunset-speedway": {
+      "group": "heldout_addons",
+      "frames": 60,
+      "straight": {
+        "regret": 0.6032646298408508,
+        "agree": 0.15
+      },
+      "seed831.pt": {
+        "regret": 0.09224136918783188,
+        "agree": 0.6166666666666667
+      },
+      "seed832.pt": {
+        "regret": 0.035778164863586426,
+        "agree": 0.7333333333333333
+      },
+      "seed833.pt": {
+        "regret": 0.031920723617076874,
+        "agree": 0.7666666666666667
+      },
+      "seed834.pt": {
+        "regret": 0.03457757458090782,
+        "agree": 0.7666666666666667
+      },
+      "mean of 4 road models": {
+        "regret": 0.024288082495331764,
+        "agree": 0.8
+      }
+    },
+    "salzfelden": {
+      "group": "heldout_addons",
+      "frames": 29,
+      "straight": {
+        "regret": 0.259449303150177,
+        "agree": 0.7586206896551724
+      },
+      "seed831.pt": {
+        "regret": 0.013675146736204624,
+        "agree": 0.9310344827586207
+      },
+      "seed832.pt": {
+        "regret": 0.013675146736204624,
+        "agree": 0.9310344827586207
+      },
+      "seed833.pt": {
+        "regret": 0.015062480233609676,
+        "agree": 0.896551724137931
+      },
+      "seed834.pt": {
+        "regret": 0.013675146736204624,
+        "agree": 0.9310344827586207
+      },
+      "mean of 4 road models": {
+        "regret": 0.013675146736204624,
+        "agree": 0.9310344827586207
+      }
+    },
+    "stadium-v": {
+      "group": "heldout_addons",
+      "frames": 53,
+      "straight": {
+        "regret": 0.7532491087913513,
+        "agree": 0.1509433962264151
+      },
+      "seed831.pt": {
+        "regret": 0.7473657131195068,
+        "agree": 0.3018867924528302
+      },
+      "seed832.pt": {
+        "regret": 0.5511849522590637,
+        "agree": 0.3018867924528302
+      },
+      "seed833.pt": {
+        "regret": 0.6829718947410583,
+        "agree": 0.2641509433962264
+      },
+      "seed834.pt": {
+        "regret": 0.44928085803985596,
+        "agree": 0.41509433962264153
+      },
+      "mean of 4 road models": {
+        "regret": 0.6284117698669434,
+        "agree": 0.32075471698113206
+      }
+    },
+    "supertux-raceway": {
+      "group": "heldout_addons",
+      "frames": 43,
+      "straight": {
+        "regret": 0.4099747836589813,
+        "agree": 0.3953488372093023
+      },
+      "seed831.pt": {
+        "regret": 0.07606322318315506,
+        "agree": 0.6511627906976745
+      },
+      "seed832.pt": {
+        "regret": 0.05030998960137367,
+        "agree": 0.6744186046511628
+      },
+      "seed833.pt": {
+        "regret": 0.07202891260385513,
+        "agree": 0.5581395348837209
+      },
+      "seed834.pt": {
+        "regret": 0.052462488412857056,
+        "agree": 0.6976744186046512
+      },
+      "mean of 4 road models": {
+        "regret": 0.05328693985939026,
+        "agree": 0.627906976744186
+      }
+    },
+    "usc70": {
+      "group": "heldout_addons",
+      "frames": 39,
+      "straight": {
+        "regret": 0.724514901638031,
+        "agree": 0.2564102564102564
+      },
+      "seed831.pt": {
+        "regret": 0.014857860282063484,
+        "agree": 0.8974358974358975
+      },
+      "seed832.pt": {
+        "regret": 0.0454595685005188,
+        "agree": 0.8717948717948718
+      },
+      "seed833.pt": {
+        "regret": 0.04847654327750206,
+        "agree": 0.8205128205128205
+      },
+      "seed834.pt": {
+        "regret": 0.030359473079442978,
+        "agree": 0.8461538461538461
+      },
+      "mean of 4 road models": {
+        "regret": 0.01545574702322483,
+        "agree": 0.8974358974358975
+      }
+    },
+    "what-a-mesh": {
+      "group": "heldout_addons",
+      "frames": 35,
+      "straight": {
+        "regret": 0.6141626238822937,
+        "agree": 0.34285714285714286
+      },
+      "seed831.pt": {
+        "regret": 0.11489121615886688,
+        "agree": 0.6857142857142857
+      },
+      "seed832.pt": {
+        "regret": 0.0838298499584198,
+        "agree": 0.7142857142857143
+      },
+      "seed833.pt": {
+        "regret": 0.15394973754882812,
+        "agree": 0.6571428571428571
+      },
+      "seed834.pt": {
+        "regret": 0.11463813483715057,
+        "agree": 0.6285714285714286
+      },
+      "mean of 4 road models": {
+        "regret": 0.09501289576292038,
+        "agree": 0.6857142857142857
+      }
+    },
+    "a-e-a-arena": {
+      "group": "student_train_tracks",
+      "frames": 60,
+      "straight": {
+        "regret": 1.6096320152282715,
+        "agree": 0.05
+      },
+      "seed831.pt": {
+        "regret": 0.10883084684610367,
+        "agree": 0.7333333333333333
+      },
+      "seed832.pt": {
+        "regret": 0.10254418104887009,
+        "agree": 0.7166666666666667
+      },
+      "seed833.pt": {
+        "regret": 0.05327754095196724,
+        "agree": 0.8166666666666667
+      },
+      "seed834.pt": {
+        "regret": 0.1279170960187912,
+        "agree": 0.8166666666666667
+      },
+      "mean of 4 road models": {
+        "regret": 0.0781412199139595,
+        "agree": 0.7833333333333333
+      }
+    },
+    "a-race-in-the-sky": {
+      "group": "student_train_tracks",
+      "frames": 49,
+      "straight": {
+        "regret": 0.8603304028511047,
+        "agree": 0.061224489795918366
+      },
+      "seed831.pt": {
+        "regret": 0.06851977854967117,
+        "agree": 0.6938775510204082
+      },
+      "seed832.pt": {
+        "regret": 0.1924179196357727,
+        "agree": 0.5306122448979592
+      },
+      "seed833.pt": {
+        "regret": 0.1967792958021164,
+        "agree": 0.6326530612244898
+      },
+      "seed834.pt": {
+        "regret": 0.1130828782916069,
+        "agree": 0.6122448979591837
+      },
+      "mean of 4 road models": {
+        "regret": 0.06533839553594589,
+        "agree": 0.6938775510204082
+      }
+    },
+    "abandoned-city": {
+      "group": "student_train_tracks",
+      "frames": 60,
+      "straight": {
+        "regret": 0.4016195833683014,
+        "agree": 0.2
+      },
+      "seed831.pt": {
+        "regret": 0.08004987984895706,
+        "agree": 0.5
+      },
+      "seed832.pt": {
+        "regret": 0.06342542916536331,
+        "agree": 0.6
+      },
+      "seed833.pt": {
+        "regret": 0.08557002991437912,
+        "agree": 0.5
+      },
+      "seed834.pt": {
+        "regret": 0.10507607460021973,
+        "agree": 0.5166666666666667
+      },
+      "mean of 4 road models": {
+        "regret": 0.06442940980195999,
+        "agree": 0.5
+      }
+    },
+    "altura-geohatia": {
+      "group": "student_train_tracks",
+      "frames": 39,
+      "straight": {
+        "regret": 0.6314030885696411,
+        "agree": 0.1794871794871795
+      },
+      "seed831.pt": {
+        "regret": 0.19454938173294067,
+        "agree": 0.5641025641025641
+      },
+      "seed832.pt": {
+        "regret": 0.36621183156967163,
+        "agree": 0.38461538461538464
+      },
+      "seed833.pt": {
+        "regret": 0.15580613911151886,
+        "agree": 0.6410256410256411
+      },
+      "seed834.pt": {
+        "regret": 0.36339500546455383,
+        "agree": 0.48717948717948717
+      },
+      "mean of 4 road models": {
+        "regret": 0.27087128162384033,
+        "agree": 0.48717948717948717
+      }
+    },
+    "ampfing": {
+      "group": "student_train_tracks",
+      "frames": 41,
+      "straight": {
+        "regret": 0.9692891836166382,
+        "agree": 0.04878048780487805
+      },
+      "seed831.pt": {
+        "regret": 0.42314374446868896,
+        "agree": 0.5365853658536586
+      },
+      "seed832.pt": {
+        "regret": 0.3282470405101776,
+        "agree": 0.7073170731707317
+      },
+      "seed833.pt": {
+        "regret": 0.39140239357948303,
+        "agree": 0.4634146341463415
+      },
+      "seed834.pt": {
+        "regret": 0.3483008146286011,
+        "agree": 0.6585365853658537
+      },
+      "mean of 4 road models": {
+        "regret": 0.35412248969078064,
+        "agree": 0.6341463414634146
+      }
+    },
+    "aquadromo": {
+      "group": "student_train_tracks",
+      "frames": 42,
+      "straight": {
+        "regret": 0.3352108895778656,
+        "agree": 0.2619047619047619
+      },
+      "seed831.pt": {
+        "regret": 0.06492257118225098,
+        "agree": 0.6190476190476191
+      },
+      "seed832.pt": {
+        "regret": 0.07252108305692673,
+        "agree": 0.5952380952380952
+      },
+      "seed833.pt": {
+        "regret": 0.1289539337158203,
+        "agree": 0.5238095238095238
+      },
+      "seed834.pt": {
+        "regret": 0.21757350862026215,
+        "agree": 0.38095238095238093
+      },
+      "mean of 4 road models": {
+        "regret": 0.08882754296064377,
+        "agree": 0.5238095238095238
+      }
+    },
+    "ardennen-spa": {
+      "group": "student_train_tracks",
+      "frames": 56,
+      "straight": {
+        "regret": 0.3390103280544281,
+        "agree": 0.39285714285714285
+      },
+      "seed831.pt": {
+        "regret": 0.050683122128248215,
+        "agree": 0.6607142857142857
+      },
+      "seed832.pt": {
+        "regret": 0.039832327514886856,
+        "agree": 0.6428571428571429
+      },
+      "seed833.pt": {
+        "regret": 0.08093255013227463,
+        "agree": 0.5535714285714286
+      },
+      "seed834.pt": {
+        "regret": 0.04625888541340828,
+        "agree": 0.5892857142857143
+      },
+      "mean of 4 road models": {
+        "regret": 0.028821412473917007,
+        "agree": 0.7321428571428571
+      }
+    },
+    "autumn-road-2": {
+      "group": "student_train_tracks",
+      "frames": 60,
+      "straight": {
+        "regret": 0.770481526851654,
+        "agree": 0.13333333333333333
+      },
+      "seed831.pt": {
+        "regret": 0.13428740203380585,
+        "agree": 0.75
+      },
+      "seed832.pt": {
+        "regret": 0.05601667985320091,
+        "agree": 0.7333333333333333
+      },
+      "seed833.pt": {
+        "regret": 0.33701929450035095,
+        "agree": 0.5333333333333333
+      },
+      "seed834.pt": {
+        "regret": 0.03566748648881912,
+        "agree": 0.85
+      },
+      "mean of 4 road models": {
+        "regret": 0.07671082019805908,
+        "agree": 0.7833333333333333
+      }
+    },
+    "bbr-04-rock-stadium": {
+      "group": "student_train_tracks",
+      "frames": 19,
+      "straight": {
+        "regret": 0.9206092953681946,
+        "agree": 0.15789473684210525
+      },
+      "seed831.pt": {
+        "regret": 0.27559250593185425,
+        "agree": 0.631578947368421
+      },
+      "seed832.pt": {
+        "regret": 0.21015207469463348,
+        "agree": 0.6842105263157895
+      },
+      "seed833.pt": {
+        "regret": 0.2222367525100708,
+        "agree": 0.6842105263157895
+      },
+      "seed834.pt": {
+        "regret": 0.38806116580963135,
+        "agree": 0.5263157894736842
+      },
+      "mean of 4 road models": {
+        "regret": 0.21015207469463348,
+        "agree": 0.6842105263157895
+      }
+    },
+    "bebelious-circuit-2": {
+      "group": "student_train_tracks",
+      "frames": 60,
+      "straight": {
+        "regret": 0.6950488686561584,
+        "agree": 0.2
+      },
+      "seed831.pt": {
+        "regret": 0.10223671793937683,
+        "agree": 0.55
+      },
+      "seed832.pt": {
+        "regret": 0.08308780938386917,
+        "agree": 0.6333333333333333
+      },
+      "seed833.pt": {
+        "regret": 0.06499768048524857,
+        "agree": 0.6833333333333333
+      },
+      "seed834.pt": {
+        "regret": 0.09108833968639374,
+        "agree": 0.6166666666666667
+      },
+      "mean of 4 road models": {
+        "regret": 0.08474011719226837,
+        "agree": 0.6333333333333333
+      }
+    },
+    "car-park": {
+      "group": "student_train_tracks",
+      "frames": 23,
+      "straight": {
+        "regret": 0.07130328565835953,
+        "agree": 0.5217391304347826
+      },
+      "seed831.pt": {
+        "regret": 0.04718085005879402,
+        "agree": 0.43478260869565216
+      },
+      "seed832.pt": {
+        "regret": 0.05167565122246742,
+        "agree": 0.6086956521739131
+      },
+      "seed833.pt": {
+        "regret": 0.15202751755714417,
+        "agree": 0.2608695652173913
+      },
+      "seed834.pt": {
+        "regret": 0.07595264166593552,
+        "agree": 0.391304347826087
+      },
+      "mean of 4 road models": {
+        "regret": 0.04662016034126282,
+        "agree": 0.5217391304347826
+      }
+    },
+    "circuit-board": {
+      "group": "student_train_tracks",
+      "frames": 21,
+      "straight": {
+        "regret": 0.9999037384986877,
+        "agree": 0.14285714285714285
+      },
+      "seed831.pt": {
+        "regret": 0.722708523273468,
+        "agree": 0.38095238095238093
+      },
+      "seed832.pt": {
+        "regret": 0.5940976142883301,
+        "agree": 0.5238095238095238
+      },
+      "seed833.pt": {
+        "regret": 0.5356454849243164,
+        "agree": 0.5238095238095238
+      },
+      "seed834.pt": {
+        "regret": 0.5418304800987244,
+        "agree": 0.5238095238095238
+      },
+      "mean of 4 road models": {
+        "regret": 0.6889591813087463,
+        "agree": 0.38095238095238093
+      }
+    },
+    "classic-volcano": {
+      "group": "student_train_tracks",
+      "frames": 31,
+      "straight": {
+        "regret": 1.2501963376998901,
+        "agree": 0.12903225806451613
+      },
+      "seed831.pt": {
+        "regret": 0.05520996078848839,
+        "agree": 0.8387096774193549
+      },
+      "seed832.pt": {
+        "regret": 0.03885728493332863,
+        "agree": 0.8709677419354839
+      },
+      "seed833.pt": {
+        "regret": 0.4085181653499603,
+        "agree": 0.5806451612903226
+      },
+      "seed834.pt": {
+        "regret": 0.11510252207517624,
+        "agree": 0.7741935483870968
+      },
+      "mean of 4 road models": {
+        "regret": 0.05096854642033577,
+        "agree": 0.8064516129032258
+      }
+    },
+    "dirt-mixed-2": {
+      "group": "student_train_tracks",
+      "frames": 52,
+      "straight": {
+        "regret": 0.5583023428916931,
+        "agree": 0.15384615384615385
+      },
+      "seed831.pt": {
+        "regret": 0.0794186145067215,
+        "agree": 0.6538461538461539
+      },
+      "seed832.pt": {
+        "regret": 0.05058906227350235,
+        "agree": 0.7307692307692307
+      },
+      "seed833.pt": {
+        "regret": 0.1078389585018158,
+        "agree": 0.46153846153846156
+      },
+      "seed834.pt": {
+        "regret": 0.0965421125292778,
+        "agree": 0.6730769230769231
+      },
+      "mean of 4 road models": {
+        "regret": 0.033529799431562424,
+        "agree": 0.7115384615384616
+      }
+    },
+    "emule-track": {
+      "group": "student_train_tracks",
+      "frames": 50,
+      "straight": {
+        "regret": 0.7186638712882996,
+        "agree": 0.1
+      },
+      "seed831.pt": {
+        "regret": 0.3205539584159851,
+        "agree": 0.28
+      },
+      "seed832.pt": {
+        "regret": 0.24972890317440033,
+        "agree": 0.5
+      },
+      "seed833.pt": {
+        "regret": 0.189313605427742,
+        "agree": 0.56
+      },
+      "seed834.pt": {
+        "regret": 0.22314834594726562,
+        "agree": 0.5
+      },
+      "mean of 4 road models": {
+        "regret": 0.2661145329475403,
+        "agree": 0.42
+      }
+    },
+    "ernu--circuit": {
+      "group": "student_train_tracks",
+      "frames": 39,
+      "straight": {
+        "regret": 0.921668529510498,
+        "agree": 0.41025641025641024
+      },
+      "seed831.pt": {
+        "regret": 0.020891202613711357,
+        "agree": 0.8974358974358975
+      },
+      "seed832.pt": {
+        "regret": 0.0030892628710716963,
+        "agree": 0.9487179487179487
+      },
+      "seed833.pt": {
+        "regret": 0.009842927567660809,
+        "agree": 0.8717948717948718
+      },
+      "seed834.pt": {
+        "regret": 0.020891202613711357,
+        "agree": 0.8974358974358975
+      },
+      "mean of 4 road models": {
+        "regret": 0.012979550287127495,
+        "agree": 0.8974358974358975
+      }
+    },
+    "evergreen-forest": {
+      "group": "student_train_tracks",
+      "frames": 29,
+      "straight": {
+        "regret": 0.20484907925128937,
+        "agree": 0.27586206896551724
+      },
+      "seed831.pt": {
+        "regret": 0.4471769630908966,
+        "agree": 0.3103448275862069
+      },
+      "seed832.pt": {
+        "regret": 0.4103517234325409,
+        "agree": 0.3448275862068966
+      },
+      "seed833.pt": {
+        "regret": 0.3634178042411804,
+        "agree": 0.20689655172413793
+      },
+      "seed834.pt": {
+        "regret": 0.19184984266757965,
+        "agree": 0.1724137931034483
+      },
+      "mean of 4 road models": {
+        "regret": 0.2784046530723572,
+        "agree": 0.27586206896551724
+      }
+    },
+    "forza": {
+      "group": "student_train_tracks",
+      "frames": 60,
+      "straight": {
+        "regret": 2.518892324587796e-05,
+        "agree": 0.9833333333333333
+      },
+      "seed831.pt": {
+        "regret": 0.0,
+        "agree": 1.0
+      },
+      "seed832.pt": {
+        "regret": 0.0010485848179087043,
+        "agree": 0.9666666666666667
+      },
+      "seed833.pt": {
+        "regret": 0.004508483223617077,
+        "agree": 0.9333333333333333
+      },
+      "seed834.pt": {
+        "regret": 0.012625117786228657,
+        "agree": 0.8
+      },
+      "mean of 4 road models": {
+        "regret": 0.0009453296661376953,
+        "agree": 0.9833333333333333
+      }
+    },
+    "icy-racing-maze": {
+      "group": "student_train_tracks",
+      "frames": 39,
+      "straight": {
+        "regret": 0.6485090851783752,
+        "agree": 0.1282051282051282
+      },
+      "seed831.pt": {
+        "regret": 0.2433607578277588,
+        "agree": 0.38461538461538464
+      },
+      "seed832.pt": {
+        "regret": 0.5851054787635803,
+        "agree": 0.2564102564102564
+      },
+      "seed833.pt": {
+        "regret": 0.4577351212501526,
+        "agree": 0.3333333333333333
+      },
+      "seed834.pt": {
+        "regret": 0.3230419456958771,
+        "agree": 0.38461538461538464
+      },
+      "mean of 4 road models": {
+        "regret": 0.36930614709854126,
+        "agree": 0.358974358974359
+      }
+    },
+    "kota-lava": {
+      "group": "student_train_tracks",
+      "frames": 56,
+      "straight": {
+        "regret": 1.223364233970642,
+        "agree": 0.05357142857142857
+      },
+      "seed831.pt": {
+        "regret": 0.2969164252281189,
+        "agree": 0.5714285714285714
+      },
+      "seed832.pt": {
+        "regret": 0.2773509621620178,
+        "agree": 0.5535714285714286
+      },
+      "seed833.pt": {
+        "regret": 0.3108024299144745,
+        "agree": 0.5892857142857143
+      },
+      "seed834.pt": {
+        "regret": 0.27522045373916626,
+        "agree": 0.5714285714285714
+      },
+      "mean of 4 road models": {
+        "regret": 0.32020172476768494,
+        "agree": 0.5357142857142857
+      }
+    },
+    "le-tour-de-l-antarctique": {
+      "group": "student_train_tracks",
+      "frames": 60,
+      "straight": {
+        "regret": 0.11704543977975845,
+        "agree": 0.6833333333333333
+      },
+      "seed831.pt": {
+        "regret": 0.10881974548101425,
+        "agree": 0.5666666666666667
+      },
+      "seed832.pt": {
+        "regret": 0.02947208844125271,
+        "agree": 0.7833333333333333
+      },
+      "seed833.pt": {
+        "regret": 0.04455575719475746,
+        "agree": 0.6833333333333333
+      },
+      "seed834.pt": {
+        "regret": 0.24976688623428345,
+        "agree": 0.16666666666666666
+      },
+      "mean of 4 road models": {
+        "regret": 0.091742604970932,
+        "agree": 0.5666666666666667
+      }
+    },
+    "ledneon-town": {
+      "group": "student_train_tracks",
+      "frames": 56,
+      "straight": {
+        "regret": 0.6239350438117981,
+        "agree": 0.14285714285714285
+      },
+      "seed831.pt": {
+        "regret": 0.12633122503757477,
+        "agree": 0.625
+      },
+      "seed832.pt": {
+        "regret": 0.14606307446956635,
+        "agree": 0.5357142857142857
+      },
+      "seed833.pt": {
+        "regret": 0.1064593642950058,
+        "agree": 0.6428571428571429
+      },
+      "seed834.pt": {
+        "regret": 0.16046778857707977,
+        "agree": 0.625
+      },
+      "mean of 4 road models": {
+        "regret": 0.10984693467617035,
+        "agree": 0.6071428571428571
+      }
+    },
+    "llsp02": {
+      "group": "student_train_tracks",
+      "frames": 60,
+      "straight": {
+        "regret": 0.8274077773094177,
+        "agree": 0.08333333333333333
+      },
+      "seed831.pt": {
+        "regret": 0.06860221922397614,
+        "agree": 0.8
+      },
+      "seed832.pt": {
+        "regret": 0.05648370832204819,
+        "agree": 0.8
+      },
+      "seed833.pt": {
+        "regret": 0.04951343312859535,
+        "agree": 0.8333333333333334
+      },
+      "seed834.pt": {
+        "regret": 0.01835266686975956,
+        "agree": 0.9166666666666666
+      },
+      "mean of 4 road models": {
+        "regret": 0.038292981684207916,
+        "agree": 0.8666666666666667
+      }
+    },
+    "maple-overpass": {
+      "group": "student_train_tracks",
+      "frames": 60,
+      "straight": {
+        "regret": 0.8036779165267944,
+        "agree": 0.016666666666666666
+      },
+      "seed831.pt": {
+        "regret": 0.1469651609659195,
+        "agree": 0.5
+      },
+      "seed832.pt": {
+        "regret": 0.16538453102111816,
+        "agree": 0.48333333333333334
+      },
+      "seed833.pt": {
+        "regret": 0.17399726808071136,
+        "agree": 0.48333333333333334
+      },
+      "seed834.pt": {
+        "regret": 0.08224263042211533,
+        "agree": 0.6833333333333333
+      },
+      "mean of 4 road models": {
+        "regret": 0.11959755420684814,
+        "agree": 0.5666666666666667
+      }
+    },
+    "marine-remains": {
+      "group": "student_train_tracks",
+      "frames": 55,
+      "straight": {
+        "regret": 0.43523675203323364,
+        "agree": 0.3090909090909091
+      },
+      "seed831.pt": {
+        "regret": 0.10766469687223434,
+        "agree": 0.6727272727272727
+      },
+      "seed832.pt": {
+        "regret": 0.12762700021266937,
+        "agree": 0.6363636363636364
+      },
+      "seed833.pt": {
+        "regret": 0.12052402645349503,
+        "agree": 0.5818181818181818
+      },
+      "seed834.pt": {
+        "regret": 0.15814590454101562,
+        "agree": 0.5454545454545454
+      },
+      "mean of 4 road models": {
+        "regret": 0.10979507863521576,
+        "agree": 0.6909090909090909
+      }
+    },
+    "mars-park": {
+      "group": "student_train_tracks",
+      "frames": 32,
+      "straight": {
+        "regret": 0.42647355794906616,
+        "agree": 0.5
+      },
+      "seed831.pt": {
+        "regret": 0.018977567553520203,
+        "agree": 0.84375
+      },
+      "seed832.pt": {
+        "regret": 0.03351522982120514,
+        "agree": 0.78125
+      },
+      "seed833.pt": {
+        "regret": 0.03578745573759079,
+        "agree": 0.75
+      },
+      "seed834.pt": {
+        "regret": 0.009080256335437298,
+        "agree": 0.875
+      },
+      "mean of 4 road models": {
+        "regret": 0.020341528579592705,
+        "agree": 0.8125
+      }
+    },
+    "migrants": {
+      "group": "student_train_tracks",
+      "frames": 60,
+      "straight": {
+        "regret": 0.12274394929409027,
+        "agree": 0.3
+      },
+      "seed831.pt": {
+        "regret": 0.07244051247835159,
+        "agree": 0.35
+      },
+      "seed832.pt": {
+        "regret": 0.07144635170698166,
+        "agree": 0.43333333333333335
+      },
+      "seed833.pt": {
+        "regret": 0.034077081829309464,
+        "agree": 0.6166666666666667
+      },
+      "seed834.pt": {
+        "regret": 0.0227596964687109,
+        "agree": 0.7166666666666667
+      },
+      "mean of 4 road models": {
+        "regret": 0.04290645569562912,
+        "agree": 0.55
+      }
+    },
+    "months": {
+      "group": "student_train_tracks",
+      "frames": 52,
+      "straight": {
+        "regret": 0.5365352034568787,
+        "agree": 0.3269230769230769
+      },
+      "seed831.pt": {
+        "regret": 0.07823164761066437,
+        "agree": 0.6346153846153846
+      },
+      "seed832.pt": {
+        "regret": 0.060597456991672516,
+        "agree": 0.6923076923076923
+      },
+      "seed833.pt": {
+        "regret": 0.11777971684932709,
+        "agree": 0.5384615384615384
+      },
+      "seed834.pt": {
+        "regret": 0.0699089840054512,
+        "agree": 0.6923076923076923
+      },
+      "mean of 4 road models": {
+        "regret": 0.051300108432769775,
+        "agree": 0.7115384615384616
+      }
+    },
+    "moria-s-race-home": {
+      "group": "student_train_tracks",
+      "frames": 34,
+      "straight": {
+        "regret": 0.08364715427160263,
+        "agree": 0.5588235294117647
+      },
+      "seed831.pt": {
+        "regret": 0.2555956542491913,
+        "agree": 0.20588235294117646
+      },
+      "seed832.pt": {
+        "regret": 0.10919370502233505,
+        "agree": 0.47058823529411764
+      },
+      "seed833.pt": {
+        "regret": 0.2116106003522873,
+        "agree": 0.35294117647058826
+      },
+      "seed834.pt": {
+        "regret": 0.04149381443858147,
+        "agree": 0.6470588235294118
+      },
+      "mean of 4 road models": {
+        "regret": 0.17378918826580048,
+        "agree": 0.3235294117647059
+      }
+    },
+    "mount-lago": {
+      "group": "student_train_tracks",
+      "frames": 60,
+      "straight": {
+        "regret": 0.24984057247638702,
+        "agree": 0.31666666666666665
+      },
+      "seed831.pt": {
+        "regret": 0.055502407252788544,
+        "agree": 0.65
+      },
+      "seed832.pt": {
+        "regret": 0.03272367641329765,
+        "agree": 0.6833333333333333
+      },
+      "seed833.pt": {
+        "regret": 0.042166486382484436,
+        "agree": 0.7666666666666667
+      },
+      "seed834.pt": {
+        "regret": 0.055039457976818085,
+        "agree": 0.65
+      },
+      "mean of 4 road models": {
+        "regret": 0.039977509528398514,
+        "agree": 0.7
+      }
+    },
+    "mystery-island_1": {
+      "group": "student_train_tracks",
+      "frames": 39,
+      "straight": {
+        "regret": 0.9373088479042053,
+        "agree": 0.2564102564102564
+      },
+      "seed831.pt": {
+        "regret": 0.04619511216878891,
+        "agree": 0.8974358974358975
+      },
+      "seed832.pt": {
+        "regret": 0.08153028041124344,
+        "agree": 0.8205128205128205
+      },
+      "seed833.pt": {
+        "regret": 0.20693539083003998,
+        "agree": 0.7692307692307693
+      },
+      "seed834.pt": {
+        "regret": 0.042956944555044174,
+        "agree": 0.8717948717948718
+      },
+      "mean of 4 road models": {
+        "regret": 0.049582384526729584,
+        "agree": 0.8974358974358975
+      }
+    },
+    "narrow-woods": {
+      "group": "student_train_tracks",
+      "frames": 60,
+      "straight": {
+        "regret": 0.6601104736328125,
+        "agree": 0.18333333333333332
+      },
+      "seed831.pt": {
+        "regret": 0.1490885466337204,
+        "agree": 0.65
+      },
+      "seed832.pt": {
+        "regret": 0.2057981789112091,
+        "agree": 0.5833333333333334
+      },
+      "seed833.pt": {
+        "regret": 0.26951074600219727,
+        "agree": 0.45
+      },
+      "seed834.pt": {
+        "regret": 0.22265900671482086,
+        "agree": 0.5333333333333333
+      },
+      "mean of 4 road models": {
+        "regret": 0.188563734292984,
+        "agree": 0.5333333333333333
+      }
+    },
+    "old-crescent-crossing": {
+      "group": "student_train_tracks",
+      "frames": 38,
+      "straight": {
+        "regret": 0.8817245364189148,
+        "agree": 0.2631578947368421
+      },
+      "seed831.pt": {
+        "regret": 0.06902909278869629,
+        "agree": 0.6842105263157895
+      },
+      "seed832.pt": {
+        "regret": 0.037788502871990204,
+        "agree": 0.6578947368421053
+      },
+      "seed833.pt": {
+        "regret": 0.05934624373912811,
+        "agree": 0.7105263157894737
+      },
+      "seed834.pt": {
+        "regret": 0.034690011292696,
+        "agree": 0.7105263157894737
+      },
+      "mean of 4 road models": {
+        "regret": 0.04418715834617615,
+        "agree": 0.631578947368421
+      }
+    },
+    "olivermath": {
+      "group": "student_train_tracks",
+      "frames": 49,
+      "straight": {
+        "regret": 0.9961468577384949,
+        "agree": 0.061224489795918366
+      },
+      "seed831.pt": {
+        "regret": 0.6010260581970215,
+        "agree": 0.46938775510204084
+      },
+      "seed832.pt": {
+        "regret": 0.7221287488937378,
+        "agree": 0.4897959183673469
+      },
+      "seed833.pt": {
+        "regret": 0.8979244828224182,
+        "agree": 0.3673469387755102
+      },
+      "seed834.pt": {
+        "regret": 0.5884031057357788,
+        "agree": 0.5102040816326531
+      },
+      "mean of 4 road models": {
+        "regret": 0.7029978632926941,
+        "agree": 0.4489795918367347
+      }
+    },
+    "origami-animosity": {
+      "group": "student_train_tracks",
+      "frames": 60,
+      "straight": {
+        "regret": 0.5711856484413147,
+        "agree": 0.23333333333333334
+      },
+      "seed831.pt": {
+        "regret": 0.15911836922168732,
+        "agree": 0.65
+      },
+      "seed832.pt": {
+        "regret": 0.09076156467199326,
+        "agree": 0.6333333333333333
+      },
+      "seed833.pt": {
+        "regret": 0.1014799252152443,
+        "agree": 0.7666666666666667
+      },
+      "seed834.pt": {
+        "regret": 0.11965005844831467,
+        "agree": 0.65
+      },
+      "mean of 4 road models": {
+        "regret": 0.09164728969335556,
+        "agree": 0.7166666666666667
+      }
+    },
+    "palm-mountain": {
+      "group": "student_train_tracks",
+      "frames": 56,
+      "straight": {
+        "regret": 0.8055206537246704,
+        "agree": 0.10714285714285714
+      },
+      "seed831.pt": {
+        "regret": 0.09182019531726837,
+        "agree": 0.7321428571428571
+      },
+      "seed832.pt": {
+        "regret": 0.06587455421686172,
+        "agree": 0.8214285714285714
+      },
+      "seed833.pt": {
+        "regret": 0.20569512248039246,
+        "agree": 0.5714285714285714
+      },
+      "seed834.pt": {
+        "regret": 0.06304766982793808,
+        "agree": 0.7142857142857143
+      },
+      "mean of 4 road models": {
+        "regret": 0.0790678933262825,
+        "agree": 0.7321428571428571
+      }
+    },
+    "parking-drift": {
+      "group": "student_train_tracks",
+      "frames": 57,
+      "straight": {
+        "regret": 0.7186566591262817,
+        "agree": 0.15789473684210525
+      },
+      "seed831.pt": {
+        "regret": 0.15289166569709778,
+        "agree": 0.5789473684210527
+      },
+      "seed832.pt": {
+        "regret": 0.16713042557239532,
+        "agree": 0.5263157894736842
+      },
+      "seed833.pt": {
+        "regret": 0.16817378997802734,
+        "agree": 0.45614035087719296
+      },
+      "seed834.pt": {
+        "regret": 0.19136153161525726,
+        "agree": 0.49122807017543857
+      },
+      "mean of 4 road models": {
+        "regret": 0.1354418694972992,
+        "agree": 0.5087719298245614
+      }
+    },
+    "pinabashi-park": {
+      "group": "student_train_tracks",
+      "frames": 60,
+      "straight": {
+        "regret": 0.3569941222667694,
+        "agree": 0.2
+      },
+      "seed831.pt": {
+        "regret": 0.16538473963737488,
+        "agree": 0.38333333333333336
+      },
+      "seed832.pt": {
+        "regret": 0.1976308673620224,
+        "agree": 0.31666666666666665
+      },
+      "seed833.pt": {
+        "regret": 0.17165128886699677,
+        "agree": 0.36666666666666664
+      },
+      "seed834.pt": {
+        "regret": 0.15879260003566742,
+        "agree": 0.3333333333333333
+      },
+      "mean of 4 road models": {
+        "regret": 0.17018166184425354,
+        "agree": 0.31666666666666665
+      }
+    },
+    "pipe-track-space-race": {
+      "group": "student_train_tracks",
+      "frames": 34,
+      "straight": {
+        "regret": 0.8671002388000488,
+        "agree": 0.20588235294117646
+      },
+      "seed831.pt": {
+        "regret": 0.2534022033214569,
+        "agree": 0.6176470588235294
+      },
+      "seed832.pt": {
+        "regret": 0.25511059165000916,
+        "agree": 0.5294117647058824
+      },
+      "seed833.pt": {
+        "regret": 0.3498013913631439,
+        "agree": 0.47058823529411764
+      },
+      "seed834.pt": {
+        "regret": 0.7028049230575562,
+        "agree": 0.38235294117647056
+      },
+      "mean of 4 road models": {
+        "regret": 0.3593669533729553,
+        "agree": 0.47058823529411764
+      }
+    },
+    "pyramid-clock": {
+      "group": "student_train_tracks",
+      "frames": 30,
+      "straight": {
+        "regret": 0.8762470483779907,
+        "agree": 0.2
+      },
+      "seed831.pt": {
+        "regret": 0.16568002104759216,
+        "agree": 0.6
+      },
+      "seed832.pt": {
+        "regret": 0.29563289880752563,
+        "agree": 0.5333333333333333
+      },
+      "seed833.pt": {
+        "regret": 0.42404353618621826,
+        "agree": 0.3333333333333333
+      },
+      "seed834.pt": {
+        "regret": 0.24175643920898438,
+        "agree": 0.5666666666666667
+      },
+      "mean of 4 road models": {
+        "regret": 0.24448400735855103,
+        "agree": 0.5
+      }
+    },
+    "quattreo": {
+      "group": "student_train_tracks",
+      "frames": 60,
+      "straight": {
+        "regret": 0.9945308566093445,
+        "agree": 0.08333333333333333
+      },
+      "seed831.pt": {
+        "regret": 0.024822255596518517,
+        "agree": 0.85
+      },
+      "seed832.pt": {
+        "regret": 0.0387413427233696,
+        "agree": 0.85
+      },
+      "seed833.pt": {
+        "regret": 0.1153026595711708,
+        "agree": 0.7666666666666667
+      },
+      "seed834.pt": {
+        "regret": 0.04807232320308685,
+        "agree": 0.85
+      },
+      "mean of 4 road models": {
+        "regret": 0.022689903154969215,
+        "agree": 0.8833333333333333
+      }
+    },
+    "racetrack-remake": {
+      "group": "student_train_tracks",
+      "frames": 60,
+      "straight": {
+        "regret": 0.3086957037448883,
+        "agree": 0.2833333333333333
+      },
+      "seed831.pt": {
+        "regret": 0.15267162024974823,
+        "agree": 0.3333333333333333
+      },
+      "seed832.pt": {
+        "regret": 0.17634327709674835,
+        "agree": 0.4666666666666667
+      },
+      "seed833.pt": {
+        "regret": 0.19823907315731049,
+        "agree": 0.4
+      },
+      "seed834.pt": {
+        "regret": 0.18106025457382202,
+        "agree": 0.4
+      },
+      "mean of 4 road models": {
+        "regret": 0.1839492917060852,
+        "agree": 0.36666666666666664
+      }
+    },
+    "red-bovine-ring": {
+      "group": "student_train_tracks",
+      "frames": 28,
+      "straight": {
+        "regret": 0.8543424606323242,
+        "agree": 0.10714285714285714
+      },
+      "seed831.pt": {
+        "regret": 0.34400513768196106,
+        "agree": 0.4642857142857143
+      },
+      "seed832.pt": {
+        "regret": 0.2403341382741928,
+        "agree": 0.5357142857142857
+      },
+      "seed833.pt": {
+        "regret": 0.25543472170829773,
+        "agree": 0.5714285714285714
+      },
+      "seed834.pt": {
+        "regret": 0.04855993390083313,
+        "agree": 0.7142857142857143
+      },
+      "mean of 4 road models": {
+        "regret": 0.20778147876262665,
+        "agree": 0.5714285714285714
+      }
+    },
+    "roadraces": {
+      "group": "student_train_tracks",
+      "frames": 60,
+      "straight": {
+        "regret": 1.1679075956344604,
+        "agree": 0.06666666666666667
+      },
+      "seed831.pt": {
+        "regret": 0.14164206385612488,
+        "agree": 0.7833333333333333
+      },
+      "seed832.pt": {
+        "regret": 0.04327201843261719,
+        "agree": 0.8833333333333333
+      },
+      "seed833.pt": {
+        "regret": 0.11683972179889679,
+        "agree": 0.85
+      },
+      "seed834.pt": {
+        "regret": 0.12026681751012802,
+        "agree": 0.8333333333333334
+      },
+      "mean of 4 road models": {
+        "regret": 0.06361445784568787,
+        "agree": 0.8666666666666667
+      }
+    },
+    "rt9-country-city": {
+      "group": "student_train_tracks",
+      "frames": 46,
+      "straight": {
+        "regret": 0.33822107315063477,
+        "agree": 0.391304347826087
+      },
+      "seed831.pt": {
+        "regret": 0.13675446808338165,
+        "agree": 0.5652173913043478
+      },
+      "seed832.pt": {
+        "regret": 0.048255473375320435,
+        "agree": 0.6956521739130435
+      },
+      "seed833.pt": {
+        "regret": 0.045449282974004745,
+        "agree": 0.6739130434782609
+      },
+      "seed834.pt": {
+        "regret": 0.12582504749298096,
+        "agree": 0.45652173913043476
+      },
+      "mean of 4 road models": {
+        "regret": 0.05521203204989433,
+        "agree": 0.6956521739130435
+      }
+    },
+    "rv-cardboard-castle": {
+      "group": "student_train_tracks",
+      "frames": 60,
+      "straight": {
+        "regret": 0.6217976212501526,
+        "agree": 0.31666666666666665
+      },
+      "seed831.pt": {
+        "regret": 0.03893730789422989,
+        "agree": 0.7333333333333333
+      },
+      "seed832.pt": {
+        "regret": 0.04103685915470123,
+        "agree": 0.7166666666666667
+      },
+      "seed833.pt": {
+        "regret": 0.024843791499733925,
+        "agree": 0.6833333333333333
+      },
+      "seed834.pt": {
+        "regret": 0.0734105333685875,
+        "agree": 0.6666666666666666
+      },
+      "mean of 4 road models": {
+        "regret": 0.02957552671432495,
+        "agree": 0.7666666666666667
+      }
+    },
+    "rv-game-room-1": {
+      "group": "student_train_tracks",
+      "frames": 30,
+      "straight": {
+        "regret": 0.5093505382537842,
+        "agree": 0.3
+      },
+      "seed831.pt": {
+        "regret": 0.08821678906679153,
+        "agree": 0.7333333333333333
+      },
+      "seed832.pt": {
+        "regret": 0.11590196937322617,
+        "agree": 0.7
+      },
+      "seed833.pt": {
+        "regret": 0.20386762917041779,
+        "agree": 0.7666666666666667
+      },
+      "seed834.pt": {
+        "regret": 0.05157071724534035,
+        "agree": 0.7333333333333333
+      },
+      "mean of 4 road models": {
+        "regret": 0.08431300520896912,
+        "agree": 0.7666666666666667
+      }
+    },
+    "sand-road-way": {
+      "group": "student_train_tracks",
+      "frames": 37,
+      "straight": {
+        "regret": 0.14512644708156586,
+        "agree": 0.5405405405405406
+      },
+      "seed831.pt": {
+        "regret": 0.05331573635339737,
+        "agree": 0.7027027027027027
+      },
+      "seed832.pt": {
+        "regret": 0.06843925267457962,
+        "agree": 0.6756756756756757
+      },
+      "seed833.pt": {
+        "regret": 0.06942546367645264,
+        "agree": 0.5945945945945946
+      },
+      "seed834.pt": {
+        "regret": 0.11531443148851395,
+        "agree": 0.5405405405405406
+      },
+      "mean of 4 road models": {
+        "regret": 0.011784198693931103,
+        "agree": 0.8648648648648649
+      }
+    },
+    "scary-trees": {
+      "group": "student_train_tracks",
+      "frames": 57,
+      "straight": {
+        "regret": 1.0302016735076904,
+        "agree": 0.19298245614035087
+      },
+      "seed831.pt": {
+        "regret": 0.0470087043941021,
+        "agree": 0.7017543859649122
+      },
+      "seed832.pt": {
+        "regret": 0.09411691129207611,
+        "agree": 0.6491228070175439
+      },
+      "seed833.pt": {
+        "regret": 0.13625267148017883,
+        "agree": 0.6491228070175439
+      },
+      "seed834.pt": {
+        "regret": 0.11880622059106827,
+        "agree": 0.6842105263157895
+      },
+      "mean of 4 road models": {
+        "regret": 0.083677738904953,
+        "agree": 0.6842105263157895
+      }
+    },
+    "sea-race": {
+      "group": "student_train_tracks",
+      "frames": 58,
+      "straight": {
+        "regret": 0.7958574891090393,
+        "agree": 0.15517241379310345
+      },
+      "seed831.pt": {
+        "regret": 0.09330114722251892,
+        "agree": 0.6896551724137931
+      },
+      "seed832.pt": {
+        "regret": 0.06557362526655197,
+        "agree": 0.7241379310344828
+      },
+      "seed833.pt": {
+        "regret": 0.17807424068450928,
+        "agree": 0.6551724137931034
+      },
+      "seed834.pt": {
+        "regret": 0.11110939830541611,
+        "agree": 0.6724137931034483
+      },
+      "mean of 4 road models": {
+        "regret": 0.10487391799688339,
+        "agree": 0.6724137931034483
+      }
+    },
+    "sector-5---mini": {
+      "group": "student_train_tracks",
+      "frames": 36,
+      "straight": {
+        "regret": 0.9544102549552917,
+        "agree": 0.16666666666666666
+      },
+      "seed831.pt": {
+        "regret": 0.850675106048584,
+        "agree": 0.3888888888888889
+      },
+      "seed832.pt": {
+        "regret": 0.8614600300788879,
+        "agree": 0.3055555555555556
+      },
+      "seed833.pt": {
+        "regret": 0.7895479798316956,
+        "agree": 0.3611111111111111
+      },
+      "seed834.pt": {
+        "regret": 0.9825891852378845,
+        "agree": 0.19444444444444445
+      },
+      "mean of 4 road models": {
+        "regret": 0.8096924424171448,
+        "agree": 0.3333333333333333
+      }
+    },
+    "sooth-cavern": {
+      "group": "student_train_tracks",
+      "frames": 39,
+      "straight": {
+        "regret": 0.41820061206817627,
+        "agree": 0.3076923076923077
+      },
+      "seed831.pt": {
+        "regret": 0.21998389065265656,
+        "agree": 0.38461538461538464
+      },
+      "seed832.pt": {
+        "regret": 0.19942794740200043,
+        "agree": 0.4358974358974359
+      },
+      "seed833.pt": {
+        "regret": 0.23918582499027252,
+        "agree": 0.3333333333333333
+      },
+      "seed834.pt": {
+        "regret": 0.22098582983016968,
+        "agree": 0.358974358974359
+      },
+      "mean of 4 road models": {
+        "regret": 0.17438839375972748,
+        "agree": 0.4358974358974359
+      }
+    },
+    "sweet-mountain": {
+      "group": "student_train_tracks",
+      "frames": 56,
+      "straight": {
+        "regret": 1.0465048551559448,
+        "agree": 0.07142857142857142
+      },
+      "seed831.pt": {
+        "regret": 0.002421081066131592,
+        "agree": 0.9642857142857143
+      },
+      "seed832.pt": {
+        "regret": 0.013243845663964748,
+        "agree": 0.9464285714285714
+      },
+      "seed833.pt": {
+        "regret": 0.0031602850649505854,
+        "agree": 0.9464285714285714
+      },
+      "seed834.pt": {
+        "regret": 0.01844901219010353,
+        "agree": 0.9285714285714286
+      },
+      "mean of 4 road models": {
+        "regret": 0.002421081066131592,
+        "agree": 0.9642857142857143
+      }
+    },
+    "twisted-library-3": {
+      "group": "student_train_tracks",
+      "frames": 31,
+      "straight": {
+        "regret": 0.4957221448421478,
+        "agree": 0.16129032258064516
+      },
+      "seed831.pt": {
+        "regret": 0.25205016136169434,
+        "agree": 0.41935483870967744
+      },
+      "seed832.pt": {
+        "regret": 0.2507098615169525,
+        "agree": 0.41935483870967744
+      },
+      "seed833.pt": {
+        "regret": 0.3013397455215454,
+        "agree": 0.3870967741935484
+      },
+      "seed834.pt": {
+        "regret": 0.18056254088878632,
+        "agree": 0.4838709677419355
+      },
+      "mean of 4 road models": {
+        "regret": 0.2272411733865738,
+        "agree": 0.41935483870967744
+      }
+    },
+    "usc31": {
+      "group": "student_train_tracks",
+      "frames": 59,
+      "straight": {
+        "regret": 0.5534959435462952,
+        "agree": 0.13559322033898305
+      },
+      "seed831.pt": {
+        "regret": 0.14147692918777466,
+        "agree": 0.6610169491525424
+      },
+      "seed832.pt": {
+        "regret": 0.32770851254463196,
+        "agree": 0.4915254237288136
+      },
+      "seed833.pt": {
+        "regret": 0.3149341642856598,
+        "agree": 0.559322033898305
+      },
+      "seed834.pt": {
+        "regret": 0.20980802178382874,
+        "agree": 0.5932203389830508
+      },
+      "mean of 4 road models": {
+        "regret": 0.1875612884759903,
+        "agree": 0.6271186440677966
+      }
+    },
+    "volcan-island": {
+      "group": "student_train_tracks",
+      "frames": 42,
+      "straight": {
+        "regret": 1.128783941268921,
+        "agree": 0.023809523809523808
+      },
+      "seed831.pt": {
+        "regret": 0.20409977436065674,
+        "agree": 0.5714285714285714
+      },
+      "seed832.pt": {
+        "regret": 0.02283480577170849,
+        "agree": 0.8571428571428571
+      },
+      "seed833.pt": {
+        "regret": 0.059183597564697266,
+        "agree": 0.8095238095238095
+      },
+      "seed834.pt": {
+        "regret": 0.15480059385299683,
+        "agree": 0.7857142857142857
+      },
+      "mean of 4 road models": {
+        "regret": 0.026369651779532433,
+        "agree": 0.8571428571428571
+      }
+    },
+    "wet-pipes": {
+      "group": "student_train_tracks",
+      "frames": 43,
+      "straight": {
+        "regret": 0.9333040118217468,
+        "agree": 0.23255813953488372
+      },
+      "seed831.pt": {
+        "regret": 0.2883991599082947,
+        "agree": 0.5348837209302325
+      },
+      "seed832.pt": {
+        "regret": 0.27624645829200745,
+        "agree": 0.6046511627906976
+      },
+      "seed833.pt": {
+        "regret": 0.39319220185279846,
+        "agree": 0.5581395348837209
+      },
+      "seed834.pt": {
+        "regret": 0.5427718758583069,
+        "agree": 0.3488372093023256
+      },
+      "mean of 4 road models": {
+        "regret": 0.3641938865184784,
+        "agree": 0.5581395348837209
+      }
+    },
+    "what-a-great-game": {
+      "group": "student_train_tracks",
+      "frames": 39,
+      "straight": {
+        "regret": 0.3867899477481842,
+        "agree": 0.23076923076923078
+      },
+      "seed831.pt": {
+        "regret": 0.16064833104610443,
+        "agree": 0.358974358974359
+      },
+      "seed832.pt": {
+        "regret": 0.16022488474845886,
+        "agree": 0.46153846153846156
+      },
+      "seed833.pt": {
+        "regret": 0.43670225143432617,
+        "agree": 0.2564102564102564
+      },
+      "seed834.pt": {
+        "regret": 0.13340020179748535,
+        "agree": 0.6153846153846154
+      },
+      "mean of 4 road models": {
+        "regret": 0.14657558500766754,
+        "agree": 0.46153846153846156
+      }
+    },
+    "whip-cliff": {
+      "group": "student_train_tracks",
+      "frames": 56,
+      "straight": {
+        "regret": 0.21271376311779022,
+        "agree": 0.05357142857142857
+      },
+      "seed831.pt": {
+        "regret": 0.031978998333215714,
+        "agree": 0.7857142857142857
+      },
+      "seed832.pt": {
+        "regret": 0.04220636561512947,
+        "agree": 0.7857142857142857
+      },
+      "seed833.pt": {
+        "regret": 0.04106033220887184,
+        "agree": 0.6964285714285714
+      },
+      "seed834.pt": {
+        "regret": 0.048086993396282196,
+        "agree": 0.8392857142857143
+      },
+      "mean of 4 road models": {
+        "regret": 0.02315511368215084,
+        "agree": 0.8214285714285714
+      }
+    },
+    "wide-view-mugello": {
+      "group": "student_train_tracks",
+      "frames": 54,
+      "straight": {
+        "regret": 0.9024829268455505,
+        "agree": 0.05555555555555555
+      },
+      "seed831.pt": {
+        "regret": 0.2077731341123581,
+        "agree": 0.6666666666666666
+      },
+      "seed832.pt": {
+        "regret": 0.21138957142829895,
+        "agree": 0.6666666666666666
+      },
+      "seed833.pt": {
+        "regret": 0.275367796421051,
+        "agree": 0.5925925925925926
+      },
+      "seed834.pt": {
+        "regret": 0.11428910493850708,
+        "agree": 0.7962962962962963
+      },
+      "mean of 4 road models": {
+        "regret": 0.14906568825244904,
+        "agree": 0.7407407407407407
+      }
+    }
+  }
+}
