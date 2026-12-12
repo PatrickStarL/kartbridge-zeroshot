@@ -12,13 +12,13 @@
 
 Pixel-based reinforcement learning can overfit to its training tracks. A Beyond The Rainbow (BTR) agent trained on 253 SuperTuxKart (STK) tracks finishes 37% of the starts on 30 unseen STK tracks. The same algorithm trained on the true road state finishes 99%. Frozen, and following the route of the game's computer-controlled karts, that driver also finishes 71% of the starts in Mario Kart Wii (MKW) without any MKW training. Control transfers between the games; reading the road from pixels is the hard part.
 
-KartBridge therefore separates perception from steering through a shared road state: five centre-line points ahead of the kart and its speed. A small head on frozen DINOv2 features reads the road from the last four frames, a speed estimator reads the speed, and the frozen driver steers from that reading. Trained only in STK, KartBridge finishes 73% of the unseen STK starts and 23% of the MKW starts, against 5% for BTR† and 9% for a planner written for MKW.
+KartBridge therefore separates perception from steering through a shared road state: five centre-line points ahead of the kart and its speed. A small head on frozen DINOv2 features reads the road from the last four frames, a speed estimator reads the speed, and the frozen driver steers from that reading. Trained only in STK, KartBridge finishes 73% of the unseen STK starts and 23% of the MKW starts, against 5% for BTR and 9% for a planner written for MKW.
 
-Road readers that score alike on unseen STK tracks (73–76%) differ widely in MKW (3–28%†). Performance in the source simulator alone did not tell which reader would transfer.
+Road readers that score alike on unseen STK tracks (73–76%) differ widely in MKW (3–28%). Performance in the source simulator alone did not tell which reader would transfer.
 
 ![Held-out STK tracks did not separate road readers that differ in Mario Kart Wii](docs/media/transfer.png)
 
-*Starts finished on the unseen STK tracks against starts finished in Mario Kart Wii. Training the reader with 3 of the 6 frame sources and 2 of the 5 augmentations finishes 3 points more STK starts [−2, +9] and 19 points fewer MKW starts [−32, −8]†.*
+*Starts finished on the unseen STK tracks against starts finished in Mario Kart Wii. Training the reader with 3 of the 6 frame sources and 2 of the 5 augmentations finishes 3 points more STK starts [−2, +9] and 19 points fewer MKW starts [−32, −8].*
 
 ## Method
 
@@ -36,16 +36,16 @@ Starts finished (%) with 95% intervals from resampling tracks; progress is the m
 
 | Kind | Method | STK finished | STK progress | MKW finished | MKW progress |
 |---|---|---|---|---|---|
-| Reference | Driving straight | 6 [0, 15]† | 24† | 0 | 14 |
-| Reference | Random steering | 5 [1, 11]† | 21† | 0 | 12 |
+| Reference | Driving straight | 6 [0, 15] | 24 | 0 | 14 |
+| Reference | Random steering | 5 [1, 11] | 21 | 0 | 12 |
 | A* search | Minimap planner (reads MKW's minimap) | – | – | 9 [3, 18] | 27 |
-| Pixel RL | BTR | 37 [24, 51] | 60 | 5 [0, 13]† | 16† |
+| Pixel RL | BTR | 37 [24, 51] | 60 | 5 [0, 13] | 16 |
 | Pixel RL | BTR + auxiliary loss | 53 [38, 67] | 75 | 7 [1, 15] | 28 |
-| Imitation | Action student | 46 [30, 62] | 65 | 1 [0, 3]† | 17† |
+| Imitation | Action student | 46 [30, 62] | 65 | 1 [0, 3] | 17 |
 | Privileged | Oracle driver (true road) | 99 [98, 100] | 100 | 71 [56, 85] | 83 |
 | **Ours** | **KartBridge** | **73 [59, 86]** | **86** | **23 [12, 35]** | **49** |
 
-- On the unseen STK tracks KartBridge finishes 36 points more starts than BTR [+21, +51] ([main_method](experiments/main_method/README.md)). In MKW it leads BTR by 18 points [+9, +28]† and the minimap planner by 13 [+2, +26].
+- On the unseen STK tracks KartBridge finishes 36 points more starts than BTR [+21, +51] ([main_method](experiments/main_method/README.md)). In MKW it leads BTR by 18 points [+9, +28] and the minimap planner by 13 [+2, +26].
 - On the two final STK test tracks, scored once, it finishes 60% of the starts (24 of 40).
 - In three-lap MKW races it finishes 6 of the 32 tracks, one of them after the game's own rescue, at a median of 1.34 times the computer-controlled karts' median time on those six.
 
@@ -53,11 +53,11 @@ Starts finished (%) with 95% intervals from resampling tracks; progress is the m
 
 *One Mario Kart Wii start on Peach Beach, four policies. Top left: an earlier version of KartBridge, trained on 113 more tracks ([experiments/road_reader_variants](experiments/road_reader_variants/README.md)), finishes the lap in 46 s. Top right: pixel BTR trained on 3 tracks. Bottom left: pixel BTR trained on 253 tracks. Bottom right: the minimap planner. A panel fades once its policy fails.*
 
-- Of the 124 MKW starts KartBridge fails, the oracle driver passes the failure point in 118. Its reading 30 m ahead is off by 4.5 m on average on unseen STK tracks and by 6.9 m in MKW.†
+- Of the 124 MKW starts KartBridge fails, the oracle driver passes the failure point in 118. Its reading 30 m ahead is off by 4.5 m on average on unseen STK tracks and by 6.9 m in MKW.
 
 ![Failures in Mario Kart Wii by kind of road](docs/media/failures.png)
 
-*Failures per five laps' length of each kind of road in Mario Kart Wii, with 95% intervals. On single roads, 84% of the distance KartBridge drives, it fails about a quarter as often as BTR. At forks even the oracle driver fails often.†*
+*Failures per five laps' length of each kind of road in Mario Kart Wii, with 95% intervals. On single roads, 84% of the distance KartBridge drives, it fails about a quarter as often as BTR. At forks even the oracle driver fails often.*
 
 | Fork: takes the wrong street and turns round | Wide plaza: loses the road | No barrier: falls off the edge |
 |---|---|---|
@@ -65,7 +65,7 @@ Starts finished (%) with 95% intervals from resampling tracks; progress is the m
 
 *An earlier version of KartBridge failing in Mario Kart Wii.*
 
-† The per-start results behind these numbers are not in this repository. Every other number is recomputed from the saved results in [experiments/](experiments/README.md), where each study gives what it rests on and what limits it. The BTR row is BTR's original learner trained under the benchmark's rules on the dataset release v2 ([mask_readers_v2](experiments/mask_readers_v2/README.md)); BTR + auxiliary loss is pixel BTR with a road head on 253 tracks ([baselines](experiments/baselines/README.md)).
+Most numbers here are recomputed from the saved results in [experiments/](experiments/README.md), where each study gives what it rests on and what limits it. The per-start results are not kept for the reference rows on STK, BTR and the action student in MKW, the reader with 3 sources and 2 augmentations in MKW, and the failure analysis. The BTR row is BTR's original learner trained under the benchmark's rules on the dataset release v2 ([mask_readers_v2](experiments/mask_readers_v2/README.md)); BTR + auxiliary loss is pixel BTR with a road head on 253 tracks ([baselines](experiments/baselines/README.md)).
 
 ## Repository
 
