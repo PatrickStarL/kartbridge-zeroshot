@@ -2,33 +2,13 @@
 
 What has been measured, under the contract's measures ([CONTRACT.md](CONTRACT.md) section 4). Each line says whether the method is in the contract or a reference, what its number rests on, and the record that holds the study.
 
-The contract's main method was trained and evaluated on this branch (record [qilin-contract-main-method](records/qilin-contract-main-method.md)). Every other method was trained and evaluated on the exploration branch `qilin/algo-generalization`, before this one existed; its numbers are recomputed from the saved per-track reports with this branch's `stk_algo.eval.report`. The reports are in `results/` (section 5).
+The contract's main method was trained and evaluated on this branch (record [qilin-contract-main-method](records/qilin-contract-main-method.md)). Every other method was trained and evaluated on the exploration branch `qilin/algo-generalization` (in the team's archive, which is not public; its records are cited by number, as 4.21), before this one existed; its numbers are recomputed from the saved per-track reports with this branch's `stk_algo.eval.report`. The reports are in `results/` (section 5).
 
-## 1. What is training, and what is not trained yet
+## 1. What was trained under the contract
 
-Under the contract, only the main method and its kinds ablation have been trained and evaluated so far (sections 2 to 4). The commands are in [USAGE.md](USAGE.md) sections 4 to 6.
+Under the contract, the main method and its kinds ablation were trained and evaluated (sections 2 to 4). The commands are in [USAGE.md](USAGE.md) sections 4 to 6.
 
-**Done** on the cloud machine ([RUN_LOG.md](RUN_LOG.md)): the main method (`configs/road_contract.yaml`, [METHODS.md](METHODS.md); `runs/queue/contract_main.sh`), four seeds, the 30 unseen tracks with both off-road rules, the test tracks once and the offline regret, with Mario Kart Wii on the development machine (record [qilin-contract-main-method](records/qilin-contract-main-method.md)); the kinds ablation (`configs/road_ablation_kinds.yaml`), two seeds, main score only, against the main method's seeds 831 and 832 (`runs/queue/contract_ablations.sh`; record [qilin-contract-ablation-kinds](records/qilin-contract-ablation-kinds.md)). Their road models, reports and logs: the team's Drive folder `kartbridge_dataset_v1/contract_runs`.
-
-**Handed to the team, in this order.** Each keeps the contract exactly: the 253 tracks, the release v1 where it reads frames, the declared augmentations, the dataset's karts, delays and opponents, two seeds, the same scoring.
-
-| Order | Task | Config and command | Seeds | Cost | Compare with |
-|---|---|---|---|---|---|
-| 1 | Original BTR under the contract: BTR's learner with no road head; end-to-end baseline | `bash tools/run/night_run.sh btr_rgb_contract_original <seed> runs/rl/contract_original_seed<seed>`; needs the add-on tracks | 831, 832 | about 17 hours a seed on a T4, 3M decisions | the main method's seeds 831 and 832, in both games |
-| 2 | Pixel BTR under the contract: row 1 with the road head and the local value target | `bash tools/run/night_run.sh btr_rgb_contract <seed> runs/rl/contract_seed<seed>` | 831, 832 | as row 1 | as row 1 |
-| 3 | Road models with mirror and colour mix only, the ablation of the augmentations | `configs/road_ablation_augment.yaml`, as the main method's road models | 831, 832 | about 10.5 hours a seed on a T4, two side by side | the main method's seeds 831 and 832 from the Drive folder |
-| 4 | Road models with BTR's trunk trained from scratch instead of the frozen DINOv2, the ablation of the encoder | `configs/road_ablation_encoder.yaml`, as the main method's road models | 831, 832 | not timed; 16 epochs at the frames' own size | the main method's seeds 831 and 832 from the Drive folder |
-| 5 | The 2 s rule of the kinds ablation | its road models from the Drive folder, `stk_algo.eval.unseen --offroad-seconds beside` | 831, 832 | two to three hours | the main method's 2 s rule |
-
-**Not trained yet, and not handed out:**
-
-| Task | Config | Seeds | Cost | Needs |
-|---|---|---|---|---|
-| The student under the contract | `configs/distill_student.yaml` | 831, 832 | not timed; the first student ran 856k decisions | nothing |
-| The offline testbed on the contract's logs, three settings | `configs/offline_global.yaml`, `offline_local.yaml`, `offline_local_contract.yaml` | 831 to 833 | about 15 minutes a run | the kind `rule` |
-| The baseline and the DINOv2 road models on three kinds, again on this collection | `configs/road_baseline.yaml`, `configs/road_dinov2_three_kinds.yaml` | 831, 832 each | about an hour and 8 hours a seed, estimates | only to compare them on one collection |
-
-Each closed loop is the 30 unseen tracks with both off-road rules (two to three hours); test tracks are scored once, when a method is frozen. A two-seed ablation is compared with the main method's seeds 831 and 832; a final candidate gets 833 and 834 (CONTRACT.md 4.3).
+**Done** on the cloud machine ([RUN_LOG.md](RUN_LOG.md)): the main method (`configs/road_contract.yaml`, [METHODS.md](METHODS.md); `runs/queue/contract_main.sh`), four seeds, the 30 unseen tracks with both off-road rules, the test tracks once and the offline regret, with Mario Kart Wii on the development machine (record [qilin-contract-main-method](records/qilin-contract-main-method.md)); the kinds ablation (`configs/road_ablation_kinds.yaml`), two seeds, main score only, against the main method's seeds 831 and 832 (`runs/queue/contract_ablations.sh`; record [qilin-contract-ablation-kinds](records/qilin-contract-ablation-kinds.md)). Their road models, reports and logs are available from the authors on request.
 
 ## 2. STK: the 30 unseen tracks
 
@@ -37,13 +17,13 @@ One evaluation each, main score (leaving the road does not end a start), 600 sta
 | Method | Contract | Completed starts | Mean progress (laps) | Against the baseline: starts | Against the baseline: progress | Record |
 |---|---|---|---|---|---|---|
 | **The contract's main method**: four frozen-DINOv2 road models, six kinds, five augmentations | **in** | 438 [351, 517] | 0.859 [0.770, 0.936] | +11 [-69, +92] | +0.018 [-0.066, +0.097] | [main](records/qilin-contract-main-method.md) |
-| Teacher on the true road (privileged, the upper bound of control) | in | 596 [589, 600] | 0.996 [0.985, 1.001] | +169 [+95, +252] | +0.155 [+0.078, +0.245] | [4.19] |
-| Baseline: four road models from scratch, three kinds | in, an ablation | 427 [341, 503] | 0.840 [0.747, 0.920] | | | [4.21], [4.24] |
-| Four frozen-DINOv2 road models, three kinds | in, an ablation | 456 [373, 530] | 0.864 [0.771, 0.944] | +29 [-45, +106] | +0.024 [-0.049, +0.097] | [4.21] |
-| Record 4.29's four (113 extra tracks) | reference | 428 [339, 508] | 0.837 [0.740, 0.921] | +1 [-72, +71] | -0.004 [-0.084, +0.069] | [4.29] |
-| The final four (113 extra tracks, 280x150) | reference | 436 [349, 514] | 0.843 [0.747, 0.926] | +9 [-66, +85] | +0.003 [-0.076, +0.081] | [4.34] |
-| Pixel BTR on 253 tracks, 3M decisions | reference | 315 [226, 403] | 0.748 [0.653, 0.839] | -112 [-186, -39] | -0.092 [-0.168, -0.015] | [4.21] |
-| The first student, 856k decisions | reference | 275 [182, 374] | 0.654 [0.541, 0.769] | -152 [-255, -47] | -0.187 [-0.309, -0.066] | [4.19], [4.21] |
+| Teacher on the true road (privileged, the upper bound of control) | in | 596 [589, 600] | 0.996 [0.985, 1.001] | +169 [+95, +252] | +0.155 [+0.078, +0.245] | 4.19 |
+| Baseline: four road models from scratch, three kinds | in, an ablation | 427 [341, 503] | 0.840 [0.747, 0.920] | | | 4.21, 4.24 |
+| Four frozen-DINOv2 road models, three kinds | in, an ablation | 456 [373, 530] | 0.864 [0.771, 0.944] | +29 [-45, +106] | +0.024 [-0.049, +0.097] | 4.21 |
+| Record 4.29's four (113 extra tracks) | reference | 428 [339, 508] | 0.837 [0.740, 0.921] | +1 [-72, +71] | -0.004 [-0.084, +0.069] | 4.29 |
+| The final four (113 extra tracks, 280x150) | reference | 436 [349, 514] | 0.843 [0.747, 0.926] | +9 [-66, +85] | +0.003 [-0.076, +0.081] | 4.34 |
+| Pixel BTR on 253 tracks, 3M decisions | reference | 315 [226, 403] | 0.748 [0.653, 0.839] | -112 [-186, -39] | -0.092 [-0.168, -0.015] | 4.21 |
+| The first student, 856k decisions | reference | 275 [182, 374] | 0.654 [0.541, 0.769] | -152 [-255, -47] | -0.187 [-0.309, -0.066] | 4.19, 4.21 |
 
 How to read it:
 
@@ -57,7 +37,7 @@ The kinds ablation (two seeds) completes 430 of 600 [334, 520]; minus the main m
 
 ## 3. STK: the final test tracks
 
-Scored once, after each method was frozen: the final four and the baseline on the exploration branch (record [4.34]), the contract's main method on 2026-11-30. Twenty starts a track, the `test` panel.
+Scored once, after each method was frozen: the final four and the baseline on the exploration branch (record 4.34), the contract's main method on 2026-11-30. Twenty starts a track, the `test` panel.
 
 | Method | cornfield_crossing | snowmountain |
 |---|---|---|
@@ -121,9 +101,3 @@ New studies on this branch are written as records in [records/](records/README.m
 | [qilin-contract-main-method](records/qilin-contract-main-method.md) | The contract's main method on the 30 unseen tracks, the test tracks and Mario Kart Wii: no difference from the baseline or the final four that the intervals resolve; 21 to 25 more Mario Kart Wii starts finish a lap than with the minimap planner or pixel BTR |
 | [qilin-contract-ablation-kinds](records/qilin-contract-ablation-kinds.md) | The main method on the baseline's three kinds, two seeds: no difference from the main method that the intervals resolve |
 | [qingyang-track-erasure-offline](records/qingyang-track-erasure-offline.md) | Track erasure, offline, 3 seeds: no arm agrees with the rule more than its control (-0.9 to -8.0 points) |
-
-[4.19]: https://github.com/PatrickStarL/kartBridge/blob/qilin/algo-generalization/docs/records/4.19-teacher-student.md
-[4.21]: https://github.com/PatrickStarL/kartBridge/blob/qilin/algo-generalization/docs/records/4.21-offline-regret.md
-[4.24]: https://github.com/PatrickStarL/kartBridge/blob/qilin/algo-generalization/docs/records/4.24-dynamics-and-game-factors.md
-[4.29]: https://github.com/PatrickStarL/kartBridge/blob/qilin/algo-generalization/docs/records/4.29-varied-recipe.md
-[4.34]: https://github.com/PatrickStarL/kartBridge/blob/qilin/algo-generalization/docs/records/4.34-final-road-models.md

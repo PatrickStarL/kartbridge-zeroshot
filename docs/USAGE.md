@@ -81,10 +81,9 @@ What to expect from the last two commands: the baseline pipeline completes about
 
 ## 4. The contract's dataset
 
-Train on the released collection, v1 (CONTRACT.md section 3.1): six archives, about 14.5 GB, in the Google Drive folder `kartbridge_dataset_v1` that the framework's owner shares with the team. Download the six files into one folder, then check and unpack them. Unpacking needs the `zstd` command (`sudo apt install zstd`) and about 22 GB. For v2, the kinds with masks: `--release v2`, checked without `--without-masks`.
+Train on the released collection, v1 (CONTRACT.md section 3.1): six archives, about 14.5 GB. It is not public; it is available from the authors on request. Put the six files into one folder, then check and unpack them. Unpacking needs the `zstd` command (`sudo apt install zstd`) and about 22 GB. For v2, the kinds with masks: `--release v2`, checked without `--without-masks`.
 
 ```bash
-rclone copy --drive-shared-with-me gdrive:kartbridge_dataset_v1 ~/kartbridge_dataset_v1 --progress
 uv run python tools/setup/unpack_dataset.py --archives ~/kartbridge_dataset_v1          # checks size and SHA-256 first
 for kind in rule own scatter karts traffic own_traffic; do
   uv run python -m stk_algo.data.check --kind $kind --without-masks --output runs/data/contract/$kind.check.json
@@ -134,10 +133,9 @@ uv run python -m stk_algo.eval.report --base contract --runs contract=runs/eval/
 
 About two to three hours for a pipeline of scratch-trained road models on a T4, more with DINOv2 road models; a pixel policy is faster. A track that crashes the simulator is listed in the folder's `failed.txt`; run the command again to retry it. The report refuses a folder that lacks a track. Once a method is frozen, score it once on the final test tracks with `--split test`.
 
-To compare with the contract's main method without training it, copy its runs from the Drive folder `kartbridge_dataset_v1/contract_runs` into `runs/`: four road models (`road_models/contract/`, 90 MB each), the evaluations (`eval/contract_2seeds` is seeds 831 and 832, the base of a two-seed ablation) and the offline regret.
+To compare with the contract's main method without training it, copy its runs into `runs/` (available from the authors on request): four road models (`road_models/contract/`, 90 MB each), the evaluations (`eval/contract_2seeds` is seeds 831 and 832, the base of a two-seed ablation) and the offline regret.
 
 ```bash
-for part in road_models eval studies; do rclone copy --drive-shared-with-me gdrive:kartbridge_dataset_v1/contract_runs/$part runs/$part --progress; done
 uv run python -m stk_algo.eval.report --base contract_2seeds --runs contract_2seeds=runs/eval/contract_2seeds pixel_seed831=runs/eval/pixel_contract_seed831
 ```
 
