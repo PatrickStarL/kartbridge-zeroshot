@@ -12,4 +12,4 @@ A record says:
 
 A record is frozen once written. When a later study overturns it, add one line at its top that names the new record.
 
-The 39 records of the exploration that led to this branch are on `qilin/algo-generalization`, under `docs/records/`. They are cited here by number, as "record 4.21".
+The 39 records of the exploration that led to this branch are on `qilin/algo-generalization`, under `docs/records/`, in the team's archive, which is not public. They are cited here by number, as "record 4.21".

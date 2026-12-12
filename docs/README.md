@@ -14,7 +14,7 @@ These documents describe the shared framework of KartBridge (`stk_algo`): one co
 
 If you have ten minutes, read CONTRACT.md sections 1 to 4 and RESULTS.md section 2. To run something, start at USAGE.md section 3.
 
-The exploration that led here is on the branch `qilin/algo-generalization`: 39 records, a run log, the reasoning and the literature behind the choices, and code for every idea that was tried. This branch keeps the code the methods of METHODS.md need, and states the current rules; it does not repeat the history.
+The exploration that led here is on the branch `qilin/algo-generalization` of the team's archive, which is not public: 39 records, a run log, the reasoning and the literature behind the choices, and code for every idea that was tried. This repository keeps the code the methods of METHODS.md need, and states the current rules; it does not repeat the history.
 
 ## How the documents are written
 

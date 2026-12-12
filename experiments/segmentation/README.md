@@ -58,6 +58,8 @@ does not end a start):
 
 ## Running it
 
+The branch `ding` and its tag are in the team's archive, which is not public. With access to the archive:
+
 ```bash
 git clone https://github.com/PatrickStarL/kartBridge && cd kartBridge
 git checkout archive/2026-11-30-ding-1981268     # or: git checkout origin/ding
