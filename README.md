@@ -104,7 +104,7 @@ docs/                setup, the benchmark, Mario Kart Wii, and this page's figur
 uv sync --locked && uv run python tools/setup/fetch_assets.py && uv run pytest
 ```
 
-It needs Linux on x86-64, Python 3.12 and `uv`; PyTorch is pinned to its CUDA 12.8 build. `pyproject.toml` and `uv.lock` pin the environment; the SegFormer segmenters and Depth Anything V2 also need the extra `transformers` (`uv sync --locked --extra transformers`). DINOv2's weights are not in `checkpoints/`: `torch.hub` downloads them on first use. `experiments/wiirl_btr_road_mask/` is a separate project with its own environment.
+It needs Linux on x86-64, Python 3.12 and `uv`; PyTorch is pinned to its CUDA 12.8 build. `pyproject.toml` and `uv.lock` pin the environment; the SegFormer segmenters and Depth Anything V2 also need the extra `transformers` (`uv sync --locked --extra transformers`). Collecting frames with masks needs pystk2 rebuilt with a camera patch (`tools/setup/build_pystk2_camera.sh`). DINOv2's weights are not in `checkpoints/`: `torch.hub` downloads them on first use. `experiments/wiirl_btr_road_mask/` is a separate project with its own environment.
 
 ## Reproducing the results
 

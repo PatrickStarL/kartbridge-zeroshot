@@ -29,7 +29,7 @@ uv run python tools/setup/physics_variants.py  # runs/data/physics/: the add-on 
 
 ## 3. A quick check on two tracks
 
-About half an hour on a 6 GB laptop GPU, two thirds of it the two closed loops at the end. It runs every entry point once: the collections, training and offline scores on lighthouse and usc70, the closed loop on lighthouse and on the three tracks of `btr_original`. None of it is a result. The kind `own_traffic` downloads DINOv2 through `torch.hub` on first use, into the torch cache (`~/.cache/torch`, or `$TORCH_HOME`).
+About half an hour on a 6 GB laptop GPU, two thirds of it the two closed loops at the end. It runs every entry point once: the collections, training and offline scores on lighthouse and usc70, the closed loop on lighthouse and on the three tracks of `btr_original`. None of it is a result. It collects without masks, because the official pystk2 wheel exposes no camera; after the build of section 4 it runs with masks as `uv run --no-sync` without `--without-masks`. The kind `own_traffic` downloads DINOv2 through `torch.hub` on first use, into the torch cache (`~/.cache/torch`, or `$TORCH_HOME`).
 
 ```bash
 uv run python tools/setup/fetch_addons.py --tracks usc70
@@ -40,12 +40,12 @@ O=checkpoints/odometry_pose253_seed831.pt
 B="checkpoints/road_rgb253_combined_seed831.pt checkpoints/road_rgb253_combined_seed832.pt checkpoints/road_rgb253_combined_seed833.pt checkpoints/road_rgb253_combined_seed834.pt"
 
 # Collect each kind of frames, and check them against the contract
-uv run python -m kartbridge.data.collect --kind rule --tracks lighthouse usc70 --root $Q
+uv run python -m kartbridge.data.collect --kind rule --tracks lighthouse usc70 --root $Q --without-masks
 for kind in own scatter karts traffic own_traffic; do
-  uv run python -m kartbridge.data.collect --kind $kind --tracks lighthouse --root $Q
+  uv run python -m kartbridge.data.collect --kind $kind --tracks lighthouse --root $Q --without-masks
 done
-uv run python -m kartbridge.data.check --kind rule --tracks lighthouse usc70 --root $Q --output runs/quick/check_rule.json
-uv run python -m kartbridge.data.check --kind own_traffic --tracks lighthouse --root $Q --output runs/quick/check_own_traffic.json
+uv run python -m kartbridge.data.check --kind rule --tracks lighthouse usc70 --root $Q --without-masks --output runs/quick/check_rule.json
+uv run python -m kartbridge.data.check --kind own_traffic --tracks lighthouse --root $Q --without-masks --output runs/quick/check_own_traffic.json
 
 # Train, one epoch: road models (a recipe on its own kinds), the odometry
 # --tracks replaces the recipe's training split, --heldout-tracks the tracks it is scored on after training
@@ -96,9 +96,12 @@ done
 
 A new kind, or a new version of the release, is collected as follows, then packed by `tools/setup/pack_dataset.py`. Collect each kind on its splits, then check it. A kind skips the logs that exist, so a collection cut off is started again with the same command. Two collections may run side by side; each simulator holds 2.5 GB of RAM and its own game config folder.
 
+Every kind asks for the masks, and the masks need the camera's matrices, which the official pystk2 wheel does not expose: four lines of its `pystk_cpp/state.cpp` are commented out. `tools/setup/build_pystk2_camera.sh` downloads pystk2 0.7.4's source from PyPI, checks its SHA-256, patches it (`tools/setup/patch_pystk2.py`), builds a wheel and installs it into `.venv`, 15 to 25 minutes on 8 cores; its header lists the Ubuntu packages it needs. `uv sync` and a plain `uv run` put the official wheel back, so collect with `uv run --no-sync`. Training on release v2 and every evaluation run on the official wheel.
+
 ```bash
+bash tools/setup/build_pystk2_camera.sh
 for kind in rule own scatter karts traffic own_traffic; do
-  uv run python -m kartbridge.data.collect --kind $kind
+  uv run --no-sync python -m kartbridge.data.collect --kind $kind
   uv run python -m kartbridge.data.check --kind $kind --output runs/data/contract/$kind.check.json
 done
 ```

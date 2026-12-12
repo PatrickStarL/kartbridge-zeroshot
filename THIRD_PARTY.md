@@ -25,6 +25,7 @@ with a DINOv2 encoder leave its weights out; `torch.hub` downloads them (Apache-
 
 | What | Licence |
 |---|---|
+| [pystk2](https://github.com/bpiwowar/pystk2) 0.7.4 (PySuperTuxKart2), installed from PyPI. For collections with masks, `tools/setup/build_pystk2_camera.sh` rebuilds it from its source archive with the change of `tools/setup/patch_pystk2.py` to `pystk_cpp/state.cpp`, which quotes the few lines it replaces; the source and the wheel stay outside the repository | GPL-3.0 or later, as SuperTuxKart |
 | [SuperTuxKart](https://github.com/supertuxkart/stk-code) 1.5, through pystk2 and `tools/setup/fetch_assets.py` | Code under GPL-3.0 or later. Its data files (textures, models, sounds, tracks) and the add-on tracks fetched by the tools carry their own licences, listed with the game's data and on the add-ons site |
 | Dolphin, [Felk's scripting fork](https://github.com/Felk/dolphin) of [dolphin-emu](https://github.com/dolphin-emu/dolphin) | GPL-2.0 or later. `tools/mkw/dolphin_script.py` is this project's script that runs inside it |
 | Wii-RL, [VIPTankz/Wii-RL](https://github.com/VIPTankz/Wii-RL) | It publishes no licence. This project follows its settings (actions, reward, memory addresses) and reads its savestates and released weights from a separate clone; none of its files are in this repository |

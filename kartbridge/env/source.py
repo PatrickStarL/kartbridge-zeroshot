@@ -263,9 +263,11 @@ class SourceEnv(gym.Env):
         render = self.race.render_data[0]
         depth = getattr(render, 'depth', None)
         players = getattr(self.world, 'players', None)
-        if depth is None or not players:
-            raise RuntimeError('no depth buffer or camera: the pystk2 camera patch is needed for mask labels')
-        camera = players[0].camera
+        camera = getattr(players[0], 'camera', None) if players else None
+        if depth is None or camera is None:
+            raise RuntimeError('no depth buffer or camera: mask labels need pystk2 with the camera patch '
+                               '(tools/setup/build_pystk2_camera.sh, then uv run --no-sync), or collect with '
+                               '--without-masks')
         return (np.asarray(depth, dtype=np.float64), np.asarray(camera.view, dtype=np.float64),
                 np.asarray(camera.projection, dtype=np.float64))
 

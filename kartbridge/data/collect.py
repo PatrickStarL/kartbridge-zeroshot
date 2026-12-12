@@ -229,9 +229,14 @@ def main():
     parser.add_argument('--width', type=int,
                         help="Frame width, for a reference recipe at another size; default: the dataset's")
     parser.add_argument('--height', type=int, help="Frame height; default: the dataset's")
-    parser.add_argument('--seg', action='store_true',
-                        help='Write the four mask planes of kartbridge.env.seg_labels beside the frames; needs the '
-                             'pystk2 camera patch, which this machine has or the collection stops at the first frame')
+    masks = parser.add_mutually_exclusive_group()
+    masks.add_argument('--seg', action='store_true',
+                       help='Write the four mask planes of kartbridge.env.seg_labels beside the frames; needs the '
+                            'pystk2 camera patch (tools/setup/build_pystk2_camera.sh), or the collection stops at the '
+                            'first frame')
+    masks.add_argument('--without-masks', action='store_true',
+                       help="Write no masks, even for a kind that asks for them: a collection on uv.lock's official "
+                            'pystk2 wheel, which exposes no camera, laid out as release v1')
     args = parser.parse_args()
     dataset = load('dataset')
     kind = dataset['kinds'][args.kind]
@@ -253,8 +258,9 @@ def main():
     source['karts'] = karts(kind['karts'])
     source['action_delay'] = kind['action_delays']
     source['opponents'] = kind['opponents']
-    # A kind of dataset.json may ask for the masks; the flag turns them on for a kind that does not, a check.
-    source['seg'] = bool(args.seg or kind.get('seg'))
+    # A kind of dataset.json may ask for the masks; --seg turns them on for a kind that does not, a check, and
+    # --without-masks turns them off where the game exposes no camera.
+    source['seg'] = bool(args.seg or kind.get('seg')) and not args.without_masks
     drive = None
     if kind['driver'] not in ('rule', 'scatter'):
         drive = pipeline_driver(dataset['collectors'][kind['driver']])
