@@ -1,8 +1,8 @@
 {
- "about": "The labelled frames every method trains on, and the augmentations it may use (docs/CONTRACT.md section 3). stk_algo.data.collect writes kind K of track T to <root>/K/T.npz with exactly these settings; a method uses a declared subset of the kinds and augmentations and nothing else.",
+ "about": "The labelled frames every method trains on, and the augmentations it may use (docs/CONTRACT.md section 3). kartbridge.data.collect writes kind K of track T to <root>/K/T.npz with exactly these settings; a method uses a declared subset of the kinds and augmentations and nothing else.",
  "root": "runs/data/contract",
  "release": {
-  "about": "The one collection every method trains on (docs/CONTRACT.md section 3.1): the six kinds collected on the owner's cloud machine on 2026-11-28 and checked with stk_algo.data.check, each kind packed with its check report as one tar archive compressed with zstd. tools/setup/unpack_dataset.py checks an archive's size and hash and unpacks it into root.",
+  "about": "The one collection every method trains on (docs/CONTRACT.md section 3.1): the six kinds collected on the owner's cloud machine on 2026-11-28 and checked with kartbridge.data.check, each kind packed with its check report as one tar archive compressed with zstd. tools/setup/unpack_dataset.py checks an archive's size and hash and unpacks it into root.",
   "version": "v1",
   "archives": {
    "rule": {"file": "contract_v1_rule.tar.zst", "bytes": 4719261667, "sha256": "d3f00864cb80d261beab0ed093662019b8921f57c4c9f1e201f412fe07782d52"},
@@ -14,7 +14,7 @@
   }
  },
  "release_v2": {
-  "about": "The same six kinds collected again with their masks (docs/CONTRACT.md section 3.1) on 2026-11-29 and 2026-11-30 and checked with stk_algo.data.check, each kind packed with its check report as one tar archive compressed with zstd by tools/setup/pack_dataset.py. tools/setup/unpack_dataset.py checks an archive's size and hash and unpacks it into root. v1 has no masks; the rows of results/mask_row train on v2. unpack_dataset.py --release v2 unpacks it.",
+  "about": "The same six kinds collected again with their masks (docs/CONTRACT.md section 3.1) on 2026-11-29 and 2026-11-30 and checked with kartbridge.data.check, each kind packed with its check report as one tar archive compressed with zstd by tools/setup/pack_dataset.py. tools/setup/unpack_dataset.py checks an archive's size and hash and unpacks it into root. v1 has no masks; the rows of results/mask_row train on v2. unpack_dataset.py --release v2 unpacks it.",
   "version": "v2",
   "archives": {
    "rule": {"file": "contract_v2_rule.tar.zst", "bytes": 4649614608, "sha256": "d7017d6b7491bb2a9b7d32b5ba4bb42ee19375a7b2d2099723d937d90d494500"},
@@ -68,7 +68,7 @@
   ]
  },
  "augment": {
-  "about": "The augmentations a method may use, applied at training time in this order. A method lists the ones it uses; the parameters are fixed in stk_algo/data/augment.py and stated in docs/CONTRACT.md section 3.3.",
+  "about": "The augmentations a method may use, applied at training time in this order. A method lists the ones it uses; the parameters are fixed in kartbridge/data/augment.py and stated in docs/CONTRACT.md section 3.3.",
   "order": ["mirror", "shift_zoom", "color_mix", "vehicle", "console_hud"]
  }
 }

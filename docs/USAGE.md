@@ -36,46 +36,46 @@ O=checkpoints/odometry_pose253_seed831.pt
 B="checkpoints/road_rgb253_combined_seed831.pt checkpoints/road_rgb253_combined_seed832.pt checkpoints/road_rgb253_combined_seed833.pt checkpoints/road_rgb253_combined_seed834.pt"
 
 # Collect each kind of frames, and check them against the contract
-uv run python -m stk_algo.data.collect --kind rule --tracks lighthouse usc70 --root $Q
+uv run python -m kartbridge.data.collect --kind rule --tracks lighthouse usc70 --root $Q
 for kind in own scatter karts traffic own_traffic; do
-  uv run python -m stk_algo.data.collect --kind $kind --tracks lighthouse --root $Q
+  uv run python -m kartbridge.data.collect --kind $kind --tracks lighthouse --root $Q
 done
-uv run python -m stk_algo.data.check --kind rule --tracks lighthouse usc70 --root $Q --output runs/quick/check_rule.json
-uv run python -m stk_algo.data.check --kind own_traffic --tracks lighthouse --root $Q --output runs/quick/check_own_traffic.json
+uv run python -m kartbridge.data.check --kind rule --tracks lighthouse usc70 --root $Q --output runs/quick/check_rule.json
+uv run python -m kartbridge.data.check --kind own_traffic --tracks lighthouse --root $Q --output runs/quick/check_own_traffic.json
 
 # Train, one epoch: road models (a recipe on its own kinds), the odometry
 # --tracks replaces the recipe's training split, --heldout-tracks the tracks it is scored on after training
-uv run python -m stk_algo.models.road_model --recipe configs/road_rule_only.yaml --root $Q --tracks lighthouse \
+uv run python -m kartbridge.models.road_model --recipe configs/road_rule_only.yaml --root $Q --tracks lighthouse \
     --heldout-tracks usc70 --epochs 1 --output runs/quick/road_rule_only.pt
-uv run python -m stk_algo.models.road_model --recipe configs/road_contract.yaml --root $Q --tracks lighthouse \
+uv run python -m kartbridge.models.road_model --recipe configs/road_contract.yaml --root $Q --tracks lighthouse \
     --heldout-tracks usc70 --epochs 1 --output runs/quick/road_contract.pt
-uv run python -m stk_algo.models.odometry --root $Q --tracks lighthouse --test-tracks usc70 --epochs 1 --output runs/quick/odometry.pt
+uv run python -m kartbridge.models.odometry --root $Q --tracks lighthouse --test-tracks usc70 --epochs 1 --output runs/quick/odometry.pt
 
 # Score offline: the regret under the teacher's Q, another game's stand-ins
-uv run python -m stk_algo.eval.offline_regret --data $Q/rule --tracks lighthouse usc70 \
+uv run python -m kartbridge.eval.offline_regret --data $Q/rule --tracks lighthouse usc70 \
     --road-models runs/quick/road_rule_only.pt $B --ensemble --output runs/quick/offline_regret.json
-uv run python -m stk_algo.eval.standins --data $Q/rule --tracks usc70 --road-models runs/quick/road_contract.pt --mirror \
+uv run python -m kartbridge.eval.standins --data $Q/rule --tracks usc70 --road-models runs/quick/road_contract.pt --mirror \
     --odometry $O --edits unchanged "mkw: 8 rows up, vehicle, hud" --output runs/quick/standins.json
 
 # The learners, a few thousand decisions: pixel BTR under the contract, the teacher, the student, the offline testbed
-uv run python -m stk_algo.rl.train --config configs/btr_rgb_contract.yaml --tracks lighthouse usc70 --steps 6000 --output runs/quick/rl
-uv run python -m stk_algo.rl.train --config configs/btr_geometry_teacher.yaml --tracks lighthouse --steps 6000 --output runs/quick/teacher
-uv run python -m stk_algo.rl.distill --config configs/distill_student.yaml --teacher $T --tracks lighthouse --steps 6000 \
+uv run python -m kartbridge.rl.train --config configs/btr_rgb_contract.yaml --tracks lighthouse usc70 --steps 6000 --output runs/quick/rl
+uv run python -m kartbridge.rl.train --config configs/btr_geometry_teacher.yaml --tracks lighthouse --steps 6000 --output runs/quick/teacher
+uv run python -m kartbridge.rl.distill --config configs/distill_student.yaml --teacher $T --tracks lighthouse --steps 6000 \
     --output runs/quick/student
-uv run python -m stk_algo.rl.offline --config configs/offline_local_contract.yaml --root $Q --tracks lighthouse usc70 \
+uv run python -m kartbridge.rl.offline --config configs/offline_local_contract.yaml --root $Q --tracks lighthouse usc70 \
     --updates 200 --output runs/quick/offline
-uv run python -m stk_algo.eval.q_probe --checkpoint runs/quick/offline/policy.pt --data $Q/rule --tracks lighthouse usc70 \
+uv run python -m kartbridge.eval.q_probe --checkpoint runs/quick/offline/policy.pt --data $Q/rule --tracks lighthouse usc70 \
     --output runs/quick/q_probe.json
 
 # Closed loop: a checkpoint on one track's 20 starts, and the pipeline on the three tracks of btr_original, then the report
-uv run python -m stk_algo.eval.evaluate --checkpoint runs/quick/student/student.pt --track lighthouse --controls policy straight \
+uv run python -m kartbridge.eval.evaluate --checkpoint runs/quick/student/student.pt --track lighthouse --controls policy straight \
     --output runs/quick/evaluate_student.json
-uv run python -m stk_algo.eval.unseen pipeline --split btr_original --output runs/quick/pipeline -- \
+uv run python -m kartbridge.eval.unseen pipeline --split btr_original --output runs/quick/pipeline -- \
     --teacher $T --road-model $B --mirror --odometry $O
-uv run python -m stk_algo.eval.report --split btr_original --runs baseline=runs/quick/pipeline
+uv run python -m kartbridge.eval.report --split btr_original --runs baseline=runs/quick/pipeline
 ```
 
-Every command writes where its `--output` (or `--root`) says; `stk_algo.data.check` exits with an error when a log breaks a rule, and `stk_algo.eval.report` prints its measures and writes a file only with `--output`. `stk_algo.eval.unseen` prints a line when a track is done, about six minutes a track here; a track's log fills when its process ends, and `ps` shows it running meanwhile.
+Every command writes where its `--output` (or `--root`) says; `kartbridge.data.check` exits with an error when a log breaks a rule, and `kartbridge.eval.report` prints its measures and writes a file only with `--output`. `kartbridge.eval.unseen` prints a line when a track is done, about six minutes a track here; a track's log fills when its process ends, and `ps` shows it running meanwhile.
 
 What to expect from the last two commands: the baseline pipeline completes about 40 of the 60 starts, all 20 on lighthouse and zengarden and none on hacienda, where it stops at about 0.45 of the lap. Its saved evaluation on the exploration branch did the same (`results/stk_reference/baseline/`, CONTRACT.md 4.1 on run-to-run variation). The student has trained for a few thousand decisions only, so its score means nothing: two runs completed 9 and 0 of lighthouse's 20 starts. Driving straight completes none.
 
@@ -86,7 +86,7 @@ Train on the released collection, v1 (CONTRACT.md section 3.1): six archives, ab
 ```bash
 uv run python tools/setup/unpack_dataset.py --archives ~/kartbridge_dataset_v1          # checks size and SHA-256 first
 for kind in rule own scatter karts traffic own_traffic; do
-  uv run python -m stk_algo.data.check --kind $kind --without-masks --output runs/data/contract/$kind.check.json
+  uv run python -m kartbridge.data.check --kind $kind --without-masks --output runs/data/contract/$kind.check.json
 done
 ```
 
@@ -94,14 +94,14 @@ A new kind, or a new version of the release, is collected as follows, then packe
 
 ```bash
 for kind in rule own scatter karts traffic own_traffic; do
-  uv run python -m stk_algo.data.collect --kind $kind
-  uv run python -m stk_algo.data.check --kind $kind --output runs/data/contract/$kind.check.json
+  uv run python -m kartbridge.data.collect --kind $kind
+  uv run python -m kartbridge.data.check --kind $kind --output runs/data/contract/$kind.check.json
 done
 ```
 
 The six kinds are about 690,000 frames, 48 GB on disk with masks, 22 GB without, uncompressed so that training reads frames in place. The kinds `own` and `own_traffic` are driven by the pipelines of `dataset.json`'s `collectors`, which load four road models each; `own_traffic` downloads DINOv2 through `torch.hub` on first use. Keep it on a machine with room: on WSL the disk file grows with every write.
 
-The reference recipes need their own frames: `fetch_addons.py --reference-only`, then the kinds `traffic_extra` and `scatter_extra`. The final four also need every kind collected at 280x150 into a folder of its own (`--width 280 --height 150 --root runs/data/contract_280x150`), read with `--root` by the recipe and `stk_algo.data.check`.
+The reference recipes need their own frames: `fetch_addons.py --reference-only`, then the kinds `traffic_extra` and `scatter_extra`. The final four also need every kind collected at 280x150 into a folder of its own (`--width 280 --height 150 --root runs/data/contract_280x150`), read with `--root` by the recipe and `kartbridge.data.check`.
 
 ## 5. Training
 
@@ -109,12 +109,12 @@ Every command writes its checkpoint with the config inside it, and a report besi
 
 | What | Command | Time |
 |---|---|---|
-| Road models of a recipe, four seeds | `for seed in 831 832 833 834; do uv run python -m stk_algo.models.road_model --recipe configs/road_contract.yaml --seed $seed --output runs/road_models/contract/seed$seed.pt; done` | On a T4: from scratch on the rule's frames, about 40 minutes a seed (record 4.21); frozen DINOv2 on record 4.34's frames, 8 to 9 hours a seed |
+| Road models of a recipe, four seeds | `for seed in 831 832 833 834; do uv run python -m kartbridge.models.road_model --recipe configs/road_contract.yaml --seed $seed --output runs/road_models/contract/seed$seed.pt; done` | On a T4: from scratch on the rule's frames, about 40 minutes a seed (record 4.21); frozen DINOv2 on record 4.34's frames, 8 to 9 hours a seed |
 | The teacher | `EXTRA="--steps 600000" bash tools/run/night_run.sh btr_geometry_teacher 831 runs/teacher/seed831` | About 1.5 hours, no rendering |
-| The odometry | `uv run python -m stk_algo.models.odometry --output runs/odometry/seed831.pt`, and with `--shift` for another game | Not timed here |
+| The odometry | `uv run python -m kartbridge.models.odometry --output runs/odometry/seed831.pt`, and with `--shift` for another game | Not timed here |
 | Pixel BTR under the contract | `bash tools/run/night_run.sh btr_rgb_contract 831 runs/rl/contract_seed831`, and seed 832; the original learner: `btr_rgb_contract_original` | About 17 hours a seed on a T4 for 3M decisions |
-| The student | `MODULE=stk_algo.rl.distill CHECKPOINT=student.pt EXTRA="--teacher checkpoints/btr_geometry_teacher_seed831_600k.pt" bash tools/run/night_run.sh distill_student 831 runs/student/contract_seed831` | Not timed here; the first student was stopped at 856k of 1.5M decisions |
-| The offline testbed | `uv run python -m stk_algo.rl.offline --config configs/offline_local.yaml --seed 831 --output runs/offline/local_seed831` | About 15 minutes on 13 tracks' logs held in memory (record 4.12); not timed on the contract's logs read from disk |
+| The student | `MODULE=kartbridge.rl.distill CHECKPOINT=student.pt EXTRA="--teacher checkpoints/btr_geometry_teacher_seed831_600k.pt" bash tools/run/night_run.sh distill_student 831 runs/student/contract_seed831` | Not timed here; the first student was stopped at 856k of 1.5M decisions |
+| The offline testbed | `uv run python -m kartbridge.rl.offline --config configs/offline_local.yaml --seed 831 --output runs/offline/local_seed831` | About 15 minutes on 13 tracks' logs held in memory (record 4.12); not timed on the contract's logs read from disk |
 
 A road model on all 253 tracks with frames on disk (`frames_on_disk: true` in the recipe) needs little RAM; held in memory, three kinds of frames take about 11 GB. A training run holds about 6.5 GB of RAM and a simulator about 2.5 GB.
 
@@ -124,11 +124,11 @@ The 30 unseen tracks, one process per track, the main score and the 2 s rule:
 
 ```bash
 M="runs/road_models/contract/seed831.pt runs/road_models/contract/seed832.pt runs/road_models/contract/seed833.pt runs/road_models/contract/seed834.pt"
-uv run python -m stk_algo.eval.unseen pipeline --output runs/eval/contract -- \
+uv run python -m kartbridge.eval.unseen pipeline --output runs/eval/contract -- \
     --teacher checkpoints/btr_geometry_teacher_seed831_600k.pt --road-model $M --mirror --odometry checkpoints/odometry_pose253_seed831.pt
-uv run python -m stk_algo.eval.unseen pipeline --offroad-seconds beside --output runs/eval/contract_2s -- <the same>
-uv run python -m stk_algo.eval.unseen policy --output runs/eval/pixel_contract_seed831 -- --checkpoint runs/rl/contract_seed831/policy.pt
-uv run python -m stk_algo.eval.report --base contract --runs contract=runs/eval/contract pixel_seed831=runs/eval/pixel_contract_seed831
+uv run python -m kartbridge.eval.unseen pipeline --offroad-seconds beside --output runs/eval/contract_2s -- <the same>
+uv run python -m kartbridge.eval.unseen policy --output runs/eval/pixel_contract_seed831 -- --checkpoint runs/rl/contract_seed831/policy.pt
+uv run python -m kartbridge.eval.report --base contract --runs contract=runs/eval/contract pixel_seed831=runs/eval/pixel_contract_seed831
 ```
 
 About two to three hours for a pipeline of scratch-trained road models on a T4, more with DINOv2 road models; a pixel policy is faster. A track that crashes the simulator is listed in the folder's `failed.txt`; run the command again to retry it. The report refuses a folder that lacks a track. Once a method is frozen, score it once on the final test tracks with `--split test`.
@@ -136,7 +136,7 @@ About two to three hours for a pipeline of scratch-trained road models on a T4, 
 To compare with the contract's main method without training it, copy its runs into `runs/` (available from the authors on request): four road models (`road_models/contract/`, 90 MB each), the evaluations (`eval/contract_2seeds` is seeds 831 and 832, the base of a two-seed ablation) and the offline regret.
 
 ```bash
-uv run python -m stk_algo.eval.report --base contract_2seeds --runs contract_2seeds=runs/eval/contract_2seeds pixel_seed831=runs/eval/pixel_contract_seed831
+uv run python -m kartbridge.eval.report --base contract_2seeds --runs contract_2seeds=runs/eval/contract_2seeds pixel_seed831=runs/eval/pixel_contract_seed831
 ```
 
 Its Mario Kart Wii starts and races are tracked in `results/mkw_reference/` (RESULTS.md section 5).
@@ -144,11 +144,11 @@ Its Mario Kart Wii starts and races are tracked in `results/mkw_reference/` (RES
 Offline, before a closed loop:
 
 ```bash
-uv run python -m stk_algo.eval.offline_regret --road-models $M --ensemble --output runs/studies/offline_regret/contract.json
-uv run python -m stk_algo.eval.offline_regret --data runs/data/contract/own --road-models $M --ensemble --output runs/studies/offline_regret/contract_own.json
-uv run python -m stk_algo.eval.standins --road-models $M --mirror --odometry checkpoints/odometry_pose253_shift_seed831.pt \
+uv run python -m kartbridge.eval.offline_regret --road-models $M --ensemble --output runs/studies/offline_regret/contract.json
+uv run python -m kartbridge.eval.offline_regret --data runs/data/contract/own --road-models $M --ensemble --output runs/studies/offline_regret/contract_own.json
+uv run python -m kartbridge.eval.standins --road-models $M --mirror --odometry checkpoints/odometry_pose253_shift_seed831.pt \
     --edits unchanged "image 8 rows up" "mkw hud" "mkw: 8 rows up, vehicle, hud" --output runs/studies/standins/contract.json
-uv run python -m stk_algo.eval.q_probe --checkpoint runs/offline/local_seed831/policy.pt --tracks scotland snowtuxpeak abyss \
+uv run python -m kartbridge.eval.q_probe --checkpoint runs/offline/local_seed831/policy.pt --tracks scotland snowtuxpeak abyss \
     --output runs/studies/q_probe/local_seed831.json
 ```
 
@@ -157,7 +157,7 @@ The offline regret takes a minute or two per set of models with a GPU that holds
 Watch one episode, or save it as a film:
 
 ```bash
-uv run python -m stk_algo.eval.watch --checkpoint checkpoints/btr_rgb_seed831_1100k.pt --track lighthouse --video runs/studies/btr.mp4
+uv run python -m kartbridge.eval.watch --checkpoint checkpoints/btr_rgb_seed831_1100k.pt --track lighthouse --video runs/studies/btr.mp4
 ```
 
 Mario Kart Wii: [MARIO_KART.md](MARIO_KART.md).

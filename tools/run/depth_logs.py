@@ -3,7 +3,7 @@
 
 For each log of the recipe (its kinds on their splits, and the rule's logs of its heldout tracks), writes a log of the
 same name under --output (the recipe's depth_root) with the depth as `frame` (n, 1, H, W) uint8, by
-stk_algo.models.bridges.DepthFrames.per_frame (the same as the closed loop runs), and the log's labels, uncompressed so
+kartbridge.models.bridges.DepthFrames.per_frame (the same as the closed loop runs), and the log's labels, uncompressed so
 that training reads it in place. A log that exists is skipped, so a stopped run is started again with the same command.
 
 uv run python tools/run/depth_logs.py --recipe configs/road_depth_anything.yaml --output runs/data/contract_depth
@@ -19,10 +19,10 @@ import torch
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from stk_algo.contract import log_path, tracks  # noqa: E402
-from stk_algo.data.logs import frames_on_disk  # noqa: E402
-from stk_algo.models.bridges import DepthFrames, depth_of_frames  # noqa: E402
-from stk_algo.models.road_model import training_logs  # noqa: E402
+from kartbridge.contract import log_path, tracks  # noqa: E402
+from kartbridge.data.logs import frames_on_disk  # noqa: E402
+from kartbridge.models.bridges import DepthFrames, depth_of_frames  # noqa: E402
+from kartbridge.models.road_model import training_logs  # noqa: E402
 
 
 def main():

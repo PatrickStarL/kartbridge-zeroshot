@@ -4,8 +4,8 @@ from pathlib import Path
 import pytest
 import yaml
 
-from stk_algo.env.source import ProgressReward, controls
-from stk_algo.eval.evaluate import PANEL_FRACTIONS, PERTURBATIONS, panel_conditions
+from kartbridge.env.source import ProgressReward, controls
+from kartbridge.eval.evaluate import PANEL_FRACTIONS, PERTURBATIONS, panel_conditions
 
 SOURCE = yaml.safe_load((Path(__file__).parent.parent / 'configs/btr_rgb.yaml').read_text())['source']
 STEP = SOURCE['step_size']
@@ -123,7 +123,7 @@ def test_every_action_is_a_steering_level_at_full_throttle_and_none_brakes():
 
 
 def test_every_policy_is_evaluated_with_the_contract_s_kart_limits_and_off_road_rule():
-    from stk_algo.eval.evaluate import evaluation_source
+    from kartbridge.eval.evaluate import evaluation_source
     trained = {**SOURCE, 'kart': 'gnu_v07', 'stall_seconds': 2.0, 'horizon': 100, 'offroad_seconds': 5.0,
                'conditions': [{'weight': 1, 'opponents': 4}], 'karts': ['gnu'], 'action_delay': [0, 1, 2]}
     source = evaluation_source(dict(trained), 'none')
@@ -134,7 +134,7 @@ def test_every_policy_is_evaluated_with_the_contract_s_kart_limits_and_off_road_
 
 
 def test_the_unseen_runner_keeps_its_own_options_and_passes_on_those_after_the_separator():
-    from stk_algo.eval.unseen import split_arguments
+    from kartbridge.eval.unseen import split_arguments
     own, passed = split_arguments(['pipeline', '--split', 'test', '--output', 'out', '--', '--teacher', 't.pt', '--mirror'])
     assert own == ['pipeline', '--split', 'test', '--output', 'out']
     assert passed == ['--teacher', 't.pt', '--mirror']

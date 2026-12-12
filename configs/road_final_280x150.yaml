@@ -1,5 +1,5 @@
 # Not in the contract: the final four of record 4.34 (checkpoints/road_final_280x150_seed83*.pt), record 4.29's
-# recipe on frames collected at 280x150 (stk_algo.data.collect --width 280 --height 150 --root <a folder of its own>),
+# recipe on frames collected at 280x150 (kartbridge.data.collect --width 280 --height 150 --root <a folder of its own>),
 # DINOv2 reading them at their own size. Kept to reproduce that record.
 road_model:
   reference_only: true

@@ -67,9 +67,9 @@ Starts finished (%) with 95% intervals from resampling tracks; progress is the m
 
 [docs/RESULTS.md](docs/RESULTS.md) holds every number measured under the shared evaluation, with what it rests on.
 
-## The shared framework: `stk_algo`
+## The shared framework: `kartbridge`
 
-`stk_algo` is the team's framework for learning to drive SuperTuxKart tracks never seen in training, and then Mario Kart Wii, from frames only. One contract fixes for every method the training tracks and the unseen ones, the kinds of labelled frames and how they are collected, the augmentations, and the evaluation with its measures. Results of different methods and teammates can therefore be set side by side, and an ablation changes one thing.
+`kartbridge` is the team's framework for learning to drive SuperTuxKart tracks never seen in training, and then Mario Kart Wii, from frames only. One contract fixes for every method the training tracks and the unseen ones, the kinds of labelled frames and how they are collected, the augmentations, and the evaluation with its measures. Results of different methods and teammates can therefore be set side by side, and an ablation changes one thing.
 
 | Start here | |
 |---|---|
@@ -89,7 +89,7 @@ It needs Linux on x86-64, Python 3.12 and `uv`; PyTorch is pinned to its CUDA 12
 ## Repository
 
 ```
-stk_algo/            the framework, one package per function
+kartbridge/            the framework, one package per function
   env/               the SuperTuxKart environment, road geometry, start preparation
   data/              collection, checks, augmentations, reading logs
   models/            road models and their encoders, the segmenter, odometry, the BTR network
@@ -109,7 +109,7 @@ experiments/         studies that do not run on the framework (experiments/READM
 docs/                the documents (docs/README.md), the records, and this page's figures in docs/media/
 ```
 
-`stk_algo`, `configs`, `tools` and `tests` are the framework; `pyproject.toml` and `uv.lock` pin its environment. DINOv2's weights are not in `checkpoints/`: `torch.hub` downloads them on first use. Each folder under `experiments/` has its own README and its own way to run.
+`kartbridge`, `configs`, `tools` and `tests` are the framework; `pyproject.toml` and `uv.lock` pin its environment. DINOv2's weights are not in `checkpoints/`: `torch.hub` downloads them on first use. Each folder under `experiments/` has its own README and its own way to run.
 
 ## Data, game files and weights
 

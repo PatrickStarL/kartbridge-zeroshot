@@ -1,5 +1,5 @@
 # The segmenter behind the mask channel: SegFormer-B0 from the Cityscapes weights, trained on the four planes that
-# stk_algo.env.seg_labels writes into every contract log. It trains on the contract's frames and on no other data,
+# kartbridge.env.seg_labels writes into every contract log. It trains on the contract's frames and on no other data,
 # which is what section 5 asks of the model that computes a derived channel.
 #
 # A model per fold gives the training tracks masks from a segmenter that never saw them; the model on all the

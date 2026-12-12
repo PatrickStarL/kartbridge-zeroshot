@@ -36,7 +36,7 @@ Read as written before the runs: the paired differences on the same tracks with 
 
 **The test tracks**, scored once, 20 starts each: cornfield_crossing 4 of 20, mean progress 0.70; snowmountain 20 of 20. The final four scored 13 of 20 (0.86) and the baseline 0 of 20 (0.31) on cornfield_crossing. One track is close to one trial.
 
-**Offline regret** (the teacher's regret on the read road, `stk_algo.eval.offline_regret`, the four models averaged): on the rule's frames 0.095 on the six built-in unseen tracks and 0.106 on the 24 add-on ones; on the pipeline's own frames 0.124 and 0.157. Driving straight: 0.35 on the rule's frames, 0.52 and 0.64 on the pipeline's own.
+**Offline regret** (the teacher's regret on the read road, `kartbridge.eval.offline_regret`, the four models averaged): on the rule's frames 0.095 on the six built-in unseen tracks and 0.106 on the 24 add-on ones; on the pipeline's own frames 0.124 and 0.157. Driving straight: 0.35 on the rule's frames, 0.52 and 0.64 on the pipeline's own.
 
 **Mario Kart Wii, zero-shot**, the comparison protocol (one lap from the grid, 5 starts on each of 32 tracks), intervals over the tracks:
 
@@ -56,10 +56,10 @@ By the game's groups: 26 of 80 starts [12, 42] and 60% on the easier 16, 10 of 8
 ```bash
 tmux new-session -d -s contract_a "bash runs/queue/contract_main.sh a"     # and b; cloud machine
 R=results/stk_reference
-uv run python -m stk_algo.eval.report --base contract --runs contract=$R/contract baseline=$R/baseline \
+uv run python -m kartbridge.eval.report --base contract --runs contract=$R/contract baseline=$R/baseline \
     dinov2_three_kinds=$R/dinov2_three_kinds varied_4_29=$R/varied_4_29 final_280x150=$R/final_280x150 \
     pixel_rl_clean253=$R/pixel_rl_clean253 teacher_true_road=$R/teacher_true_road
-uv run python -m stk_algo.eval.report --base contract_2s --runs contract_2s=$R/contract_2s
+uv run python -m kartbridge.eval.report --base contract_2s --runs contract_2s=$R/contract_2s
 MKW_MODELS=contract MKW_ROOT=/mnt/d/kartbridge_mkw bash tools/mkw/chain.sh zero_shot race_rescue
 M=results/mkw_reference
 uv run python tools/mkw/report.py compare --other $M/comparison/final --base $M/comparison/contract [--group easier|harder]

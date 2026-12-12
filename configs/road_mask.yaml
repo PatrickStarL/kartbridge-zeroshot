@@ -3,7 +3,7 @@
 # by our frozen segmenter (docs/CONTRACT.md section 5), so this is a change of the reader, not of the data.
 #
 # The segmenter is SegFormer-B0 trained on the contract's training tracks alone, on the geometric masks the collector
-# records (stk_algo.models.segmenter_train, configs/seg_contract.yaml). Cross-fitted: while the road model trains, a
+# records (kartbridge.models.segmenter_train, configs/seg_contract.yaml). Cross-fitted: while the road model trains, a
 # training track's masks come from the fold model that held that track out (`cross_fit`, the folds.json the
 # segmenter's training writes); the heldout tracks, the unseen tracks and the closed loop read `checkpoint`, the
 # model on every training track. So the reader never trains on masks cleaner than the ones it drives on.

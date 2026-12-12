@@ -33,7 +33,7 @@ Read as written before the runs: the paired difference on the same tracks with i
 ```bash
 tmux new-session -d -s ablation_a "bash runs/queue/contract_ablations.sh a"     # and b; cloud machine
 R=results/stk_reference
-uv run python -m stk_algo.eval.report --base contract_2seeds \
+uv run python -m kartbridge.eval.report --base contract_2seeds \
     --runs contract_2seeds=$R/contract_2seeds ablation_kinds=$R/ablation_kinds
 ```
 

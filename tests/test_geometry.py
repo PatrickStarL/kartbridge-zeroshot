@@ -5,9 +5,9 @@ import torch
 
 from types import SimpleNamespace
 
-from stk_algo.data.augment import Overlays, console_hud_drawing, mirror, vehicle_drawing
-from stk_algo.data.logs import load_logs, split
-from stk_algo.env.geometry import (GEOMETRY_SIZE, POINT_SCALE, SPEED_SCALE, centerline_pose, geometry_state,
+from kartbridge.data.augment import Overlays, console_hud_drawing, mirror, vehicle_drawing
+from kartbridge.data.logs import load_logs, split
+from kartbridge.env.geometry import (GEOMETRY_SIZE, POINT_SCALE, SPEED_SCALE, centerline_pose, geometry_state,
                                    steering_action, to_kart_frame)
 
 STEERING = [-1.0, -0.4, 0.0, 0.4, 1.0]

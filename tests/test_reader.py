@@ -2,9 +2,9 @@
 import numpy as np
 import torch
 
-from stk_algo.models.road_model import RoadNet
-from stk_algo.pipeline.reader import RoadReader
-from stk_algo.runtime import load_config
+from kartbridge.models.road_model import RoadNet
+from kartbridge.pipeline.reader import RoadReader
+from kartbridge.runtime import load_config
 
 
 def test_with_mirror_averaging_a_mirrored_frame_reads_the_same_road_with_its_sides_swapped(tmp_path):

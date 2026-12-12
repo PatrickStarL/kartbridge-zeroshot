@@ -8,9 +8,9 @@ import torch
 import yaml
 from torch import nn
 
-from stk_algo.models import derived
-from stk_algo.models.road_model import RoadNet, RoadPolicy
-from stk_algo.runtime import load_config
+from kartbridge.models import derived
+from kartbridge.models.road_model import RoadNet, RoadPolicy
+from kartbridge.runtime import load_config
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -135,7 +135,7 @@ def test_cross_fitting_reads_each_track_through_the_fold_that_held_it_out(monkey
 
 
 def test_the_frozen_planes_are_the_classes_of_each_group():
-    from stk_algo.models.segmenter import FrozenMasks
+    from kartbridge.models.segmenter import FrozenMasks
     frozen = FrozenMasks.__new__(FrozenMasks)
     nn.Module.__init__(frozen)
     frozen.classes = {'road': [0, 1], 'vehicle': [2], 'sky': [3]}

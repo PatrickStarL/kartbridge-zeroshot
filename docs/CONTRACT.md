@@ -16,7 +16,7 @@ The task is the same for every method and is not part of what a method may chang
 
 - **Game and kart.** SuperTuxKart 1.5 through PySuperTuxKart2 0.7.4, the kart tux, no opponents at evaluation.
 - **Decisions.** One decision every 0.1 s of game time.
-- **Actions.** Five steering levels, `[-1, -0.4, 0, 0.4, 1]`, always at full throttle. No brake, drift, items or rescue (`stk_algo/env/source.py`, `controls`).
+- **Actions.** Five steering levels, `[-1, -0.4, 0, 0.4, 1]`, always at full throttle. No brake, drift, items or rescue (`kartbridge/env/source.py`, `controls`).
 - **What a policy reads.** At test time a policy reads the observation only. For a policy that reads frames, the observation is the last four RGB frames, rendered at 320x180 and shrunk to 140x75 by area averaging (12x75x140). The position, the speed, the centerline and the on-road flag are privileged. Rewards, end conditions, start preparation, logs and training labels may use them; a test-time policy never does. A method that trains on privileged labels says so.
 - **Training reward and training end conditions.** These belong to a method and are in its config (`source.reward`, `source.offroad_seconds`). Two rewards are in use. The original BTR baseline and the offline testbed's `global` setting pay progress per lap fraction with a discount of 0.997. The teacher, pixel BTR on the 253 tracks and the other offline settings pay progress per metre with a discount of 0.97. A method reports which it uses.
 
@@ -47,7 +47,7 @@ The task is the same for every method and is not part of what a method may chang
 
 ### 3.1 The kinds of frames
 
-A log holds one kind of frames of one track: `<root>/<kind>/<track>.npz`, with `root` = `runs/data/contract`. `python -m stk_algo.data.collect --kind <kind>` writes it with the settings below and nothing else. Every collection uses the environment of `configs/btr_rgb.yaml` (its reward parts, end conditions and steering levels) and the game data `runs/data/physics/stk-1.5`, the add-on tracks with the kart variants. Frames are 140x75; the seed is 831, combined with a CRC of the track name, so that a track's log does not depend on which other tracks are collected.
+A log holds one kind of frames of one track: `<root>/<kind>/<track>.npz`, with `root` = `runs/data/contract`. `python -m kartbridge.data.collect --kind <kind>` writes it with the settings below and nothing else. Every collection uses the environment of `configs/btr_rgb.yaml` (its reward parts, end conditions and steering levels) and the game data `runs/data/physics/stk-1.5`, the add-on tracks with the kart variants. Frames are 140x75; the seed is 831, combined with a CRC of the track name, so that a track's log does not depend on which other tracks are collected.
 
 | Kind | Tracks | Frames per track | Who drives | Kart, delay, opponents |
 |---|---|---|---|---|
@@ -64,17 +64,17 @@ A log holds one kind of frames of one track: `<root>/<kind>/<track>.npz`, with `
 - **Pipelines that drive** (`collectors` in `dataset.json`). `rule_only_four` is the four road models trained on the rule's frames only (`checkpoints/road_rgb253_seed83*.pt`), with mirror averaging, and the teacher at a constant 14 m/s. `dinov2_three_kinds_four` is the four frozen-DINOv2 road models of record 4.21 (`checkpoints/road_rgb253_combined_dinov2_seed83*.pt`), with mirror averaging, the teacher, and the speed the odometry `checkpoints/odometry_pose253_seed831.pt` reads. These are the settings the frames were first collected with, so these checkpoints are part of the dataset.
 - **Karts.** The 50 training karts of `dataset.json`: the 14 stock karts and 36 variants that scale a stock kart's turn radius, engine power and top speed (`tools/setup/physics_variants.py`, seed 831). A delay of d decisions means each steering reaches the kart d decisions after it was chosen.
 - **What a log holds.** Per row: the newest frame (stacks of four are rebuilt from the rows before, repeating an episode's first frame); the road ahead, five centerline points at 5, 10, 12.5, 20 and 30 m in the kart's frame (`LOOKAHEADS`); whether the kart is on the road; the lap fraction; the action; the reward parts; how the transition ended; the pose (position, front, speed); the kart, its delay and the number of opponents; and what a banana left on the kart. All of these are labels or logs, never inputs.
-- **Masks.** Every kind asks for them (`seg: true` in `dataset.json`): four planes per frame from `stk_algo.env.seg_labels` (the road, the kart driven, the other karts, the sky), each the share of the pixel its class covers. They are computed from geometry (the depth buffer, the camera matrices, the centerline) while the frames are collected, since a mask cannot be added afterwards. They are labels: a reader may take them as a derived channel (section 5), and a segmenter trains on them alone. They cost 40 KB a frame and need the pystk2 camera patch.
-- **Masks that hold no road.** On old-star-track the depth buffer lacks the track (81% of the pixels read the far plane); on aquadromo the road is transparent water over a seabed 16 m below. No threshold recovers the road. `stk_algo.env.seg_labels.holds_road` is the rule (under 5% of the picture is road while the kart is on the road in over half its frames); a segmenter leaves such tracks out; their frames still serve frame readers.
+- **Masks.** Every kind asks for them (`seg: true` in `dataset.json`): four planes per frame from `kartbridge.env.seg_labels` (the road, the kart driven, the other karts, the sky), each the share of the pixel its class covers. They are computed from geometry (the depth buffer, the camera matrices, the centerline) while the frames are collected, since a mask cannot be added afterwards. They are labels: a reader may take them as a derived channel (section 5), and a segmenter trains on them alone. They cost 40 KB a frame and need the pystk2 camera patch.
+- **Masks that hold no road.** On old-star-track the depth buffer lacks the track (81% of the pixels read the far plane); on aquadromo the road is transparent water over a seabed 16 m below. No threshold recovers the road. `kartbridge.env.seg_labels.holds_road` is the rule (under 5% of the picture is road while the kart is on the road in over half its frames); a segmenter leaves such tracks out; their frames still serve frame readers.
 - **Validation.** The last 15% of each training log validates; training reads the first 85%.
 - **Labels that are not finite.** About one frame in 80,000 on the add-on tracks has a road label that is not finite. Every learner here leaves such rows out; new code that trains on labels must do the same.
 - **Bananas.** The tracks keep their bananas. A kart that drives over one gets a bomb, an anvil or a parachute, which shows in the frames and changes how it drives. The logs mark those frames (`attachment`); the contract keeps them.
 
-**The dataset is a released collection: v1, and v2 with masks.** Rendering is not pixel-reproducible between runs, so two collections by the same commands are not the same frames. Every method therefore trains on a release of `dataset.json`, one archive per kind with its size and SHA-256 pinned, unpacked by `tools/setup/unpack_dataset.py` (USAGE.md section 4). `release`, v1, is the six kinds collected on 2026-11-28 on the owner's cloud machine; the contract main method and its ablations trained on it. `release_v2` is the same kinds collected again with masks on 2026-11-29 and 2026-11-30, packed by `tools/setup/pack_dataset.py`; `results/mask_row` trains on it. A result names its release, and v1 and v2 are two collections. Check the logs of v1 with `--without-masks`. Collecting again is for new kinds or a new version of the release, not for a method's own copy. A collection, released or new, must pass the same rules: `python -m stk_algo.data.check --kind <kind>` fails when a track lacks its log, or when a log has another number of frames, another frame size, or karts, delays or opponents outside its kind. Beside that it reports coverage (frames on the road, the share in each quarter of the lap, refused starts, labels that are not finite, frames with an attachment), for which the contract sets no limit. Compare two methods on one collection; a result trained on another collection says so.
+**The dataset is a released collection: v1, and v2 with masks.** Rendering is not pixel-reproducible between runs, so two collections by the same commands are not the same frames. Every method therefore trains on a release of `dataset.json`, one archive per kind with its size and SHA-256 pinned, unpacked by `tools/setup/unpack_dataset.py` (USAGE.md section 4). `release`, v1, is the six kinds collected on 2026-11-28 on the owner's cloud machine; the contract main method and its ablations trained on it. `release_v2` is the same kinds collected again with masks on 2026-11-29 and 2026-11-30, packed by `tools/setup/pack_dataset.py`; `results/mask_row` trains on it. A result names its release, and v1 and v2 are two collections. Check the logs of v1 with `--without-masks`. Collecting again is for new kinds or a new version of the release, not for a method's own copy. A collection, released or new, must pass the same rules: `python -m kartbridge.data.check --kind <kind>` fails when a track lacks its log, or when a log has another number of frames, another frame size, or karts, delays or opponents outside its kind. Beside that it reports coverage (frames on the road, the share in each quarter of the lap, refused starts, labels that are not finite, frames with an attachment), for which the contract sets no limit. Compare two methods on one collection; a result trained on another collection says so.
 
 ### 3.2 Augmentations
 
-A method lists the augmentations it uses (`augment` in its config or recipe). They are applied at training time, to every sample of a batch, in this order, whatever order the method lists them in (`stk_algo/data/augment.py`):
+A method lists the augmentations it uses (`augment` in its config or recipe). They are applied at training time, to every sample of a batch, in this order, whatever order the method lists them in (`kartbridge/data/augment.py`):
 
 | Name | What it does |
 |---|---|
@@ -84,7 +84,7 @@ A method lists the augmentations it uses (`augment` in its config or recipe). Th
 | `vehicle` | On half of the samples, one of 4096 pre-drawn vehicles (two ellipses and a box, 14 to 30% of the width and 30 to 60% of the height) over the bottom middle |
 | `console_hud` | On half of the samples, one of 4096 pre-drawn overlays like a console racer's HUD: text-like strips at the top, a large rank number in a bottom corner, name tags and a minimap drawn as a thin curve |
 
-The same transform is applied to all four frames of a stack and, for a Q-network, to both observations of a transition. The overlays are drawn once, at 140x75, from the training seed, and scaled to larger frames. `vehicle` and `console_hud` are drawn from the look of one Mario Kart Wii frame; the stand-ins that test them use overlays cut from that frame, which training never draws (`stk_algo/eval/standins.py`). The odometry's own augmentations are fixed in its code: the mirror and the colour mix, and with `--shift` the shift and zoom.
+The same transform is applied to all four frames of a stack and, for a Q-network, to both observations of a transition. The overlays are drawn once, at 140x75, from the training seed, and scaled to larger frames. `vehicle` and `console_hud` are drawn from the look of one Mario Kart Wii frame; the stand-ins that test them use overlays cut from that frame, which training never draws (`kartbridge/eval/standins.py`). The odometry's own augmentations are fixed in its code: the mirror and the colour mix, and with `--shift` the shift and zoom.
 
 ### 3.3 Online methods
 
@@ -94,10 +94,10 @@ A method that drives in training (pixel BTR, the student) cannot read the logs. 
 
 ### 4.1 The starts
 
-Each track has 20 fixed starts: 4 places on the lap times 5 short perturbations before the handover (`stk_algo/eval/evaluate.py`).
+Each track has 20 fixed starts: 4 places on the lap times 5 short perturbations before the handover (`kartbridge/eval/evaluate.py`).
 
 - **Places.** The `validation` panel hands over at 0, 20, 40 and 60% of the lap, the `test` panel at 10, 30, 50 and 70%; the two share no start. The unseen tracks use `validation`, the test tracks `test`.
-- **Getting there.** Pure pursuit on the true road drives the kart from the grid to the place. This part is privileged and not scored. `stk_algo/env/pursuit.py` must not change, or every start moves.
+- **Getting there.** Pure pursuit on the true road drives the kart from the grid to the place. This part is privileged and not scored. `kartbridge/env/pursuit.py` must not change, or every start moves.
 - **Perturbations.** Full left for 1 decision, left 2, straight 3, right 2, full right 1.
 - **Scoring.** From the handover, a start succeeds after one lap of progress. It fails when the progress does not grow by 0.5 m for 5 s (stalled), when the position jumps by more than max(5 m, 3 × speed × 0.1 s) in one decision (teleport), or after 3000 decisions (time limit). Leaving the road does not end a start in the main score; the score with the 2 s rule (2 s off the road fails) is reported beside it.
 - **Settings.** Every policy is evaluated with tux, no delay, no opponents, 0.1 s decisions and these limits, whatever it was trained with (`evaluation.json`, `driving`).
@@ -107,14 +107,14 @@ Rendering is not pixel-reproducible between runs: short episodes reproduce exact
 
 ### 4.2 The measures
 
-On the 30 unseen tracks, 600 starts (`stk_algo/eval/report.py`):
+On the 30 unseen tracks, 600 starts (`kartbridge/eval/report.py`):
 
 - **Completed starts** out of 600, and the **completion rate**.
 - **Mean progress**: the highest progress of a start in laps, averaged over the starts.
 - Each with its **95% interval**: a percentile bootstrap over tracks, 10,000 draws with seed 0. The 20 starts of a track agree far more often than independent trials would; 600 starts carry about as much information as 40 independent ones (record 4.23). So the interval redraws whole tracks, not starts.
 - **Comparing two methods**: on the same tracks, the difference of each measure, with its 95% interval from the same redraws for both. A difference whose interval excludes 0 is a difference on tracks like these; otherwise the report gives the interval and leaves it there.
 
-The documents of this repository do not define a track as passed by a threshold of starts, and do not use verdict words; they give the measures and their intervals.
+These documents do not define a track as passed by a threshold of starts, and do not use verdict words; they give the measures and their intervals.
 
 ### 4.3 Seeds
 
@@ -138,7 +138,7 @@ A result reports:
 
 1. the config or recipe file, and which kinds, augmentations and conditions it uses;
 2. the seeds, and each seed's numbers;
-3. `stk_algo.eval.report` on the 30 unseen tracks: the three measures with intervals, and the difference from the base it is compared with, both main score and 2 s rule;
+3. `kartbridge.eval.report` on the 30 unseen tracks: the three measures with intervals, and the difference from the base it is compared with, both main score and 2 s rule;
 4. which collection of the data it trained on, if not the one its base trained on;
 5. anything privileged it trained on.
 
@@ -148,7 +148,7 @@ A result reports:
 
 | Fact | How it was checked |
 |---|---|
-| The code of this repository reads the logs and the road models as the exploration branch did | On the same 140x75 frames, the offline regret of the baseline's four road models is identical to the exploration branch's, to the last digit, on the rule's and on the pipeline's own frames; on 32 stacks of frames the readings of a DINOv2 road model at 140x75 and at 280x150, of a scratch one, of the mirror-averaged reader over four DINOv2 and over four scratch models, and of the odometry are identical too (2026-11-28) |
+| This code reads the logs and the road models as the exploration branch did | On the same 140x75 frames, the offline regret of the baseline's four road models is identical to the exploration branch's, to the last digit, on the rule's and on the pipeline's own frames; on 32 stacks of frames the readings of a DINOv2 road model at 140x75 and at 280x150, of a scratch one, of the mirror-averaged reader over four DINOv2 and over four scratch models, and of the odometry are identical too (2026-11-28) |
 | The pinned archives give the installed tracks | Downloaded again and hashed: usc70 and jungle_1 match their SHA-256 (2026-11-28) |
 | The development machine and the cloud machine trained on the same add-on files | Their add-on indexes have the same MD5 |
 | The kart variants are the same on every machine | `tools/setup/physics_variants.py` run in a new folder wrote a `variants.json` identical to the exploration branch's, and its 50 training karts are the dataset's list (2026-11-28) |
@@ -172,12 +172,12 @@ A result reports:
 | The main score lets the kart leave the road | Owner's decision, 2026-11-17; the 2 s rule is reported beside it | The 2 s rule as the main score | `evaluation.json` `offroad_seconds` |
 | Bananas stay | Removing them changes the tracks' files and every earlier number | Edit the tracks' scene files in a copy of the game data | a new contract |
 | The 30 unseen tracks remain the evaluation set although they are a development set | No other tracks the rule can drive are left out of training | A new held-out set from tracks outside the 292 | `splits.json` |
-| DINOv2 comes from `torch.hub` as `facebookresearch/dinov2` at its current main branch, with the published ViT-S/14 weights | The road models freeze it, and the tracked checkpoints leave its weights out | Pin the hub repository to a commit; ship the weights. A change on that branch could change the readings, though the weights file is fixed | `stk_algo/models/road_model.py`, `DinoFrames` |
-| A derived channel is the reader's input, not a kind of frames | The observation is unchanged; the frozen model's training data must be the contract's frames | A contract version with `masks` and `depth` as kinds, collected to match | `stk_algo/models/derived.py`, section 5 |
+| DINOv2 comes from `torch.hub` as `facebookresearch/dinov2` at its current main branch, with the published ViT-S/14 weights | The road models freeze it, and the tracked checkpoints leave its weights out | Pin the hub repository to a commit; ship the weights. A change on that branch could change the readings, though the weights file is fixed | `kartbridge/models/road_model.py`, `DinoFrames` |
+| A derived channel is the reader's input, not a kind of frames | The observation is unchanged; the frozen model's training data must be the contract's frames | A contract version with `masks` and `depth` as kinds, collected to match | `kartbridge/models/derived.py`, section 5 |
 | Road models of two seeds per method, four for a final candidate | Half the compute; comparisons stay at equal seed counts | Four for every method | `evaluation.json` `seeds` |
 | No method is chosen on Mario Kart Wii, and it is not split into a development and a test half | Difficulty there belongs to the track (two runs of one method rank the 32 tracks with a Spearman correlation of 0.98, frame-reading methods with each other 0.6 to 0.9); 16 tracks give no completed start to any pipeline run; a 16-track half moves a method's completion rate by 0.07 to 0.15 whichever half it is | A development half to choose on, as a teammate's design proposes; halves balanced by difficulty | `evaluation.json` `mkw` |
-| The interval is a percentile bootstrap over tracks | Tracks are the unit of independence here | A mixed model of starts within tracks; a Wilson interval over starts would be too narrow | `stk_algo/eval/report.py` |
+| The interval is a percentile bootstrap over tracks | Tracks are the unit of independence here | A mixed model of starts within tracks; a Wilson interval over starts would be too narrow | `kartbridge/eval/report.py` |
 
 ## 7. Changing the contract
 
-A change to a contract file is a new version of the contract. Change the file, `tests/test_contract.py` and this document in one commit. In [RESULTS.md](RESULTS.md), mark the results obtained under the earlier version. Changing `LOOKAHEADS` in `stk_algo/env/geometry.py` or the collection code changes every label and means collecting the data again. Changing `stk_algo/env/pursuit.py` moves every evaluation start.
+A change to a contract file is a new version of the contract. Change the file, `tests/test_contract.py` and this document in one commit. In [RESULTS.md](RESULTS.md), mark the results obtained under the earlier version. Changing `LOOKAHEADS` in `kartbridge/env/geometry.py` or the collection code changes every label and means collecting the data again. Changing `kartbridge/env/pursuit.py` moves every evaluation start.

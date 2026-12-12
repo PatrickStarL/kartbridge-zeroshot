@@ -12,7 +12,7 @@ summary   the standard report of one or more methods, the one RESULTS.md section
 table     every report in a folder, one row per track: starts that finish a lap, mean progress, and how the failed
           starts ended (END_KINDS, a reading aid, not a score).
 compare   one report (or a folder of per-track reports) against a base on the tracks both drove, as the contract
-          compares STK runs (stk_algo.eval.report): the difference in starts that finish a lap and in mean progress,
+          compares STK runs (kartbridge.eval.report): the difference in starts that finish a lap and in mean progress,
           with 95% intervals from redrawing the tracks (configs/contract/evaluation.json, mkw.interval). A track's five
           starts are close to one trial, so the tracks are what is redrawn. --group takes the game's easier or harder
           16 tracks only.
@@ -34,8 +34,8 @@ from pathlib import Path
 
 import numpy as np
 
-from stk_algo.contract import load as load_contract
-from stk_algo.eval.report import difference, measures as interval_measures, track_draws
+from kartbridge.contract import load as load_contract
+from kartbridge.eval.report import difference, measures as interval_measures, track_draws
 
 # How a failed start ended, read from its last decisions (rows of race completion, speed, position, rotation, level).
 # The thresholds were set on the 43 failed starts of tracks_speed14_varied and checked by eye on one film per track

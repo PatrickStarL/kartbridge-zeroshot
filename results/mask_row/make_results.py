@@ -168,7 +168,7 @@ L += ['', 'Mean progress and end reasons are in `per_track.csv`.', '',
       '## Files', '',
       '- `per_track.csv`: one row per rule, experiment and track, with the starts, the completed starts, the mean highest progress and the count of each end reason.',
       '- `offline_regret.csv`: experiments 1, 2, 4 and 5, rule and own frames, three groups of tracks; regret and agreement per seed and for the mean of two seeds, and the regret of driving straight and of the teacher at 14 m/s.',
-      '- `paired_report/`: the raw output of `stk_algo.eval.report`. `five_*.txt` take scratch as the base, `mask_vs_seg_only_*.txt` mask.',
+      '- `paired_report/`: the raw output of `kartbridge.eval.report`. `five_*.txt` take scratch as the base, `mask_vs_seg_only_*.txt` mask.',
       '- `make_results.py`: builds this folder. Usage: `python results/mask_row/make_results.py <backup folder>`; the backup folder holds `runs/eval/` and `runs/studies/`, laid out as `runs/` on the instance.', '']
 with open(out / 'summary.md', 'w', encoding='utf-8', newline=NL) as f:
     f.write(NL.join(L))

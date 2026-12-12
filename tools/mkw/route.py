@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The route of a Mario Kart Wii track from the CPU karts' paths, and the road ahead on it: the oracle's input.
 
-STK's road is the centerline at 5, 10, 12.5, 20 and 30 m ahead in the kart's frame (stk_algo.env.geometry). Mario
+STK's road is the centerline at 5, 10, 12.5, 20 and 30 m ahead in the kart's frame (kartbridge.env.geometry). Mario
 Kart Wii has no centerline we can read, but its CPU karts drive every track: the route is their mean path over a lap,
 by race completion, from the traces of VS races (tools/mkw/drive.py --race --follow --trace; chain.sh stage vs).
 Our kart's race completion places it on the route; its position and rotation turn the route ahead into its frame.
@@ -21,7 +21,7 @@ import warnings
 
 import numpy as np
 
-from stk_algo.env.geometry import LOOKAHEADS
+from kartbridge.env.geometry import LOOKAHEADS
 
 LAP_POINTS = 2000
 SCALE = 0.0025

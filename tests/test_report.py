@@ -1,10 +1,10 @@
-"""The contract's report: intervals redraw tracks, comparisons are paired (stk_algo.eval.report)."""
+"""The contract's report: intervals redraw tracks, comparisons are paired (kartbridge.eval.report)."""
 import json
 
 import numpy as np
 import pytest
 
-from stk_algo.eval.report import difference, measures, outcomes, track_draws
+from kartbridge.eval.report import difference, measures, outcomes, track_draws
 
 INTERVAL = {'draws': 10000, 'seed': 0, 'level': 0.95}
 DRAWS = track_draws(30, INTERVAL)

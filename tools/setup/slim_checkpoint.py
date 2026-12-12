@@ -3,7 +3,7 @@
 
 A road model with the frozen DINOv2 ViT-S/14 stores the encoder's 84 MB with its own 2 MB. The encoder is never
 trained and torch.hub downloads the same weights when the network is built, so the copy here leaves them out;
-stk_algo.models.road_model.load_weights accepts both kinds. The output reads exactly as the input does (checked here on
+kartbridge.models.road_model.load_weights accepts both kinds. The output reads exactly as the input does (checked here on
 random frames before it is written).
 
 uv run python tools/setup/slim_checkpoint.py runs/road_models/contract/seed831.pt \
@@ -14,8 +14,8 @@ from pathlib import Path
 
 import torch
 
-from stk_algo.models.road_model import FROZEN_ENCODER, RoadNet, load_weights
-from stk_algo.runtime import configure
+from kartbridge.models.road_model import FROZEN_ENCODER, RoadNet, load_weights
+from kartbridge.runtime import configure
 
 
 def main():

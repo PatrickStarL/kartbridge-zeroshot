@@ -3,9 +3,9 @@ import numpy as np
 import pytest
 import torch
 
-from stk_algo.data.logs import COMPLETED, FAILED, GOES_ON, REWARD_PARTS, TIME_LIMIT, Stacks, stack_rows
-from stk_algo.rl.learner import mirror
-from stk_algo.rl.offline import n_step, rewards
+from kartbridge.data.logs import COMPLETED, FAILED, GOES_ON, REWARD_PARTS, TIME_LIMIT, Stacks, stack_rows
+from kartbridge.rl.learner import mirror
+from kartbridge.rl.offline import n_step, rewards
 
 GAMMA = 0.5
 

@@ -5,7 +5,7 @@ Each copy names its original in `copied_from`. Run output itself stays in `runs/
 
 | Folder | What it holds | Read by |
 |---|---|---|
-| `stk_reference/<method>/` | The 20 starts of each of the 30 unseen tracks (and the test tracks) for every method of [docs/RESULTS.md](../docs/RESULTS.md) section 2; `report.json` is that section's report | `stk_algo.eval.report`; the commands are in RESULTS.md section 5 |
+| `stk_reference/<method>/` | The 20 starts of each of the 30 unseen tracks (and the test tracks) for every method of [docs/RESULTS.md](../docs/RESULTS.md) section 2; `report.json` is that section's report | `kartbridge.eval.report`; the commands are in RESULTS.md section 5 |
 | `mkw_reference/comparison/<method>/` | The Mario Kart Wii comparison protocol: 32 tracks, 5 starts each | `tools/mkw/report.py`; RESULTS.md section 4 |
 | `mkw_reference/race/` | The three-lap races of three methods, and the VS races that time the computer-controlled karts | `tools/mkw/report.py` |
 | `track_erasure/` | The Q-probe and track-identity outputs of the track-erasure study | `tools/run/erasure_screen_read.py`; record [track-erasure-offline](../docs/records/track-erasure-offline.md) |

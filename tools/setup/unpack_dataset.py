@@ -12,7 +12,7 @@ from pathlib import Path
 import subprocess
 import tarfile
 
-from stk_algo.contract import load
+from kartbridge.contract import load
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -53,7 +53,7 @@ def main():
         if decompress.wait() != 0:
             raise SystemExit(f'{archive}: zstd failed')
     masks = '' if args.release == 'v2' else ' --without-masks'
-    print(f'Now check each kind: uv run python -m stk_algo.data.check --kind <kind>{masks} --output <report>')
+    print(f'Now check each kind: uv run python -m kartbridge.data.check --kind <kind>{masks} --output <report>')
 
 
 if __name__ == '__main__':

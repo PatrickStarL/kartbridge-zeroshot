@@ -4,7 +4,7 @@
 
 The team's table gives qingyang the row "pixel BTR that cannot name the training track". Three ways were named: a track head that pushes the encoder, LEACE, and a mask on the far background. Does any of them, on the offline testbed and the contract's `rule` logs, make the greedy policy steer more like the rule on the 30 unseen tracks? The arm that does would get two online seeds.
 
-- **Agreement:** the share of on-road frames where the greedy action is within one steering level of the rule's (`stk_algo.eval.q_probe`), first per track, then averaged over tracks.
+- **Agreement:** the share of on-road frames where the greedy action is within one steering level of the rule's (`kartbridge.eval.q_probe`), first per track, then averaged over tracks.
 - **Guard:** in each seed, agreement on every eighth training track (32 tracks) at least 90% of the control's in the same seed.
 - **Taken online:** the three seeds' mean on the 30 unseen tracks above the control's best seed. For the confusion head and LEACE, also linear track identity below the control's in each seed.
 - **Also given:** the paired difference on the 30 unseen tracks, averaged over seeds, with the contract's 95% interval over tracks.
@@ -16,16 +16,16 @@ The offline testbed of `configs/offline_local_contract.yaml`: the `rule` logs of
 | Arm | What it changes | Control |
 |---|---|---|
 | `track_detach` | A track head on the encoder that only watches: no gradient reaches the encoder | none |
-| `track_confuse` | The track head's confusion loss pushes the encoder, weight 0.1 (`stk_algo/rl/track_adversary.py`) | `track_detach` |
+| `track_confuse` | The track head's confusion loss pushes the encoder, weight 0.1 (`kartbridge/rl/track_adversary.py`) | `track_detach` |
 | `track_same` | The opposite push: the encoder is made to name the track better | `track_detach` |
-| `mask_background` | 22% of the frame masked in training and at test time (`stk_algo/rl/input_mask.py`): the far-background cells of the exploration branch's study, filled with the mean training frame | `track_detach` |
+| `mask_background` | 22% of the frame masked in training and at test time (`kartbridge/rl/input_mask.py`): the far-background cells of the exploration branch's study, filled with the mean training frame | `track_detach` |
 | `erase_none` | The same seed's `track_detach` encoder frozen; only the Q head is trained again | `track_detach` |
-| `erase_leace` | As `erase_none`, with LEACE on the encoder's features (`stk_algo/rl/track_eraser.py`) | `erase_none` |
+| `erase_leace` | As `erase_none`, with LEACE on the encoder's features (`kartbridge/rl/track_eraser.py`) | `erase_none` |
 | `erase_random` | As `erase_none`, with as many random whitened directions erased | `erase_none` |
 
 LEACE and the random erasers were fitted on each seed's `track_detach` encoder, on every fourth stack of the 253 tracks' `rule` logs (50,600 stacks). Each erases 252 of the encoder's 1,152 feature directions. Track identity is a fresh linear probe on the policy's own features (with its mask or eraser), fitted on even episodes and scored on odd ones: 0 is chance, 1 is perfect.
 
-Machine: qingyang's AWS `g4dn.xlarge` (one T4), two lanes, from 2026-11-29 to 11-30. The `rule` logs were collected on that machine at the pinned track versions and pass `stk_algo.data.check`.
+Machine: qingyang's AWS `g4dn.xlarge` (one T4), two lanes, from 2026-11-29 to 11-30. The `rule` logs were collected on that machine at the pinned track versions and pass `kartbridge.data.check`.
 
 ## What came out
 

@@ -6,7 +6,7 @@ import json
 import numpy as np
 import pytest
 
-from stk_algo.contract import load
+from kartbridge.contract import load
 from tools.mkw.report import summary
 from tools.mkw.route import road_points
 

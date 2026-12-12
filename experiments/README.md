@@ -1,6 +1,6 @@
 # Experiments outside the framework
 
-Each folder here is a study that does not run on this repository's framework (`stk_algo`). They keep their own code,
+Each folder here is a study that does not run on this repository's framework (`kartbridge`). They keep their own code,
 their own way to run and their own README. Their numbers come from their own evaluations, so they are not set beside
 the numbers of [docs/RESULTS.md](../docs/RESULTS.md) without saying so.
 

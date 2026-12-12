@@ -15,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
-from stk_algo.contract import load as load_contract
+from kartbridge.contract import load as load_contract
 
 # Arm, its control, and whether the rule asks that it lower track identity.
 ARMS = [('track_detach', None, False), ('track_confuse', 'track_detach', True), ('track_same', 'track_detach', False),

@@ -5,7 +5,7 @@ The other half of `unpack_dataset.py`: one archive per kind, `contract_<version>
 folder and its check report side by side, at `zstd -6` on four threads. It prints the `archives` block with each
 file's bytes and SHA-256, which is what `dataset.json`'s `release` pins and what the unpacker checks before it unpacks.
 
-The collection must have passed `stk_algo.data.check` first; a kind without its report is not packed.
+The collection must have passed `kartbridge.data.check` first; a kind without its report is not packed.
 uv run python tools/setup/pack_dataset.py --version v2 --output runs/release
 """
 import argparse
@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from stk_algo.contract import ROOT, load
+from kartbridge.contract import ROOT, load
 
 
 def sha256(path):
@@ -44,7 +44,7 @@ def main():
         # The report beside the kind is what makes the archive a release: a collection nobody checked is not one.
         report = (root / f'{kind}.check.json').resolve()
         if not report.is_file():
-            raise SystemExit(f'{kind}: no check report at {report}; run stk_algo.data.check --kind {kind} first')
+            raise SystemExit(f'{kind}: no check report at {report}; run kartbridge.data.check --kind {kind} first')
         logs = sorted((root / kind).glob('*.npz'))
         if not logs:
             raise SystemExit(f'{kind}: no logs in {root / kind}')

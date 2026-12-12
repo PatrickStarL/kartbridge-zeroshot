@@ -6,7 +6,7 @@ A record says:
 
 1. the question, and how the answer will be read, written before the runs;
 2. what was run: the configs or recipes, the kinds of frames and augmentations, the seeds, the machine, and the collection of the data;
-3. what came out: the measures of `stk_algo.eval.report` with their intervals, main score and 2 s rule, and anything offline;
+3. what came out: the measures of `kartbridge.eval.report` with their intervals, main score and 2 s rule, and anything offline;
 4. the commands, as a block a teammate can run;
 5. what limits it: seeds, one evaluation, what was not run or not checked.
 

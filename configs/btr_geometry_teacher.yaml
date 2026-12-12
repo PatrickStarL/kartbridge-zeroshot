@@ -39,7 +39,7 @@ source:
     on_road_only: true
     offroad: -0.2
   # Training only: 5 s off the road before an episode ends, so that coming back can be learned.
-  # The evaluation sets its own limit (stk_algo.eval.evaluate and the contract set it).
+  # The evaluation sets its own limit (kartbridge.eval.evaluate and the contract set it).
   offroad_seconds: 5.0
   # false: every training episode starts at the grid. true: at a random lap fraction, scored on one lap from there.
   random_starts: true

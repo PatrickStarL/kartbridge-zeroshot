@@ -3,8 +3,8 @@ from pathlib import Path
 
 import yaml
 
-from stk_algo.contract import load, online_conditions, tracks
-from stk_algo.data.augment import AUGMENTATIONS
+from kartbridge.contract import load, online_conditions, tracks
+from kartbridge.data.augment import AUGMENTATIONS
 
 ROOT = Path(__file__).resolve().parent.parent
 SPLITS = load('splits')
@@ -75,10 +75,10 @@ def test_each_online_condition_weighs_as_many_frames_as_its_kinds_have_and_drive
 
 
 def test_every_kind_of_the_contract_collects_the_masks_a_reader_may_take():
-    # The labels of stk_algo.env.seg_labels, one plane per class: the contract asks for them in every kind, and the
+    # The labels of kartbridge.env.seg_labels, one plane per class: the contract asks for them in every kind, and the
     # derived channel a reader takes has as many planes as there are classes.
-    from stk_algo.env.seg_labels import CLASSES
-    from stk_algo.models.derived import CHANNELS
+    from kartbridge.env.seg_labels import CLASSES
+    from kartbridge.models.derived import CHANNELS
     assert CLASSES == ('track', 'self', 'other', 'sky')
     assert CHANNELS['masks'] == len(CLASSES)
     for name, kind in DATASET['kinds'].items():

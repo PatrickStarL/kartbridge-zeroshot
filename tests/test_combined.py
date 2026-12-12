@@ -5,11 +5,11 @@ import numpy as np
 import pytest
 import torch
 
-from stk_algo.env.source import ProgressReward
-from stk_algo.models.road_model import BATCH_SIZE, fit
-from stk_algo.rl.learner import Learner, mirror
-from stk_algo.rl.replay import NStep, Replay
-from stk_algo.runtime import load_config, trim_episode_log
+from kartbridge.env.source import ProgressReward
+from kartbridge.models.road_model import BATCH_SIZE, fit
+from kartbridge.rl.learner import Learner, mirror
+from kartbridge.rl.replay import NStep, Replay
+from kartbridge.runtime import load_config, trim_episode_log
 
 GAMMA = 0.5
 FRAME = np.zeros((12, 75, 140), dtype=np.uint8)

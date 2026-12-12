@@ -38,7 +38,7 @@ source:
     on_road_only: true
     offroad: -0.2
   # Training only: 5 s off the road before an episode ends, so that coming back can be learned.
-  # The evaluation sets its own limit (stk_algo.eval.evaluate and the contract set it).
+  # The evaluation sets its own limit (kartbridge.eval.evaluate and the contract set it).
   offroad_seconds: 5.0
   # false: every training episode starts at the grid. true: at a random lap fraction, scored on one lap from there.
   random_starts: true
@@ -51,7 +51,7 @@ network:
   # With one update every 8 decisions, 128 means that a transition is sampled 16 times on average, not 4.
   batch_size: 128
   learning_rate: 0.0001
-# The student of stk_algo.rl.distill: frames as input, the teacher's labels on the states it drives itself.
+# The student of kartbridge.rl.distill: frames as input, the teacher's labels on the states it drives itself.
 distill:
   # The contract's augmentations, per sample.
   augment: [mirror, shift_zoom, color_mix, vehicle, console_hud]

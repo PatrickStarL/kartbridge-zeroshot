@@ -1,7 +1,7 @@
-"""The masks of a frame from geometry: road, the kart being driven, other karts, sky (stk_algo/env/seg_labels.py)."""
+"""The masks of a frame from geometry: road, the kart being driven, other karts, sky (kartbridge/env/seg_labels.py)."""
 import numpy as np
 
-from stk_algo.env.seg_labels import CLASSES, boxes, drivable, holds_road, labelled, project, unproject
+from kartbridge.env.seg_labels import CLASSES, boxes, drivable, holds_road, labelled, project, unproject
 
 TRACK = 0
 SELF = 1

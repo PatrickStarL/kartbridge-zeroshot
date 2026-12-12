@@ -1,10 +1,10 @@
-"""What the student of stk_algo.rl.distill learns from, checked without the simulator."""
+"""What the student of kartbridge.rl.distill learns from, checked without the simulator."""
 from collections import deque
 
 import numpy as np
 import torch
 
-from stk_algo.rl.distill import LabelledFrames, mirror_labels
+from kartbridge.rl.distill import LabelledFrames, mirror_labels
 
 FRAME = np.zeros((3, 2, 2), dtype=np.uint8)
 

@@ -7,9 +7,9 @@ import numpy as np
 import pytest
 import torch
 
-from stk_algo.env.geometry import to_kart_frame
-from stk_algo.eval.standins import EDITS
-from stk_algo.models.odometry import integrate, motion_labels
+from kartbridge.env.geometry import to_kart_frame
+from kartbridge.eval.standins import EDITS
+from kartbridge.models.odometry import integrate, motion_labels
 
 spec = importlib.util.spec_from_file_location('physics_variants',
                                               Path(__file__).parent.parent / 'tools/setup/physics_variants.py')

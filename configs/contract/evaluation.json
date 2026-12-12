@@ -1,5 +1,5 @@
 {
- "about": "How every method is scored and reported (docs/CONTRACT.md section 4). stk_algo.eval.unseen runs the starts, stk_algo.eval.report computes the measures below from the saved reports.",
+ "about": "How every method is scored and reported (docs/CONTRACT.md section 4). kartbridge.eval.unseen runs the starts, kartbridge.eval.report computes the measures below from the saved reports.",
  "stk": {
   "asset_root": "runs/data/addons/stk-1.5",
   "driving": {

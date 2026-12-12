@@ -1,11 +1,11 @@
-"""The contract's augmentations and online conditions, as every method applies them (stk_algo.data.augment)."""
+"""The contract's augmentations and online conditions, as every method applies them (kartbridge.data.augment)."""
 import numpy as np
 import pytest
 import torch
 
-from stk_algo.contract import online_conditions
-from stk_algo.data.augment import AUGMENTATIONS, Augmentations
-from stk_algo.env.source import draw_condition
+from kartbridge.contract import online_conditions
+from kartbridge.data.augment import AUGMENTATIONS, Augmentations
+from kartbridge.env.source import draw_condition
 
 
 def test_augmentations_run_in_the_contract_order_whatever_order_a_method_names_them_in():
@@ -18,7 +18,7 @@ def test_augmentations_run_in_the_contract_order_whatever_order_a_method_names_t
 def test_both_observations_of_a_transition_get_the_same_shift_colours_and_overlays():
     augmentations = Augmentations(AUGMENTATIONS, np.random.default_rng(0), 75, 140, 'cpu')
     observation = torch.randint(0, 256, (16, 12, 75, 140), dtype=torch.uint8)
-    # As stk_algo.rl.learner does: one call on the two observations side by side in the channels.
+    # As kartbridge.rl.learner does: one call on the two observations side by side in the channels.
     both = augmentations(torch.cat((observation, observation), dim=1), torch.Generator().manual_seed(0))
     first, second = both.chunk(2, dim=1)
     assert torch.equal(first, second)

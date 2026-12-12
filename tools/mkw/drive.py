@@ -10,7 +10,7 @@ tools/mkw/states.py (--states TimeTrialStates).
 The task is the one of STK as far as it carries over (docs/CONTRACT.md section 1): one decision per 0.1 s (6 frames at 60 Hz),
 the five steering levels as the stick at full throttle (the A button held), and success is one lap of progress
 from the handover. Progress is the game's race completion (one per lap), read from memory as the evaluation reads
-STK's distance. A start is one savestate and one of the five perturbations of stk_algo.eval.evaluate; a savestate before
+STK's distance. A start is one savestate and one of the five perturbations of kartbridge.eval.evaluate; a savestate before
 the race starts is run to the end of the countdown with the A button released, so that the handover is the start of
 the race and the kart does not burn out. An episode ends with one lap of progress (completed), no new progress
 for stall_seconds (stalled), the end of the race (race_over) or the horizon. With --race (for savestates with CPU
@@ -19,7 +19,7 @@ are kept, to compare ours with the game's CPU karts. Times are the game's frame 
 the race (a decision is 6 or a few 7 frames, so decisions times 0.1 s run a little short).
 
 The controllers read only the frames, as in STK: the pipeline (road models, odometry and teacher, as
-stk_algo.pipeline.reader.Pipeline builds it), BTR on pixels, the minimap planner written for this game
+kartbridge.pipeline.reader.Pipeline builds it), BTR on pixels, the minimap planner written for this game
 (tools/mkw/minimap.py), or the references, random steering and driving straight. Frames are shrunk from Dolphin's
 output to the road models' size with the area filter STK's frames go through. These are zero-shot: nothing of
 Mario Kart Wii is used before the test (docs/MARIO_KART.md section 5). The oracle, the teacher on the CPU karts'
@@ -47,11 +47,11 @@ import cv2
 import numpy as np
 import torch
 
-from stk_algo.env.geometry import POINT_SCALE, SPEED_SCALE
-from stk_algo.eval.evaluate import PERTURBATIONS, STRAIGHT, summarize
-from stk_algo.pipeline.reader import Pipeline
-from stk_algo.rl.learner import PolicyOnly
-from stk_algo.runtime import configure
+from kartbridge.env.geometry import POINT_SCALE, SPEED_SCALE
+from kartbridge.eval.evaluate import PERTURBATIONS, STRAIGHT, summarize
+from kartbridge.pipeline.reader import Pipeline
+from kartbridge.rl.learner import PolicyOnly
+from kartbridge.runtime import configure
 
 FRAMES_PER_DECISION = 6
 RACE_LAPS = 3
@@ -193,7 +193,7 @@ def pipeline(args):
 
 def pixel_policy(args):
     """act(observation, state, frame) of a BTR policy that reads the frames end to end (a checkpoint of
-    stk_algo.rl.train, such as the branch's first baseline), its frames' size and its steering levels."""
+    kartbridge.rl.train, such as the branch's first baseline), its frames' size and its steering levels."""
     saved = torch.load(args.checkpoint, map_location='cpu', weights_only=True)
     config = configure(saved['config'])
     policy = PolicyOnly(config, saved['online'])
@@ -345,7 +345,7 @@ def main():
                         help='policy: a BTR policy that reads frames end to end (--checkpoint); minimap_graph: the '
                              'hand-written planner of tools/mkw/minimap.py, a baseline written for this game; oracle: '
                              "the teacher on the CPU karts' route (--routes), privileged, a diagnostic")
-    parser.add_argument('--checkpoint', type=Path, help='The policy of --controller policy (stk_algo.rl.train)')
+    parser.add_argument('--checkpoint', type=Path, help='The policy of --controller policy (kartbridge.rl.train)')
     parser.add_argument('--teacher', type=Path, default=Path('checkpoints/btr_geometry_teacher_seed831_600k.pt'))
     parser.add_argument('--road-model', type=Path, nargs='+')
     parser.add_argument('--mirror', action='store_true')

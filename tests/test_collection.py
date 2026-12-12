@@ -1,9 +1,9 @@
-"""The check of a collection against the dataset contract (stk_algo.data.check), without the simulator."""
+"""The check of a collection against the dataset contract (kartbridge.data.check), without the simulator."""
 import numpy as np
 
-from stk_algo.contract import load
-from stk_algo.data.check import check_log
-from stk_algo.data.collect import new_log
+from kartbridge.contract import load
+from kartbridge.data.check import check_log
+from kartbridge.data.collect import new_log
 
 DATASET = load('dataset')
 FRAME = DATASET['frame']

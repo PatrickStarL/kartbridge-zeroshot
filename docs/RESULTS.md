@@ -2,7 +2,7 @@
 
 What has been measured, under the contract's measures ([CONTRACT.md](CONTRACT.md) section 4). Each line says whether the method is in the contract or a reference, what its number rests on, and the record that holds the study.
 
-The contract's main method was trained and evaluated in this repository (record [contract-main-method](records/contract-main-method.md)). Every other method was trained and evaluated on the exploration branch (in the team's archive, which is not public; its records are cited by number, as 4.21), before this one existed; its numbers are recomputed from the saved per-track reports with this branch's `stk_algo.eval.report`. The reports are in `results/` (section 5).
+The contract's main method was trained and evaluated in this repository (record [contract-main-method](records/contract-main-method.md)). Every other method was trained and evaluated on the exploration branch (in the team's archive, which is not public; its records are cited by number, as 4.21), before this one existed; its numbers are recomputed from the saved per-track reports with this branch's `kartbridge.eval.report`. The reports are in `results/` (section 5).
 
 ## 1. What was trained under the contract
 
@@ -80,10 +80,10 @@ To recompute section 2:
 
 ```bash
 R=results/stk_reference
-uv run python -m stk_algo.eval.report --base baseline --runs baseline=$R/baseline dinov2_three_kinds=$R/dinov2_three_kinds \
+uv run python -m kartbridge.eval.report --base baseline --runs baseline=$R/baseline dinov2_three_kinds=$R/dinov2_three_kinds \
     varied_4_29=$R/varied_4_29 final_280x150=$R/final_280x150 pixel_rl_clean253=$R/pixel_rl_clean253 \
     student_first=$R/student_first teacher_true_road=$R/teacher_true_road
-uv run python -m stk_algo.eval.report --base contract_2seeds --runs contract_2seeds=$R/contract_2seeds ablation_kinds=$R/ablation_kinds
+uv run python -m kartbridge.eval.report --base contract_2seeds --runs contract_2seeds=$R/contract_2seeds ablation_kinds=$R/ablation_kinds
 ```
 
 and section 4 (`--base contract` gives the comparisons with the main method):

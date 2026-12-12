@@ -20,7 +20,7 @@
 #   MKW_INSTANCE  which copy of Dolphin, dolphin<n>/, on port 26400 + n (default 0). Two lanes with different
 #                 instances may run the same stages side by side: a job one has claimed is skipped by the other.
 #   MKW_MODELS    the road models that drive: final (default), varied, dinov2, baseline or contract (models() below)
-#   MKW_CHECKPOINT, MKW_NAME   the stage policy: a checkpoint of stk_algo.rl.train and the name of its reports
+#   MKW_CHECKPOINT, MKW_NAME   the stage policy: a checkpoint of kartbridge.rl.train and the name of its reports
 #   MKW_OUT       reports (default runs/eval/mkw); MKW_LOG, the one-line-per-job log (default $MKW_OUT/chain.log)
 # The reports are tools/mkw/drive.py's; `uv run python tools/mkw/report.py table` reads them all.
 cd "$(dirname "$0")/../.."

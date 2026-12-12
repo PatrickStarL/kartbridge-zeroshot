@@ -2,10 +2,10 @@
 import numpy as np
 import torch
 
-from stk_algo.rl.input_mask import InputMask
-from stk_algo.rl.learner import Learner, PolicyOnly
-from stk_algo.rl.track_eraser import LinearEraser, fit_eraser
-from stk_algo.runtime import ROOT, load_config
+from kartbridge.rl.input_mask import InputMask
+from kartbridge.rl.learner import Learner, PolicyOnly
+from kartbridge.rl.track_eraser import LinearEraser, fit_eraser
+from kartbridge.runtime import ROOT, load_config
 
 
 def test_leace_leaves_every_track_with_the_same_mean_feature():

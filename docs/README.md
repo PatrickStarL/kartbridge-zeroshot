@@ -1,6 +1,6 @@
 # Documentation of the framework
 
-These documents describe the shared framework of KartBridge (`stk_algo`): one contract for the data, the methods and the evaluation, so that every result can be set beside every other.
+These documents describe the shared framework of KartBridge (`kartbridge`): one contract for the data, the methods and the evaluation, so that every result can be set beside every other.
 
 | Document | What it is for | Changes when |
 |---|---|---|
@@ -52,7 +52,7 @@ The exploration that led here is in the team's archive, which is not public: 39 
 | Odometry | A network that reads the kart's motion and speed from the frames |
 | Pipeline | Road models, the odometry and the teacher together: a method that reads frames only |
 | Mirror averaging | Each frame is also read mirrored left to right, and the readings are averaged |
-| Regret | The offline score of `stk_algo.eval.offline_regret`: how much lower the teacher's Q on the true road is for the action it picks on a model's reading than for its best action |
+| Regret | The offline score of `kartbridge.eval.offline_regret`: how much lower the teacher's Q on the true road is for the action it picks on a model's reading than for its best action |
 | Interval | The 95% percentile bootstrap over tracks of CONTRACT.md 4.2 |
 | Zero-shot | In Mario Kart Wii: nothing of the game was used before the test |
 | Reference | A method kept for comparison that does not follow the contract (METHODS.md) |

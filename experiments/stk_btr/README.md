@@ -1,6 +1,6 @@
 # stk_btr: Wii-RL's BTR on SuperTuxKart (single-track, cross-track and multi-track experiments)
 
-This folder does not use the framework (`stk_algo`): it has its own STK environment and imports nothing from the rest of the repository.
+This folder does not use the framework (`kartbridge`): it has its own STK environment and imports nothing from the rest of the repository.
 
 - **Environment**: copies Wii-RL's Mario Kart Wii setup. One decision every 1/15 s (4/60 s); 140×75 grayscale or depth,
   4-frame stack; 20 actions (5 steering levels × drift × item, throttle always on); +1 per checkpoint (10 per lap),
