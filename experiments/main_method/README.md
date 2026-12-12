@@ -57,6 +57,18 @@ Nothing privileged is read at test time. The method is the recipe of `configs/ro
 - On the true road the teacher completes 158 more starts. That gap is what reading the road still costs.
 - The 30 unseen tracks were used to choose this recipe during development, so they are a development set and the score is biased upwards.
 
+**Against the original BTR learner**, the BTR row of the top README: `original` of [mask_readers_v2](../mask_readers_v2/README.md), one seed, trained end to end from pixels on the dataset release v2. Its results are kept as per-track totals, so its progress is exact only to rounding. Main score, the same 600 starts:
+
+<!-- table stk_contract_vs_btr: contract original -->
+| Run | Completed, of 600 | Mean progress (laps) | Minus `contract`: completed | Minus `contract`: progress |
+|---|---|---|---|---|
+| `contract` | 438 [351, 517] | 0.859 [0.770, 0.936] |  |  |
+| `original` | 221 [141, 306] | 0.598 [0.481, 0.714] | -217 [-306, -126] | -0.261 [-0.384, -0.141] |
+<!-- /table -->
+
+- The main method completes 217 more starts than the original BTR learner [+126, +306], 36 points of the 600 [+21, +51].
+- The two were trained on different releases of the dataset (v1 and v2), which hold the same kinds of frames, collected again.
+
 **The 2 s rule**, where 2 s off the road ends a start, one evaluation:
 
 <!-- table stk_unseen_2s: contract_2s -->

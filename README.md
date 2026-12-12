@@ -45,7 +45,7 @@ Starts finished (%) with 95% intervals from resampling tracks; progress is the m
 | Privileged | Oracle driver (true road) | 99 [98, 100] | 100 | 71 [56, 85] | 83 |
 | **Ours** | **KartBridge** | **73 [59, 86]** | **86** | **23 [12, 35]** | **49** |
 
-- On the unseen STK tracks KartBridge finishes 36 points more starts than BTR [+21, +51]†. In MKW it leads BTR by 18 points [+9, +28]† and the minimap planner by 13 [+2, +26].
+- On the unseen STK tracks KartBridge finishes 36 points more starts than BTR [+21, +51] ([main_method](experiments/main_method/README.md)). In MKW it leads BTR by 18 points [+9, +28]† and the minimap planner by 13 [+2, +26].
 - On the two final STK test tracks, scored once, it finishes 60% of the starts (24 of 40).
 - In three-lap MKW races it finishes 6 of the 32 tracks, one of them after the game's own rescue, at a median of 1.34 times the computer-controlled karts' median time on those six.
 

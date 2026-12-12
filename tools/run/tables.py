@@ -27,7 +27,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 from kartbridge.contract import tracks  # noqa: E402
-from kartbridge.eval.report import build, report_of  # noqa: E402
+from kartbridge.eval.report import build, outcomes, report_of  # noqa: E402
 
 E = 'experiments'
 STK = {
@@ -97,6 +97,16 @@ def per_track_tables():
     }
 
 
+def mixed_tables():
+    """Tables that pair runs kept as per-start reports with runs kept as per-track totals: each a base, the runs with
+    reports, and a per-track CSV with its rule and runs."""
+    masks = f'{E}/mask_readers_v2/results/per_track.csv'
+    return {
+        # The main method against the original BTR learner, the BTR row of the top README.
+        'stk_contract_vs_btr': ('contract', ['contract'], (masks, 'main', ['original'])),
+    }
+
+
 def csv_outcomes(path, rule, names):
     """{name: (completed, progress)} arrays of (tracks, starts) from a per-track CSV, in the unseen split's order."""
     rows = {(row['name'], row['track']): row for row in csv.DictReader(open(ROOT / path)) if row['rule'] == rule}
@@ -147,6 +157,9 @@ def tables():
         result[name] = build({run: str(ROOT / stk_run(run)) for run in runs}, base, split)
     for name, (path, rule, base, runs) in per_track_tables().items():
         result[name] = report_of(csv_outcomes(path, rule, runs), base)
+    for name, (base, runs, (path, rule, csv_runs)) in mixed_tables().items():
+        reports = {run: outcomes(str(ROOT / stk_run(run)), tracks('unseen')) for run in runs}
+        result[name] = report_of({**reports, **csv_outcomes(path, rule, csv_runs)}, base)
     for name, (base, runs) in mkw_tables().items():
         result[name] = mkw_summary(base, runs)
     return json.loads(json.dumps(result))
