@@ -1,5 +1,7 @@
 # KartBridge: zero-shot driving from SuperTuxKart to Mario Kart Wii
 
+[![tests](https://github.com/PatrickStarL/kartbridge-zeroshot/actions/workflows/tests.yml/badge.svg)](https://github.com/PatrickStarL/kartbridge-zeroshot/actions/workflows/tests.yml)
+
 <p align="center"><img src="docs/media/mkw_lap.gif" width="480" alt="KartBridge drives one lap of Mario Circuit in Mario Kart Wii"></p>
 
 *A KartBridge policy, trained only in SuperTuxKart, drives one lap of Mario Circuit in Mario Kart Wii, a game it has never seen. The clip plays at about twice real speed.*

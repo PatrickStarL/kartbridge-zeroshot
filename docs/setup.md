@@ -12,6 +12,8 @@ uv run python tools/setup/fetch_assets.py # STK 1.5 into assets/, about 780 MB, 
 uv run pytest                             # the contract, the scoring rules and the learners; under a minute, no simulator
 ```
 
+GitHub Actions runs the same tests and `tools/run/tables.py --check` on every push to `main`, with the CPU build of PyTorch (`.github/workflows/tests.yml`).
+
 If the STK 1.5 assets are elsewhere on the machine, a link named `assets` that points at the folder holding `stk-1.5/` works too. Never write into it.
 
 ## 2. Game data
